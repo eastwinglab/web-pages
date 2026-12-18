@@ -325,8 +325,8 @@ button{font-family:inherit;cursor:pointer}
 .ans{margin-top:auto;background:rgba(74,222,128,.12);border:2px solid var(--g);color:var(--g);font-size:1.8rem;font-weight:800;border-radius:.8rem;padding:.7rem 1rem;text-align:center;visibility:hidden}
 .qc.done .ans{visibility:visible;animation:pop .5s}
 .chk{background:#2563eb;color:#fff;border:0;border-radius:.8rem;padding:1.1rem;font-size:1.6rem;font-weight:900;width:100%}
-.next{flex:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;background:linear-gradient(90deg,rgba(167,139,250,.18),rgba(45,212,191,.14));border:2px solid var(--p);border-radius:.9rem;padding:.8rem 1.3rem;font-size:1.5rem}
-.next b{color:var(--y)}.next .prep{color:#cbd5e1;white-space:nowrap}
+.s16 .quiz .next{flex:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;background:linear-gradient(90deg,rgba(167,139,250,.18),rgba(45,212,191,.14));border:2px solid var(--p);border-radius:.9rem;padding:.8rem 1.3rem;font-size:1.5rem}
+.s16 .quiz .next b{color:var(--y)}.s16 .quiz .next .prep{color:#cbd5e1;white-space:nowrap}
 .qr14{display:flex;gap:1.2rem;align-items:center;background:rgba(253,230,138,.08);border:2px solid var(--y);border-radius:1rem;padding:.8rem 1.2rem}
 .qr14 .qrbox{width:7.5rem;height:7.5rem;flex:none;border-radius:.4rem;overflow:hidden;transition:transform .2s}.qr14 .qrbox:hover{transform:scale(1.05)}
 .qr14 .qrbox svg{width:100%;height:100%;display:block}
@@ -339,6 +339,104 @@ button{font-family:inherit;cursor:pointer}
 .qo-t{font-size:1.8rem;font-weight:900;margin-top:.5rem}
 .qo-u{font-size:.95rem;color:#475569;word-break:break-all;max-width:min(68vh,80vw);margin:.2rem auto}
 .qo-c{font-size:.95rem;color:#64748b}
+
+/* 슬라이드별 겹침·잘림 방지 — 기존 내용 및 동작 유지 */
+.s3 .lane,.s12 .elane{min-width:0}
+.s3 .tout,.s12 .tout{min-height:0;overflow:auto;overflow-wrap:anywhere}
+.s3 .lhd{flex-wrap:wrap}
+.s3 .step{min-width:0;overflow-wrap:anywhere}
+/* 5: 카드 내부에서 그림만 남은 높이에 맞추며 텍스트는 줄바꿈 */
+.s5 .duel{grid-template-columns:minmax(0,1fr) 4.2rem minmax(0,1fr)}
+.s5 .side,.s5 .k5{min-width:0}
+.s5 .pair5{grid-template-columns:repeat(2,minmax(0,1fr))}
+.s5 .k5{gap:.55rem}
+.s5 .k5 .stage{flex:1 1 7.2rem;min-height:3.4rem;max-height:9rem;width:100%;margin:auto 0}
+.s5 .stage img{max-height:100%;max-width:80%;height:auto;width:auto}
+.s5 .k5c{white-space:normal;text-align:center;max-width:100%;overflow-wrap:anywhere}
+.s5 .cbox{overflow-wrap:anywhere;min-height:0}
+.s5 .side.code{white-space:normal}
+.s5 .vs5{overflow:auto;padding:.2rem .3rem .3rem}
+.s5 .duel{min-height:0;flex:1 1 0;grid-template-rows:minmax(0,1fr)}
+.s5 .side,.s5 .pair5,.s5 .k5{min-height:0}
+.s5 .k5{overflow:auto}
+.s5 .pair5{grid-template-rows:minmax(0,1fr)}
+.s5 .k5 .stage{flex:1 1 0;min-height:2.5rem}
+.s5 #scr5{flex:0 0 auto;min-width:0;margin-top:.7rem;line-height:1.4;overflow-wrap:anywhere}
+/* 7·8: 제목과 확대 등장 장면 및 카드 사이 화살표 간격 */
+.s7 .an-txt,.s8 .an-txt{justify-content:safe center;overflow-y:auto}
+.s7 .board,.s8 .board{gap:2.4rem 2.4rem;grid-template-rows:repeat(2,minmax(0,1fr))}
+.s7 .scn,.s8 .scn{min-width:0;gap:.4rem}
+.s7 .scn-fig,.s8 .scn-fig{min-height:0}
+.s7 .scn-q,.s8 .scn-q{overflow-wrap:anywhere}
+.slide.active.s7 .board.zoom,.slide.active.s8 .board.zoom{animation-name:boardZoomSafe}
+@keyframes boardZoomSafe{from{opacity:0;transform:scale(1.035);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+/* 9: 애니메이션 레일과 핵심 문구가 같은 세로 공간을 점유하지 않도록 예약 */
+.s9 .fl{gap:1.7rem;justify-content:safe center}
+.s9 .frow{flex:none;min-width:0;padding-bottom:2.9rem}
+.s9 .fnodes,.s9 .node{min-width:0}
+.s9 .node{overflow-wrap:anywhere}
+.s9 .keybox{flex:none}
+.s9 .fl{overflow:auto}
+/* 10: 범례/지표/주석을 명확히 구분하고 제목 아래부터 흐르게 배치 */
+.s10 .bars{display:grid;grid-template-rows:auto repeat(3,minmax(min-content,1fr)) auto;align-content:start;gap:.85rem;overflow:auto;padding:.2rem .1rem .15rem}
+.s10 .legend{flex-wrap:wrap;line-height:1.4;flex:none}
+.s10 .legend span{flex:none}
+.s10 .met{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.s10 .mname{line-height:1.3;margin-bottom:.35rem}
+.s10 .bar{flex:none;height:2.3rem;margin-bottom:.32rem}
+.s10 .bar:last-child{margin-bottom:0}
+.s10 .bar span{font-size:1.3rem}
+.s10 .note{line-height:1.4}
+/* 11·15: 높은 표는 제목 쪽으로 밀리지 않고 본문 내에서만 스크롤 */
+.s11 .tbl,.s15 .sum{justify-content:safe center;overflow:auto}
+.s11 .grid,.s11 .ref,.s15 .sr{flex:none}
+.s11 .td,.s15 .sc{min-width:0;overflow-wrap:anywhere}
+/* 13·14: 우측 버튼 자리 확보 */
+.s13 .hd{padding-right:21rem}
+.s13 .face{overflow:auto;min-width:0}
+.s13 .face h3,.s13 .face p{overflow-wrap:anywhere}
+.s13 .face .fbtn{flex:none}
+.s13 .flips{grid-template-columns:repeat(3,minmax(0,1fr))}
+.s14 .hd{padding-right:19rem}
+.s14 .psts{min-width:0;max-height:100%;overflow-y:auto}
+.s14 .psts .pst,.s14 .psts .qr14{flex:none}
+.s14 .pst>div,.s14 .qr14>div:last-child{min-width:0;overflow-wrap:anywhere}
+/* 16: 선택지·정답·다음 차시가 카드 밖으로 밀리지 않게 배치 */
+.s16 .hd{padding-right:8rem}
+.s16 .qcs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.s16 .qc{min-width:0;overflow:auto}
+.s16 .qq{min-height:0;flex:1 0 auto;overflow-wrap:anywhere}
+.s16 .opts{flex:none;height:auto;min-height:5rem}
+.s16 .opt{min-width:0;white-space:normal;overflow-wrap:anywhere;padding:.35rem}
+.s16 .ans,.s16 .chk{flex:none;overflow-wrap:anywhere}
+.s16 .quiz .next{flex-wrap:wrap}
+.s16 .quiz .next .prep{white-space:normal}
+@media(max-aspect-ratio:4/3){
+  .s5 .k5 .stage{min-height:2.5rem}
+  .s5 .k5{padding:.55rem}
+  .s9 .flab{width:9rem}
+  .s9 .node{padding:1.5rem .4rem;font-size:1.5rem}
+  .s9 .arr{padding:0 .5rem}
+  .s10 .bar{height:2.1rem}
+  .s10 .bars{gap:.65rem}
+  .s13 .face,.s16 .qc{padding:1rem}
+}
+@media(max-width:700px){
+  .s5 .duel{grid-template-columns:1fr;grid-template-rows:auto auto auto;flex:none}
+  .s5 .mid5{min-height:3.6rem}
+  .s5 .mid5::before{display:none}
+  .s5 .pair5{min-height:22rem}
+  .s7 .an,.s8 .an,.s14 .post{flex-direction:column;align-items:stretch;overflow:auto}
+  .s7 .an-txt,.s8 .an-txt{flex:none;overflow:visible}
+  .s7 .board,.s8 .board{flex:none;min-height:30rem}
+  .s13 .hd,.s14 .hd,.s16 .hd{padding-right:0}
+  .s13 .timer,.s14 .demo-btn,.s16 .reset{position:static;align-self:flex-end;flex:none;margin-bottom:.6rem}
+  .s13 .flips,.s16 .qcs{grid-template-columns:1fr;overflow:auto}
+  .s13 .flip{min-height:20rem}
+  .s16 .qc{min-height:25rem}
+  .s14 .psts{max-height:none;overflow:visible;flex:none}
+  .s14 .pimg{height:auto;min-height:15rem}
+}
 </style></head>
 <body>
 <main id="deck">
@@ -382,11 +480,11 @@ print(a + b)</pre>
   <div class="g-sent a rise" style="--d:1.2s">컴파일러와 인터프리터의 차이점을 구분하여 설명하기</div>
   <div class="g-row"><div class="g-item a pop c0" style="--d:1.70s"><div class="g-circ">01</div><div class="g-lab">번역·실행 방식</div></div><div class="g-item a pop c1" style="--d:1.95s"><div class="g-circ">02</div><div class="g-lab">실행 속도</div></div><div class="g-item a pop c2" style="--d:2.20s"><div class="g-circ">03</div><div class="g-lab">수정 편의성</div></div><div class="g-item a pop c3" style="--d:2.45s"><div class="g-circ">04</div><div class="g-lab">오류 확인 시점</div></div></div>
 </div></section>
-<section class="slide t1 s5" data-n="5" data-title="자연언어 vs 프로그래밍 언어"><header class="hd"><span class="pill a rise" style="--d:.1s">도입 3/3 · 먼저 알아둘 것</span><h1 class="a rise" style="--d:.2s">자연언어 vs 프로그래밍 언어</h1></header>
+<section class="slide t1 s5" data-n="5" data-title="자연 언어 vs 프로그래밍 언어"><header class="hd"><span class="pill a rise" style="--d:.1s">도입 3/3 · 먼저 알아둘 것</span><h1 class="a rise" style="--d:.2s">자연 언어 vs 프로그래밍 언어</h1></header>
 <div class="body vs5">
   <div class="duel">
     <section class="side nat a fromL" style="--d:.4s">
-      <h2>자연언어 (한국어, 영어)</h2><p>사람 간 소통 · 문맥에 따라 유연하게 해석</p>
+      <h2>자연 언어 (한국어, 영어)</h2><p>사람 간 소통 · 문맥에 따라 유연하게 해석</p>
       <div class="pair5"><div class="k5 nat a rise" style="--d:0.9s"><div class="k5h">#1. 사람에게 주문</div><div class="stage a wipe" style="--d:1.1s"><img src="images/natural-1.svg" alt="손을 든 사람"></div><div class="bub">&quot;음… 아까 그거,<br>따뜻하게 하나요~&quot;</div><div class="k5c">자연어: 모호해도 OK!</div></div><div class="k5 nat a rise" style="--d:1.3s"><div class="k5h">#2. 찰떡같이 응대</div><div class="stage a wipe" style="--d:1.1s"><img src="images/natural-2.svg" alt="커피를 건네는 바리스타"></div><div class="bub">&quot;아메리카노 따뜻하게요?<br>네! 바로 드릴게요!&quot;</div><div class="k5c">사람: 문맥으로 해석!</div></div></div>
     </section>
     <div class="mid5 a pop" style="--d:.9s"><b>VS</b></div>
@@ -398,8 +496,9 @@ print(a + b)</pre>
 → 주문 완료 [200 OK]"></pre><div class="k5c">코드: 완벽한 커뮤니케이션!</div></div></div>
     </section>
   </div>
-  <div class="keybox" id="scr5" data-text="핵심 연결: 사람이 쓴 코드를 기계어(0, 1)로 바꾸는 번역기 필요"></div>
-</div></section>
+</div>
+<div class="keybox" id="scr5" data-text="핵심 연결: 사람이 쓴 코드를 기계어(0, 1)로 바꾸는 번역기 필요"></div>
+</section>
 <section class="slide t2 s6" data-n="6" data-title="소스코드가 실행되기까지"><div class="sec">
   <div class="sec-l">
     <div class="sec-k a rise" style="--d:.1s">전개</div>
