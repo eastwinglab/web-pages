@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>포스트잇 비교 챌린지 · 참여</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b1224;color:#f8fafc;font-family:"Malgun Gothic","맑은 고딕",-apple-system,sans-serif;font-size:16px;line-height:1.45;padding:16px 14px 110px}
+h1{font-size:22px;font-weight:900}
+.sub{color:#9fb0c8;font-size:14px;margin:2px 0 14px}
+.step{background:#131c33;border:1px solid #2a3858;border-radius:14px;padding:14px;margin-bottom:12px}
+.step h2{font-size:17px;font-weight:900;color:#fde68a}.step p{font-size:14px;color:#cbd5e1;margin:2px 0 10px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{border:2px solid #3a4c74;background:#18223d;color:#f8fafc;border-radius:12px;padding:12px 8px;font-size:15px;font-weight:800;font-family:inherit}
+.chip.on{background:#fde68a;border-color:#fde68a;color:#0b1224}
+.need{font-size:13px;color:#f87171;margin-top:8px}.need.ok{color:#4ade80}
+.card{border-radius:12px;padding:10px;margin-top:10px;background:#0e1630;border:1px solid #2a3858}
+.card h3{font-size:15px;font-weight:900;margin-bottom:6px}
+.card label{display:block;font-size:13px;font-weight:800;margin:6px 0 3px}
+.card label.k0{color:#93c5fd}.card label.k1{color:#5eead4}
+textarea{width:100%;min-height:52px;resize:vertical;border-radius:4px;border:0;padding:8px;font-size:16px;font-family:inherit;color:#1f2937;box-shadow:2px 3px 6px rgba(0,0,0,.4)}
+.c0 textarea{background:#fde68a}.c1 textarea{background:#f9a8d4}.c2 textarea{background:#7dd3fc}
+.sws{display:flex;gap:10px;align-items:center;margin-top:4px}.sw{width:38px;height:38px;border-radius:8px;border:3px solid transparent}.sw.on{border-color:#fff}
+.s0{background:#fde68a}.s1{background:#f9a8d4}.s2{background:#7dd3fc}
+input.nm{width:100%;margin-top:8px;padding:10px;border-radius:10px;border:2px solid #3a4c74;background:#0e1630;color:#f8fafc;font-size:16px;font-family:inherit}
+.send{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:900;background:#fde68a;color:#0b1224;font-family:inherit;box-shadow:0 0 18px rgba(253,230,138,.45)}
+.send:disabled{opacity:.45}
+.msg{border-radius:12px;padding:12px;margin-bottom:12px;font-weight:800;display:none}.msg.on{display:block}
+.msg.ok{background:rgba(74,222,128,.15);border:2px solid #4ade80;color:#4ade80}.msg.err{background:rgba(248,113,113,.15);border:2px solid #f87171;color:#f87171}
+</style></head><body>
+<h1>📝 포스트잇 비교 챌린지</h1><div class="sub">강사 화면 보드에 바로 붙습니다</div>
+<div class="msg" id="msg"></div>
+<div class="step"><h2>1단계 · 기준 3가지 선택</h2><p>비교 기준 중 3가지 이상 고르기</p><div class="chips" id="chips"></div><div class="need" id="need"></div></div>
+<div class="step"><h2>2단계 · 포스트잇 작성·부착</h2><p>핵심 차이를 적어 벽면에 붙이기</p>
+  <div class="sws">포스트잇 색 <span class="sw s0 on" data-c="0"></span><span class="sw s1" data-c="1"></span><span class="sw s2" data-c="2"></span></div>
+  <div id="cards"></div>
+  <input class="nm" id="nm" maxlength="12" placeholder="이름 또는 별명 (선택)">
+</div>
+<div class="step"><h2>3단계 · 동료 비교·피드백</h2><p>실행 예제로 오개념 바로잡기</p><p>보낸 뒤 강사 화면에서 동료의 포스트잇과 비교해 보세요.</p></div>
+<button class="send" id="send" disabled>벽면에 붙이기</button>
+<script>/* 작은 QR 코드 생성기 (바이트 모드, 오류정정 M, 버전 1~10). 외부 라이브러리 없이 동작. */
+const QR=(function(){
+"use strict";
+const ECC=[-1,10,16,26,18,24,16,18,22,22,26], BLK=[-1,1,1,1,2,2,4,4,4,5,5];
+function mul(x,y){let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z&255}
+function rsDiv(d){const r=new Array(d).fill(0);r[d-1]=1;let root=1;for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=mul(root,2)}return r}
+function rsRem(data,div){const r=new Array(div.length).fill(0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=mul(c,f))}return r}
+function rawMods(v){let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r}
+function dataCw(v){return Math.floor(rawMods(v)/8)-ECC[v]*BLK[v]}
+function alignPos(v){if(v===1)return[];const n=Math.floor(v/7)+2,size=v*4+17;const step=Math.ceil((v*4+4)/(n*2-2))*2;const r=[6];for(let p=size-7;r.length<n;p-=step)r.splice(1,0,p);return r}
+function encode(text){
+  const bytes=[...new TextEncoder().encode(text)];
+  let v=1;for(;v<=10;v++){if(4+8+bytes.length*8<=dataCw(v)*8)break}
+  if(v>10)throw new Error("QR: 글자가 너무 깁니다");
+  const bits=[];const put=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1)};
+  put(4,4);put(bytes.length,8);bytes.forEach(b=>put(b,8));
+  const cap=dataCw(v)*8;put(0,Math.min(4,cap-bits.length));while(bits.length%8)bits.push(0);
+  const data=[];for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(""),2));
+  for(let p=0xEC;data.length<dataCw(v);p^=0xEC^0x11)data.push(p);
+  // 블록 나누기 + 오류정정 + 섞기
+  const nb=BLK[v],el=ECC[v],raw=Math.floor(rawMods(v)/8),nShort=nb-raw%nb,sLen=Math.floor(raw/nb),div=rsDiv(el);
+  const blocks=[];for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+sLen-el+(i<nShort?0:1));k+=d.length;const e=rsRem(d,div);if(i<nShort)d.push(0);blocks.push(d.concat(e))}
+  const all=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sLen-el||j>=nShort)all.push(b[i])});
+  // 모듈 배치
+  const size=v*4+17,M=[...Array(size)].map(()=>new Array(size).fill(false)),F=[...Array(size)].map(()=>new Array(size).fill(false));
+  const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+  for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+  const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,y=cy+dy,d=Math.max(Math.abs(dx),Math.abs(dy));if(x>=0&&x<size&&y>=0&&y<size)set(x,y,d!==2&&d!==4)}};
+  finder(3,3);finder(size-4,3);finder(3,size-4);
+  const ap=alignPos(v),na=ap.length;
+  for(let i=0;i<na;i++)for(let j=0;j<na;j++){if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))continue;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(ap[i]+dx,ap[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+  const fmt=mask=>{const d=(0<<3)|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412,g=i=>((b>>>i)&1)===1;
+    for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+    for(let i=0;i<8;i++)set(size-1-i,8,g(i));for(let i=8;i<15;i++)set(8,size-15+i,g(i));set(8,size-8,true)};
+  fmt(0);
+  if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(v<<12)|r;for(let i=0;i<18;i++){const bit=((b>>>i)&1)===1,a=size-11+i%3,c=Math.floor(i/3);set(a,c,bit);set(c,a,bit)}}
+  let i=0;for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let vt=0;vt<size;vt++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-vt:vt;if(!F[y][x]&&i<all.length*8){M[y][x]=((all[i>>>3]>>>(7-(i&7)))&1)===1;i++}}}
+  const maskF=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+  const apply=m=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!F[y][x]&&maskF[m](x,y))M[y][x]=!M[y][x]};
+  const penalty=()=>{let p=0,dark=0;for(let y=0;y<size;y++){let rx=1,ry=1;for(let x=0;x<size;x++){if(M[y][x])dark++;if(x>0){if(M[y][x]===M[y][x-1]){rx++;if(rx===5)p+=3;else if(rx>5)p++}else rx=1;if(M[x][y]===M[x-1][y]){ry++;if(ry===5)p+=3;else if(ry>5)p++}else ry=1}
+      if(x<size-1&&y<size-1){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}}}
+    return p+Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10};
+  let best=0,bp=1e9;for(let m=0;m<8;m++){apply(m);fmt(m);const p=penalty();if(p<bp){bp=p;best=m}apply(m)}
+  apply(best);fmt(best);
+  return M;
+}
+function svg(text,dark){
+  const M=encode(text),n=M.length,q=4;let d="";
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])d+=`M${x+q},${y+q}h1v1h-1z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+2*q} ${n+2*q}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="${dark||"#000"}"/></svg>`;
+}
+return {svg,encode};
+})();
+
+/* 포스트잇 방(room): 강사 PC 브라우저에 12시간 유지. 학생 폰 → 중계(ntfy) → 강사 보드 */
+const ROOM=(function(){
+"use strict";
+const RELAY="https://ntfy.sh";            // 중계 서버 (직접 운영하는 ntfy 서버가 있으면 주소만 바꾸면 됨)
+const KEY="cviPostitRoom", TTL=12*3600*1000;
+function make(){const a="abcdefghijkmnpqrstuvwxyz23456789";let id="";const r=crypto.getRandomValues(new Uint8Array(10));r.forEach(x=>id+=a[x%a.length]);const o={id,t:Date.now()};try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}return o}
+function get(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.id&&Date.now()-o.t<TTL)return o}catch(e){}return make()}
+const topic=id=>"cvi-postit-"+id;
+/* QR 카드: 누르면 크게, 다시 누르면 원래대로 */
+function overlay(){
+  let ov=document.getElementById("qrOverlay");
+  if(!ov){ov=document.createElement("div");ov.id="qrOverlay";ov.innerHTML='<div class="qo-box"><div class="qo-qr"></div><div class="qo-t">📱 휴대폰 카메라로 QR을 찍어 참여하세요</div><div class="qo-u"></div><div class="qo-c">화면을 누르면 원래 크기로 돌아갑니다</div></div>';
+    ov.onclick=()=>ov.classList.remove("on");document.body.appendChild(ov)}
+  return ov;
+}
+function mountQR(el,url){
+  el.innerHTML=QR.svg(url);el.title="누르면 크게 보기";el.style.cursor="zoom-in";
+  el.onclick=ev=>{ev.stopPropagation();const ov=overlay();ov.querySelector(".qo-qr").innerHTML=QR.svg(url);ov.querySelector(".qo-u").textContent=url;ov.classList.add("on")};
+}
+return {RELAY,get,make,topic,mountQR};
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const CRIT=["번역·실행 방식", "실행 속도", "수정 편의성", "오류 확인 시점"], ROWS=["컴파일러 (C, C++)", "인터프리터 (Python)"];
+const r=new URLSearchParams(location.search).get("r");
+const msg=document.getElementById("msg"),send=document.getElementById("send");
+const show=(t,ok)=>{msg.textContent=t;msg.className="msg on "+(ok?"ok":"err");window.scrollTo({top:0,behavior:"smooth"})};
+if(!r||!/^[a-z0-9]{6,16}$/.test(r)){show("방 정보가 없습니다. 강사 화면의 QR을 다시 찍어 주세요.",false);return}
+let color=0;const sel=new Set();
+const chips=document.getElementById("chips"),cards=document.getElementById("cards"),need=document.getElementById("need");
+CRIT.forEach((c,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=c;b.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle("on");render()};chips.appendChild(b)});
+document.querySelectorAll(".sw").forEach(s=>s.onclick=()=>{color=+s.dataset.c;document.querySelectorAll(".sw").forEach(x=>x.classList.toggle("on",x===s));cards.className="c"+color});
+cards.className="c0";
+const keep={};
+function render(){
+  cards.querySelectorAll("textarea").forEach(t=>keep[t.id]=t.value);
+  cards.innerHTML="";
+  [...sel].sort().forEach(i=>{const d=document.createElement("div");d.className="card";
+    d.innerHTML=`<h3></h3><label class="k0"></label><textarea id="t${i}_0" maxlength="60"></textarea><label class="k1"></label><textarea id="t${i}_1" maxlength="60"></textarea>`;
+    d.querySelector("h3").textContent="📌 "+CRIT[i];d.querySelector(".k0").textContent=ROWS[0]+"는?";d.querySelector(".k1").textContent=ROWS[1]+"는?";
+    cards.appendChild(d);[0,1].forEach(k=>{const t=d.querySelector(`#t${i}_${k}`);t.value=keep[t.id]||"";t.oninput=check})});
+  check();
+}
+function items(){const a=[];[...sel].forEach(i=>[0,1].forEach(k=>{const t=document.getElementById(`t${i}_${k}`);if(t&&t.value.trim())a.push({c:i,k,t:t.value.trim().slice(0,60),col:color})}));return a}
+function check(){
+  const n=sel.size;need.textContent=n>=3?`✔ ${n}가지 선택`:`기준을 ${3-n}가지 더 골라 주세요`;need.className="need"+(n>=3?" ok":"");
+  send.disabled=!(n>=3&&items().length>0);
+}
+send.onclick=async()=>{
+  const body=JSON.stringify({n:document.getElementById("nm").value.trim().slice(0,12),items:items()});
+  send.disabled=true;send.textContent="보내는 중…";
+  try{
+    const res=await fetch(`${ROOM.RELAY}/${ROOM.topic(r)}`,{method:"POST",body});
+    if(res.ok){show("✔ 붙였어요! 강사 화면에서 동료 포스트잇과 비교해 보세요. 더 쓰려면 고쳐서 다시 보내면 됩니다.",true);
+      cards.querySelectorAll("textarea").forEach(t=>{t.value="";keep[t.id]=""})}
+    else if(res.status===429)show("지금 보내는 사람이 많아요. 10초쯤 뒤에 다시 눌러 주세요.",false);
+    else show("보내지 못했어요 ("+res.status+"). 잠시 뒤 다시 시도해 주세요.",false);
+  }catch(err){show("인터넷 연결을 확인하고 다시 보내 주세요.",false)}
+  send.textContent="벽면에 붙이기";check();
+};
+render();
+})();
+</script></body></html>

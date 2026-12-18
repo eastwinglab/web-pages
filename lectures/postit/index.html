@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>포스트잇 비교 챌린지</title>
+<style>
+:root{--bg:#0b1224;--fg:#f8fafc;--mut:#9fb0c8;--card:#131c33;--line:#2a3858;--y:#fde68a;--t:#2dd4bf;--b:#60a5fa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(11px,min(1.08vw,1.9vh),26px)}
+html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Malgun Gothic","맑은 고딕",sans-serif;overflow:hidden}
+button,input{font-family:inherit}
+.app{height:100%;display:flex;flex-direction:column;padding:1.2rem 1.8rem 1.2rem;gap:.9rem}
+header{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+header h1{font-size:2.2rem;font-weight:900;margin-right:auto}
+.back{background:#2563eb;color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem;padding:.55rem 1.1rem;border-radius:99rem}
+.steps{list-style:none;display:flex;gap:.8rem;width:100%}
+.steps li{flex:1;background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:.45rem .8rem;display:flex;gap:.6rem;align-items:baseline;font-size:1.05rem}
+.steps b{color:var(--y);white-space:nowrap}.steps span{color:#cbd5e1}
+.bar{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+#txt{flex:1;min-width:18rem;font-size:1.35rem;padding:.65rem .9rem;border-radius:.7rem;border:2px solid var(--line);background:#0e1630;color:var(--fg)}
+#txt:focus{outline:none;border-color:var(--y)}
+.seg{display:flex;border:2px solid var(--line);border-radius:.7rem;overflow:hidden}
+.seg button{border:0;background:#0e1630;color:var(--mut);font-size:1.1rem;font-weight:800;padding:.6rem .9rem;cursor:pointer}
+.seg button.on{color:#0b1224}
+.seg .k0.on{background:#60a5fa}.seg .k1.on{background:#2dd4bf}
+.sw{width:2.4rem;height:2.4rem;border-radius:.4rem;border:3px solid transparent;cursor:pointer}
+.sw.on{border-color:#fff;box-shadow:0 0 .6rem rgba(255,255,255,.5)}
+.btn{border:0;border-radius:.7rem;font-size:1.2rem;font-weight:900;padding:.65rem 1.2rem;cursor:pointer}
+.add{background:var(--y);color:#0b1224}
+.ex{background:#18223d;color:var(--fg);border:2px solid #3a4c74}.ex.on{border-color:var(--t);color:var(--t)}
+.clr{background:transparent;color:var(--mut);border:2px solid #4b5b7e}
+/* 보드: 2행(컴파일러/인터프리터) x 4열(비교 기준) */
+.board{flex:1;min-height:0;position:relative;display:grid;grid-template-columns:9rem repeat(4,1fr);grid-template-rows:auto 1fr 1fr;gap:.5rem;background:#0e1630;border:2px solid var(--line);border-radius:1rem;padding:.6rem}
+.ch{text-align:center;font-weight:900;font-size:1.3rem;background:var(--y);color:#0b1224;border-radius:99rem;padding:.35rem}
+.board>.ch:first-child{grid-column:2}
+.rh{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:1.25rem;border-radius:.7rem;padding:.4rem;color:#fff}
+.rh.r0{background:#1d4ed8}.rh.r1{background:#0f766e}
+.zone{border-radius:.7rem;border:2px dashed rgba(96,165,250,.35);background:rgba(96,165,250,.05);transition:background .2s,border-color .2s}
+.zone.r1{border-color:rgba(45,212,191,.35);background:rgba(45,212,191,.05)}
+.zone.hot{background:rgba(253,230,138,.14);border-color:var(--y)}
+/* 포스트잇 */
+.note{position:absolute;width:11rem;min-height:6.4rem;padding:.9rem .7rem .6rem;border-radius:.2rem;color:#1f2937;font-size:1.15rem;font-weight:700;line-height:1.4;box-shadow:.25rem .4rem .8rem rgba(0,0,0,.45);cursor:grab;touch-action:none;user-select:none;word-break:keep-all;overflow-wrap:anywhere;rotate:var(--rot,0deg);transition:box-shadow .15s,scale .15s}
+.note.drag{cursor:grabbing;scale:1.06;box-shadow:.5rem .8rem 1.6rem rgba(0,0,0,.6);z-index:999}
+.note .tag{position:absolute;top:0;left:0;right:0;height:.45rem}
+.note.k0 .tag{background:#2563eb}.note.k1 .tag{background:#0d9488}
+.note .del{position:absolute;top:.45rem;right:.25rem;border:0;background:transparent;font-size:1.1rem;color:#6b7280;cursor:pointer;opacity:0;padding:.1rem .35rem}
+.note:hover .del{opacity:1}
+.note[contenteditable=true],.note .t[contenteditable=true]{cursor:text;outline:2px solid #1f2937}
+.c0{background:#fde68a}.c1{background:#f9a8d4}.c2{background:#7dd3fc}
+.note.exn{background:rgba(255,255,255,.92);border:2px dashed #0f766e;cursor:default;font-size:1.05rem;opacity:0;scale:.6;transition:opacity .4s,scale .4s}
+.note.exn.show{opacity:1;scale:1}
+.note.exn .badge{display:inline-block;font-size:.8rem;font-weight:900;color:#fff;background:#0f766e;border-radius:.3rem;padding:0 .35rem;margin-bottom:.2rem}
+.hint{color:var(--mut);font-size:1rem}
+.live{font-size:1.1rem;color:#cbd5e1;display:flex;align-items:center;gap:.4rem}.live b{color:var(--y)}
+.dot{width:.8rem;height:.8rem;border-radius:50%;background:#f59e0b;display:inline-block}.dot.ok{background:#4ade80;box-shadow:0 0 .6rem #4ade80}.dot.bad{background:#f87171}
+.qrmini{width:4.6rem;height:4.6rem;border-radius:.4rem;overflow:hidden;border:2px solid var(--y)}.qrmini svg{width:100%;height:100%;display:block}
+.note .who{display:block;font-size:.8rem;color:#6b7280;margin-top:.3rem;font-weight:700}
+#qrOverlay{position:fixed;inset:0;background:rgba(3,7,18,.9);display:none;align-items:center;justify-content:center;z-index:1000;cursor:zoom-out}
+#qrOverlay.on{display:flex}
+.qo-box{background:#fff;border-radius:1.4rem;padding:1.4rem 1.6rem;text-align:center;color:#0b1224;animation:qopop .35s ease-out}
+@keyframes qopop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.qo-qr svg{width:min(68vh,80vw);height:min(68vh,80vw);display:block;margin:0 auto}
+.qo-t{font-size:1.8rem;font-weight:900;margin-top:.5rem}
+.qo-u{font-size:.95rem;color:#475569;word-break:break-all;max-width:min(68vh,80vw);margin:.2rem auto}
+.qo-c{font-size:.95rem;color:#64748b}
+
+</style></head>
+<body><div class="app">
+<header><h1>📝 포스트잇 비교 챌린지</h1><div class="live"><span class="dot" id="dot"></span><span id="stat">연결 중…</span> · 받은 포스트잇 <b id="cnt">0</b></div><div class="qrmini" id="qrmini"></div><button class="btn clr" id="newroom" title="새 QR(새 방)로 다시 시작">새 방</button><a class="back" href="../index.html#14">◀ 슬라이드 14페이지로 돌아가기</a>
+<ul class="steps"><li><b>1단계 · 기준 3가지 선택</b><span>비교 기준 중 3가지 이상 고르기</span></li><li><b>2단계 · 포스트잇 작성·부착</b><span>핵심 차이를 적어 벽면에 붙이기</span></li><li><b>3단계 · 동료 비교·피드백</b><span>실행 예제로 오개념 바로잡기</span></li></ul></header>
+<div class="bar">
+  <div class="seg" id="kind"><button class="k0 on" data-k="0">컴파일러 (C, C++)</button><button class="k1" data-k="1">인터프리터 (Python)</button></div>
+  <input id="txt" maxlength="60" placeholder="핵심 차이를 적고 Enter (예: 실행 전에 오류를 찾는다)">
+  <span class="sw c0 on" data-c="0" title="노랑"></span><span class="sw c1" data-c="1" title="분홍"></span><span class="sw c2" data-c="2" title="하늘"></span>
+  <button class="btn add" id="add">+ 붙이기</button>
+  <button class="btn ex" id="ex">💡 정답 예시 보기</button>
+  <button class="btn clr" id="clr">모두 지우기</button>
+</div>
+<div class="board" id="board"><div class="ch">번역·실행 방식</div><div class="ch">실행 속도</div><div class="ch">수정 편의성</div><div class="ch">오류 확인 시점</div><div class="rh r0">컴파일러 (C, C++)</div><div class="zone r0" data-r="0" data-c="0"></div><div class="zone r0" data-r="0" data-c="1"></div><div class="zone r0" data-r="0" data-c="2"></div><div class="zone r0" data-r="0" data-c="3"></div><div class="rh r1">인터프리터 (Python)</div><div class="zone r1" data-r="1" data-c="0"></div><div class="zone r1" data-r="1" data-c="1"></div><div class="zone r1" data-r="1" data-c="2"></div><div class="zone r1" data-r="1" data-c="3"></div></div>
+<div class="hint">학생은 QR을 찍어 폰으로 보내면 고른 칸에 바로 붙습니다 · 포스트잇을 끌어서 알맞은 칸에 붙이세요 · 두 번 누르면 글자 수정 · 오른쪽 위 ✕ 로 삭제 · 위쪽 띠 색 = 파랑 컴파일러 / 청록 인터프리터</div>
+</div>
+<script>/* 작은 QR 코드 생성기 (바이트 모드, 오류정정 M, 버전 1~10). 외부 라이브러리 없이 동작. */
+const QR=(function(){
+"use strict";
+const ECC=[-1,10,16,26,18,24,16,18,22,22,26], BLK=[-1,1,1,1,2,2,4,4,4,5,5];
+function mul(x,y){let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z&255}
+function rsDiv(d){const r=new Array(d).fill(0);r[d-1]=1;let root=1;for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=mul(root,2)}return r}
+function rsRem(data,div){const r=new Array(div.length).fill(0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=mul(c,f))}return r}
+function rawMods(v){let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r}
+function dataCw(v){return Math.floor(rawMods(v)/8)-ECC[v]*BLK[v]}
+function alignPos(v){if(v===1)return[];const n=Math.floor(v/7)+2,size=v*4+17;const step=Math.ceil((v*4+4)/(n*2-2))*2;const r=[6];for(let p=size-7;r.length<n;p-=step)r.splice(1,0,p);return r}
+function encode(text){
+  const bytes=[...new TextEncoder().encode(text)];
+  let v=1;for(;v<=10;v++){if(4+8+bytes.length*8<=dataCw(v)*8)break}
+  if(v>10)throw new Error("QR: 글자가 너무 깁니다");
+  const bits=[];const put=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1)};
+  put(4,4);put(bytes.length,8);bytes.forEach(b=>put(b,8));
+  const cap=dataCw(v)*8;put(0,Math.min(4,cap-bits.length));while(bits.length%8)bits.push(0);
+  const data=[];for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(""),2));
+  for(let p=0xEC;data.length<dataCw(v);p^=0xEC^0x11)data.push(p);
+  // 블록 나누기 + 오류정정 + 섞기
+  const nb=BLK[v],el=ECC[v],raw=Math.floor(rawMods(v)/8),nShort=nb-raw%nb,sLen=Math.floor(raw/nb),div=rsDiv(el);
+  const blocks=[];for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+sLen-el+(i<nShort?0:1));k+=d.length;const e=rsRem(d,div);if(i<nShort)d.push(0);blocks.push(d.concat(e))}
+  const all=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sLen-el||j>=nShort)all.push(b[i])});
+  // 모듈 배치
+  const size=v*4+17,M=[...Array(size)].map(()=>new Array(size).fill(false)),F=[...Array(size)].map(()=>new Array(size).fill(false));
+  const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+  for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+  const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,y=cy+dy,d=Math.max(Math.abs(dx),Math.abs(dy));if(x>=0&&x<size&&y>=0&&y<size)set(x,y,d!==2&&d!==4)}};
+  finder(3,3);finder(size-4,3);finder(3,size-4);
+  const ap=alignPos(v),na=ap.length;
+  for(let i=0;i<na;i++)for(let j=0;j<na;j++){if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))continue;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(ap[i]+dx,ap[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+  const fmt=mask=>{const d=(0<<3)|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412,g=i=>((b>>>i)&1)===1;
+    for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+    for(let i=0;i<8;i++)set(size-1-i,8,g(i));for(let i=8;i<15;i++)set(8,size-15+i,g(i));set(8,size-8,true)};
+  fmt(0);
+  if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(v<<12)|r;for(let i=0;i<18;i++){const bit=((b>>>i)&1)===1,a=size-11+i%3,c=Math.floor(i/3);set(a,c,bit);set(c,a,bit)}}
+  let i=0;for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let vt=0;vt<size;vt++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-vt:vt;if(!F[y][x]&&i<all.length*8){M[y][x]=((all[i>>>3]>>>(7-(i&7)))&1)===1;i++}}}
+  const maskF=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+  const apply=m=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!F[y][x]&&maskF[m](x,y))M[y][x]=!M[y][x]};
+  const penalty=()=>{let p=0,dark=0;for(let y=0;y<size;y++){let rx=1,ry=1;for(let x=0;x<size;x++){if(M[y][x])dark++;if(x>0){if(M[y][x]===M[y][x-1]){rx++;if(rx===5)p+=3;else if(rx>5)p++}else rx=1;if(M[x][y]===M[x-1][y]){ry++;if(ry===5)p+=3;else if(ry>5)p++}else ry=1}
+      if(x<size-1&&y<size-1){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}}}
+    return p+Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10};
+  let best=0,bp=1e9;for(let m=0;m<8;m++){apply(m);fmt(m);const p=penalty();if(p<bp){bp=p;best=m}apply(m)}
+  apply(best);fmt(best);
+  return M;
+}
+function svg(text,dark){
+  const M=encode(text),n=M.length,q=4;let d="";
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])d+=`M${x+q},${y+q}h1v1h-1z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+2*q} ${n+2*q}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="${dark||"#000"}"/></svg>`;
+}
+return {svg,encode};
+})();
+
+/* 포스트잇 방(room): 강사 PC 브라우저에 12시간 유지. 학생 폰 → 중계(ntfy) → 강사 보드 */
+const ROOM=(function(){
+"use strict";
+const RELAY="https://ntfy.sh";            // 중계 서버 (직접 운영하는 ntfy 서버가 있으면 주소만 바꾸면 됨)
+const KEY="cviPostitRoom", TTL=12*3600*1000;
+function make(){const a="abcdefghijkmnpqrstuvwxyz23456789";let id="";const r=crypto.getRandomValues(new Uint8Array(10));r.forEach(x=>id+=a[x%a.length]);const o={id,t:Date.now()};try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}return o}
+function get(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.id&&Date.now()-o.t<TTL)return o}catch(e){}return make()}
+const topic=id=>"cvi-postit-"+id;
+/* QR 카드: 누르면 크게, 다시 누르면 원래대로 */
+function overlay(){
+  let ov=document.getElementById("qrOverlay");
+  if(!ov){ov=document.createElement("div");ov.id="qrOverlay";ov.innerHTML='<div class="qo-box"><div class="qo-qr"></div><div class="qo-t">📱 휴대폰 카메라로 QR을 찍어 참여하세요</div><div class="qo-u"></div><div class="qo-c">화면을 누르면 원래 크기로 돌아갑니다</div></div>';
+    ov.onclick=()=>ov.classList.remove("on");document.body.appendChild(ov)}
+  return ov;
+}
+function mountQR(el,url){
+  el.innerHTML=QR.svg(url);el.title="누르면 크게 보기";el.style.cursor="zoom-in";
+  el.onclick=ev=>{ev.stopPropagation();const ov=overlay();ov.querySelector(".qo-qr").innerHTML=QR.svg(url);ov.querySelector(".qo-u").textContent=url;ov.classList.add("on")};
+}
+return {RELAY,get,make,topic,mountQR};
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const D={"crit": ["번역·실행 방식", "실행 속도", "수정 편의성", "오류 확인 시점"], "rows": ["컴파일러 (C, C++)", "인터프리터 (Python)"], "ex": [["전체 일괄 번역 후 실행 파일 생성", "실행 속도가 매우 빠름", "수정 시 재번역(빌드) 필요", "오류는 번역 단계에서 사전 확인"], ["한 줄씩 해석하며 즉시 실행", "실행 속도가 상대적으로 느림", "수정 후 별도 빌드 없이 재실행", "오류는 실행 중 해당 줄에서 확인"]]};
+const board=document.getElementById("board"), txt=document.getElementById("txt");
+let kind=0, color=0, z=10, count=0; const placed={};
+document.querySelectorAll("#kind button").forEach(b=>b.onclick=()=>{kind=+b.dataset.k;document.querySelectorAll("#kind button").forEach(x=>x.classList.toggle("on",x===b));txt.focus()});
+document.querySelectorAll(".sw").forEach(s=>s.onclick=()=>{color=+s.dataset.c;document.querySelectorAll(".sw").forEach(x=>x.classList.toggle("on",x===s));txt.focus()});
+const rnd=()=>((Math.random()*5)-2.5).toFixed(1)+"deg";
+function rem(){return parseFloat(getComputedStyle(document.documentElement).fontSize)}
+function zoneAt(x,y){return [...board.querySelectorAll(".zone")].find(zn=>{const r=zn.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom})}
+function make(text,k,c,zr,zc,who){
+  const n=document.createElement("div");n.className=`note c${c} k${k}`;n.style.setProperty("--rot",rnd());
+  n.innerHTML='<div class="tag"></div><button class="del" title="삭제">✕</button><div class="t"></div>';
+  n.querySelector(".t").textContent=text;
+  // 새 포스트잇은 보드 왼쪽 아래에서 계단식으로 등장
+  if(who){const w=document.createElement("span");w.className="who";w.textContent="📱 "+who;n.appendChild(w)}
+  const b=board.getBoundingClientRect(), R=rem();
+  board.appendChild(n);
+  if(zr!==undefined){ // 학생이 고른 칸 안 빈자리 근처에 놓기
+    const zn=board.querySelector(`.zone[data-r="${zr}"][data-c="${zc}"]`).getBoundingClientRect();
+    const k2=(placed[zr+"-"+zc]=(placed[zr+"-"+zc]||0)+1)-1;
+    const cols=Math.max(1,Math.floor((zn.width-.4*R)/(n.offsetWidth*.55)));
+    const x=zn.left-b.left+.3*R+(k2%cols)*n.offsetWidth*.55+(Math.random()*.6*R);
+    const y=zn.top-b.top+.3*R+Math.floor(k2/cols)%4*1.6*R+(Math.random()*.6*R);
+    n.style.left=Math.min(x,zn.right-b.left-n.offsetWidth)+"px";n.style.top=Math.min(y,zn.bottom-b.top-n.offsetHeight)+"px";
+  }else{
+    const x=1*R+(count%6)*1.4*R, y=b.height-8*R-(count%6)*.6*R; count++;
+    n.style.left=x+"px";n.style.top=Math.max(3*R,y)+"px";
+  }
+  n.style.zIndex=++z;drag(n);
+  n.querySelector(".del").onclick=ev=>{ev.stopPropagation();n.remove()};
+  n.ondblclick=()=>{const t=n.querySelector(".t");t.contentEditable="true";t.focus();document.getSelection().selectAllChildren(t);t.onblur=()=>{t.contentEditable="false";if(!t.textContent.trim())n.remove()};t.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();t.blur()}}};
+  return n;
+}
+function drag(n){
+  let sx,sy,ox,oy,id=null;
+  n.addEventListener("pointerdown",ev=>{
+    if(ev.target.closest(".del")||ev.target.isContentEditable)return;
+    id=ev.pointerId;n.setPointerCapture(id);n.classList.add("drag");n.style.zIndex=++z;
+    sx=ev.clientX;sy=ev.clientY;ox=n.offsetLeft;oy=n.offsetTop;
+  });
+  n.addEventListener("pointermove",ev=>{
+    if(ev.pointerId!==id)return;
+    const bw=board.clientWidth,bh=board.clientHeight;
+    n.style.left=Math.max(0,Math.min(bw-n.offsetWidth,ox+ev.clientX-sx))+"px";
+    n.style.top=Math.max(0,Math.min(bh-n.offsetHeight,oy+ev.clientY-sy))+"px";
+    board.querySelectorAll(".zone").forEach(zn=>zn.classList.remove("hot"));
+    const zn=zoneAt(ev.clientX,ev.clientY);if(zn)zn.classList.add("hot");
+  });
+  const end=ev=>{if(ev.pointerId!==id)return;id=null;n.classList.remove("drag");board.querySelectorAll(".zone").forEach(zn=>zn.classList.remove("hot"))};
+  n.addEventListener("pointerup",end);n.addEventListener("pointercancel",end);
+}
+function add(){const v=txt.value.trim();if(!v){txt.focus();return}make(v,kind,color);txt.value="";txt.focus()}
+document.getElementById("add").onclick=add;
+txt.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&!ev.isComposing)add()});
+document.getElementById("clr").onclick=()=>{if(confirm("학생 포스트잇을 모두 지울까요? (정답 예시는 남습니다)"))board.querySelectorAll(".note:not(.exn)").forEach(n=>n.remove())};
+/* QR 참여: 학생 폰 → 중계 → 이 보드 */
+const room=ROOM.get(), joinURL=new URL("join.html?r="+room.id,location.href).href;
+ROOM.mountQR(document.getElementById("qrmini"),joinURL);
+document.getElementById("newroom").onclick=()=>{if(confirm("새 QR로 다시 시작할까요? 지금 보드의 포스트잇은 지워집니다.")){ROOM.make();location.reload()}};
+const seen=new Set(), dot=document.getElementById("dot"), stat=document.getElementById("stat"), cnt=document.getElementById("cnt");
+let got=0;
+function onMsg(m){
+  if(!m||m.event!=="message"||seen.has(m.id))return;seen.add(m.id);
+  let p;try{p=JSON.parse(m.message)}catch(e){return}
+  (p.items||[]).forEach(it=>{if(typeof it.t==="string"&&it.t.trim()&&it.k>=0&&it.k<=1&&it.c>=0&&it.c<=3){make(it.t.slice(0,60),it.k,[0,1,2].includes(it.col)?it.col:0,it.k,it.c,(p.n||"").slice(0,12));got++}});
+  cnt.textContent=got;
+}
+function connect(){
+  const es=new EventSource(`${ROOM.RELAY}/${ROOM.topic(room.id)}/sse?since=${Math.floor(room.t/1000)}`);
+  es.onopen=()=>{dot.className="dot ok";stat.textContent="연결됨 (QR로 참여)"};
+  es.onmessage=ev=>{try{onMsg(JSON.parse(ev.data))}catch(e){}};
+  es.onerror=()=>{dot.className="dot bad";stat.textContent="연결 끊김 · 자동 재연결 중…"};
+}
+connect();
+/* 정답 예시: 각 칸 오른쪽 위에 점선 포스트잇 */
+let exOn=false;
+document.getElementById("ex").onclick=function(){
+  exOn=!exOn;this.classList.toggle("on",exOn);this.textContent=exOn?"💡 정답 예시 숨기기":"💡 정답 예시 보기";
+  board.querySelectorAll(".exn").forEach(n=>n.remove());
+  if(!exOn)return;
+  const b=board.getBoundingClientRect(), R=rem();
+  board.querySelectorAll(".zone").forEach((zn,k)=>{
+    const r=zn.getBoundingClientRect(), row=+zn.dataset.r, col=+zn.dataset.c;
+    const n=document.createElement("div");n.className=`note exn k${row}`;
+    n.innerHTML='<div class="tag"></div><span class="badge">예시</span><div class="t"></div>';
+    n.querySelector(".t").textContent=D.ex[row][col];
+    n.style.width=Math.min(11*R,r.width-.8*R)+"px";
+    n.style.left=(r.right-b.left-Math.min(11*R,r.width-.8*R)-.4*R)+"px";n.style.top=(r.top-b.top+.4*R)+"px";n.style.zIndex=5;
+    board.appendChild(n);setTimeout(()=>n.classList.add("show"),120*k);
+  });
+};
+})();
+</script>
+</body></html>
