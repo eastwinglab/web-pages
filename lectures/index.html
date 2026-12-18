@@ -3,6 +3,8 @@
 <title>컴파일러 vs 인터프리터</title><style>:root{--bg:#0b1224;--fg:#f8fafc;--mut:#9fb0c8;--card:#131c33;--line:#2a3858;--y:#fde68a;--b:#60a5fa;--t:#2dd4bf;--r:#f87171;--g:#4ade80;--p:#a78bfa}
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:clamp(6px,min(1.08vw,1.9vh),26px)}
+@media(max-width:700px){html{font-size:clamp(11px,min(1.08vw,1.9vh),26px)}}
+.slide.fitting,.slide.fitting *{animation:none!important;transition:none!important}
 html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Malgun Gothic","맑은 고딕",sans-serif;overflow:hidden}
 button{font-family:inherit;cursor:pointer}
 #deck{position:fixed;left:0;right:0;top:0;bottom:4.4rem}
@@ -698,6 +700,29 @@ const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
 slides.forEach((s,i)=>{const b=document.createElement("button");b.textContent=i+1;b.title=s.dataset.title;b.onclick=()=>go(i);dots.appendChild(b)});
 const H={};  // 페이지별 진입/이탈 처리
 
+/* 화면 자동 맞춤: 태블릿 글자 크기 설정·글꼴 차이 등으로 내용이 넘치면(스크롤·겹침) 넘치지 않을 때까지 전체 글자 크기를 조금씩 줄인다 */
+const FIT_SKIP=".glass,.term,.tout,.qq,canvas,.rail,.blk,.bar";
+function overflowing(s){
+  const sb=s.getBoundingClientRect().bottom;  // (배경 장식 ::before 는 일부러 밖으로 나가 있으므로 제외)
+  if([...s.children].some(c=>c.getBoundingClientRect().bottom>sb+1))return true;
+  for(const e of s.querySelectorAll("*")){
+    if(e.closest(FIT_SKIP))continue;
+    const oy=getComputedStyle(e).overflowY;
+    if((oy==="auto"||oy==="scroll"||oy==="hidden")&&e.clientHeight>0&&e.scrollHeight>e.clientHeight+1)return true;
+  }
+  const n=s.querySelector(".s16 .next, .next.a");
+  if(s.classList.contains("s16")&&n){const t=n.getBoundingClientRect().top;if([...s.querySelectorAll(".chk")].some(c=>c.getBoundingClientRect().bottom>t-2))return true}
+  return false;
+}
+function fitSlide(s){
+  const html=document.documentElement;html.style.fontSize="";
+  if(innerWidth<=700)return;
+  s.classList.add("fitting");
+  const base=parseFloat(getComputedStyle(html).fontSize);let f=base;
+  while(overflowing(s)&&f>base*.6){f*=.96;html.style.fontSize=f.toFixed(2)+"px"}
+  s.classList.remove("fitting");void s.offsetWidth;
+}
+let fitT=null;window.addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(()=>fitSlide(slides[cur]),150)});
 function go(i){
   i=Math.max(0,Math.min(N-1,i));
   const old=slides[cur]; if(H[cur+1]&&H[cur+1].leave) H[cur+1].leave(old);
@@ -710,6 +735,7 @@ function go(i){
   prev.classList.toggle("hide",i===0); next.classList.toggle("hide",i===N-1);
   history.replaceState(null,"","#"+(i+1));
   if(H[i+1]&&H[i+1].enter) H[i+1].enter(s);
+  fitSlide(s);
 }
 menu.onclick=()=>chap.showModal();
 slides.forEach((s,i)=>{const b=document.createElement("button");b.textContent=String(i+1).padStart(2,"0")+"　"+s.dataset.title;b.onclick=()=>{chap.close();go(i)};chap.append(b)});
