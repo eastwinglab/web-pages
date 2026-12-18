@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>컴파일러 vs 인터프리터</title><style>:root{--bg:#0b1224;--fg:#f8fafc;--mut:#9fb0c8;--card:#131c33;--line:#2a3858;--y:#fde68a;--b:#60a5fa;--t:#2dd4bf;--r:#f87171;--g:#4ade80;--p:#a78bfa}
 *{box-sizing:border-box;margin:0;padding:0}
-html{font-size:clamp(11px,min(1.08vw,1.9vh),26px)}
+html{font-size:clamp(6px,min(1.08vw,1.9vh),26px)}
 html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Malgun Gothic","맑은 고딕",sans-serif;overflow:hidden}
 button{font-family:inherit;cursor:pointer}
 #deck{position:fixed;left:0;right:0;top:0;bottom:4.4rem}
@@ -43,13 +43,6 @@ button{font-family:inherit;cursor:pointer}
 .nav{position:fixed;top:50%;transform:translateY(-50%);width:2.7rem;height:2.7rem;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--fg);font-size:1.6rem;line-height:1;opacity:.4;transition:opacity .2s,background .2s,color .2s;z-index:5}
 .nav:hover{opacity:1;background:var(--y);color:#0b1224}
 .nav.prev{left:.5rem}.nav.next{right:.5rem}.nav.hide{display:none}
-#menu{position:fixed;left:1rem;bottom:1rem;z-index:6;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:99rem;padding:.6rem 1rem;font-size:1rem;font-weight:800;box-shadow:0 .3rem 1rem rgba(0,0,0,.28);transition:background .2s,color .2s,border-color .2s}
-#menu:hover{background:var(--y);border-color:var(--y);color:#0b1224}
-#chap{width:min(36rem,90vw);max-height:85vh;overflow:auto;margin:auto;padding:1rem;background:#111c34;color:var(--fg);border:1px solid #466489;border-radius:1rem;box-shadow:0 1rem 3rem #0008}
-#chap::backdrop{background:#040916cc}
-.toc-head{font-size:1.35rem;font-weight:900;color:var(--y);padding:.2rem .5rem .7rem}
-#chap button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--fg);padding:.55rem .65rem;font-size:1rem;border-radius:.4rem}
-#chap button:hover,#chap button:focus-visible{background:#204780;outline:0}
 /* 공용 */
 .keybox{background:rgba(253,230,138,.12);border:2px solid var(--y);color:var(--y);border-radius:.8rem;padding:.8rem 1.2rem;font-size:1.5rem;font-weight:700;text-align:center}
 .keybox.left{text-align:left}
@@ -65,7 +58,7 @@ button{font-family:inherit;cursor:pointer}
 /* 1 표지 */
 .s1{background:#060b18;justify-content:center;align-items:center}
 #rain{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
-.cover{position:relative;z-index:1;width:min(92vw,90rem);text-align:center}
+.cover{position:relative;z-index:1;text-align:center}
 .cv-sub{color:var(--y);font-size:1.5rem;font-weight:700;margin-bottom:1.4rem}
 .cv-title{display:flex;align-items:center;justify-content:center;gap:1.6rem;font-size:6.6rem;font-weight:900;line-height:1.15}
 .cv-l{background:linear-gradient(90deg,#60a5fa,#6366f1);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -73,18 +66,8 @@ button{font-family:inherit;cursor:pointer}
 .cv-vs b{display:flex;align-items:center;justify-content:center;width:5.2rem;height:5.2rem;border-radius:50%;background:var(--y);color:#0b1224;font-size:2.2rem;box-shadow:0 0 1.6rem rgba(253,230,138,.55)}
 .slide.active .cv-vs b{animation:beat 2.4s 1.8s ease-in-out infinite}
 @keyframes beat{50%{transform:scale(1.07);box-shadow:0 0 2.6rem rgba(253,230,138,.8)}}
-.cover-compare{display:flex;align-items:center;justify-content:center;gap:1.25rem;margin:.8rem auto 1.1rem}
-.cover-side{width:min(25vw,23rem);min-width:0;display:flex;flex-direction:column;align-items:center;gap:.2rem;font-size:1.55rem;font-weight:900;line-height:1.25}
-.cover-side.compiler{color:#93c5fd}.cover-side.interpreter{color:#5eead4}
-.cover-side img{display:block;width:min(15vw,18rem);max-height:24vh;object-fit:contain;filter:drop-shadow(0 1rem 1.7rem #3569ff66)}
-.cover-side.interpreter img{filter:drop-shadow(0 1rem 1.7rem #18ffc644)}
-.slide.active .cover-side img{animation:coverFloat 4s ease-in-out infinite}
-.slide.active .cover-side.interpreter img{animation-delay:-2s}
-@keyframes coverFloat{50%{transform:translateY(-.6rem) rotate(2deg)}}
-.cover-vs{color:var(--y);font-size:1.45rem;font-weight:900;text-shadow:0 0 .8rem rgba(253,230,138,.55)}
-.cv-info{margin-top:2.6rem;font-size:calc(1.5rem + 4pt);line-height:1.7;color:#cbd5e1}
-.cv-name{font-size:calc(1.63rem + 4pt);font-weight:800;color:#f8fafc}
-@media(max-width:700px){.cv-title{font-size:min(6vw,5rem);gap:.5rem}.cv-vs b{width:3.5rem;height:3.5rem;font-size:1.7rem}.cover-compare{gap:.35rem;margin:.4rem auto .6rem}.cover-side{width:28vw;font-size:1.1rem}.cover-side img{width:min(24vw,12rem);max-height:18vh}.cv-info{margin-top:1rem;font-size:1.2rem}#menu{left:.55rem;bottom:4.7rem;padding:.5rem .75rem;font-size:.9rem}}
+.cv-info{margin-top:2.6rem;font-size:1.5rem;line-height:1.7;color:#cbd5e1}
+.cv-name{font-size:1.63rem;font-weight:800;color:#f8fafc}
 /* 2 강사 */
 .ins{flex-direction:row;gap:1.6rem;align-items:center;justify-content:center}
 .ins figure{flex:1;height:100%;display:flex;align-items:center;justify-content:center;min-width:0}
@@ -92,6 +75,7 @@ button{font-family:inherit;cursor:pointer}
 .ins img:hover{transform:translateY(-.4rem);border-color:var(--y)}
 /* 3 경주 */
 .s14 .hd{padding-right:18rem}
+.s2 .hd{padding-right:10rem}
 .demo-btn{position:absolute;top:2.2rem;right:3.4rem;background:linear-gradient(90deg,#fde68a,#f59e0b);color:#0b1224;font-weight:800;font-size:1.35rem;padding:.7rem 1.3rem;border-radius:99rem;text-decoration:none;box-shadow:0 0 1.2rem rgba(253,230,138,.5);transition:transform .2s;z-index:3}
 .demo-btn:hover{transform:translateY(-.25rem)}
 .race{display:grid;grid-template-columns:1fr 4.2rem 1fr;gap:.6rem;min-height:0}
@@ -311,26 +295,29 @@ button{font-family:inherit;cursor:pointer}
 .crit{text-align:center;background:var(--y);color:#0b1224;font-weight:800;font-size:1.3rem;border-radius:99rem;padding:.55rem .4rem}
 /* 16 퀴즈 */
 .reset{position:absolute;top:2.4rem;right:3.4rem;background:#0e1630;z-index:3}
-.quiz{gap:1rem}
-.qcs{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;min-height:0}
-.qc{background:#131c33;border:1px solid #2a3858;border-radius:1.2rem;padding:1.3rem 1.5rem;display:flex;flex-direction:column;gap:.8rem;min-height:0}
+.quiz{gap:1.1rem}
+/* 세 카드의 칸(이름표/질문/선택지/빈칸/정답/버튼)을 한 격자로 맞춰, 질문 줄 수가 달라도 세로 위치가 같게 */
+.qcs{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto 5rem minmax(0,1fr) auto auto;column-gap:1.4rem;row-gap:.7rem;min-height:0}
+.qc{background:#131c33;border:1px solid #2a3858;border-radius:1.2rem;padding:1.3rem 1.5rem;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:.8rem;min-height:0}
+.qc>.tagc{grid-row:1;justify-self:start}.qc>.qq{grid-row:2}.qc>.opts{grid-row:3}.qc>.ans{grid-row:5}.qc>.chk{grid-row:6}
 .tagc{align-self:flex-start;background:var(--p);color:#0b1224;font-weight:800;font-size:1.5rem;border-radius:.6rem;padding:.3rem .8rem}
-.qq{font-size:1.9rem;font-weight:800;line-height:1.45;min-height:calc(1.45 * 1.9rem * 3)}
+.qq{font-size:1.75rem;font-weight:800;line-height:1.42;min-height:calc(1.42 * 1.75rem * 3)}
 .opts{height:5rem;display:flex;gap:.7rem;align-items:stretch}
 .opt{flex:1;background:#18223d;border:2px solid #3a4c74;color:var(--fg);font-size:1.5rem;font-weight:800;border-radius:.8rem;white-space:nowrap;transition:all .25s}
 .opt.sel{border-color:var(--y);box-shadow:0 0 .8rem rgba(253,230,138,.4)}
 .opt.right{border-color:var(--g);background:rgba(74,222,128,.18);color:var(--g)}
 .opt.wrong{border-color:var(--r);background:rgba(248,113,113,.18);color:var(--r)}
 .selfans{flex:1;border:2px dashed #4b5b7e;border-radius:.8rem;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:1.5rem;font-weight:700}
-.ans{margin-top:auto;background:rgba(74,222,128,.12);border:2px solid var(--g);color:var(--g);font-size:1.8rem;font-weight:800;border-radius:.8rem;padding:.7rem 1rem;text-align:center;visibility:hidden}
+.ans{background:rgba(74,222,128,.12);border:2px solid var(--g);color:var(--g);font-size:1.8rem;font-weight:800;border-radius:.8rem;padding:.7rem 1rem;text-align:center;visibility:hidden}
 .qc.done .ans{visibility:visible;animation:pop .5s}
-.chk{background:#2563eb;color:#fff;border:0;border-radius:.8rem;padding:1.1rem;font-size:1.6rem;font-weight:900;width:100%}
-.s16 .quiz .next{flex:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;background:linear-gradient(90deg,rgba(167,139,250,.18),rgba(45,212,191,.14));border:2px solid var(--p);border-radius:.9rem;padding:.8rem 1.3rem;font-size:1.5rem}
-.s16 .quiz .next b{color:var(--y)}.s16 .quiz .next .prep{color:#cbd5e1;white-space:nowrap}
+.chk{background:#2563eb;color:#fff;border:0;border-radius:.8rem;padding:.9rem;font-size:1.5rem;font-weight:900;width:100%}
+.next{flex:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1.2rem;align-items:center;font-size:1.3rem!important;background:linear-gradient(90deg,rgba(167,139,250,.18),rgba(45,212,191,.14));border:2px solid var(--p);border-radius:.9rem;padding:.8rem 1.3rem;font-size:1.5rem}
+.next b{color:var(--y)}.next .prep{color:#cbd5e1;white-space:nowrap}
 .qr14{display:flex;gap:1.2rem;align-items:center;background:rgba(253,230,138,.08);border:2px solid var(--y);border-radius:1rem;padding:.8rem 1.2rem}
 .qr14 .qrbox{width:7.5rem;height:7.5rem;flex:none;border-radius:.4rem;overflow:hidden;transition:transform .2s}.qr14 .qrbox:hover{transform:scale(1.05)}
 .qr14 .qrbox svg{width:100%;height:100%;display:block}
 .qr14 b{display:block;font-size:1.6rem;color:var(--y)}.qr14 span{font-size:1.2rem;color:#cbd5e1}
+.s2 .demo-btn{font-size:1.05rem;padding:.45rem .95rem;top:2.4rem;box-shadow:0 0 .7rem rgba(253,230,138,.4)}
 #qrOverlay{position:fixed;inset:0;background:rgba(3,7,18,.9);display:none;align-items:center;justify-content:center;z-index:1000;cursor:zoom-out}
 #qrOverlay.on{display:flex}
 .qo-box{background:#fff;border-radius:1.4rem;padding:1.4rem 1.6rem;text-align:center;color:#0b1224;animation:qopop .35s ease-out}
@@ -339,104 +326,6 @@ button{font-family:inherit;cursor:pointer}
 .qo-t{font-size:1.8rem;font-weight:900;margin-top:.5rem}
 .qo-u{font-size:.95rem;color:#475569;word-break:break-all;max-width:min(68vh,80vw);margin:.2rem auto}
 .qo-c{font-size:.95rem;color:#64748b}
-
-/* 슬라이드별 겹침·잘림 방지 — 기존 내용 및 동작 유지 */
-.s3 .lane,.s12 .elane{min-width:0}
-.s3 .tout,.s12 .tout{min-height:0;overflow:auto;overflow-wrap:anywhere}
-.s3 .lhd{flex-wrap:wrap}
-.s3 .step{min-width:0;overflow-wrap:anywhere}
-/* 5: 카드 내부에서 그림만 남은 높이에 맞추며 텍스트는 줄바꿈 */
-.s5 .duel{grid-template-columns:minmax(0,1fr) 4.2rem minmax(0,1fr)}
-.s5 .side,.s5 .k5{min-width:0}
-.s5 .pair5{grid-template-columns:repeat(2,minmax(0,1fr))}
-.s5 .k5{gap:.55rem}
-.s5 .k5 .stage{flex:1 1 7.2rem;min-height:3.4rem;max-height:9rem;width:100%;margin:auto 0}
-.s5 .stage img{max-height:100%;max-width:80%;height:auto;width:auto}
-.s5 .k5c{white-space:normal;text-align:center;max-width:100%;overflow-wrap:anywhere}
-.s5 .cbox{overflow-wrap:anywhere;min-height:0}
-.s5 .side.code{white-space:normal}
-.s5 .vs5{overflow:auto;padding:.2rem .3rem .3rem}
-.s5 .duel{min-height:0;flex:1 1 0;grid-template-rows:minmax(0,1fr)}
-.s5 .side,.s5 .pair5,.s5 .k5{min-height:0}
-.s5 .k5{overflow:auto}
-.s5 .pair5{grid-template-rows:minmax(0,1fr)}
-.s5 .k5 .stage{flex:1 1 0;min-height:2.5rem}
-.s5 #scr5{flex:0 0 auto;min-width:0;margin-top:.7rem;line-height:1.4;overflow-wrap:anywhere}
-/* 7·8: 제목과 확대 등장 장면 및 카드 사이 화살표 간격 */
-.s7 .an-txt,.s8 .an-txt{justify-content:safe center;overflow-y:auto}
-.s7 .board,.s8 .board{gap:2.4rem 2.4rem;grid-template-rows:repeat(2,minmax(0,1fr))}
-.s7 .scn,.s8 .scn{min-width:0;gap:.4rem}
-.s7 .scn-fig,.s8 .scn-fig{min-height:0}
-.s7 .scn-q,.s8 .scn-q{overflow-wrap:anywhere}
-.slide.active.s7 .board.zoom,.slide.active.s8 .board.zoom{animation-name:boardZoomSafe}
-@keyframes boardZoomSafe{from{opacity:0;transform:scale(1.035);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-/* 9: 애니메이션 레일과 핵심 문구가 같은 세로 공간을 점유하지 않도록 예약 */
-.s9 .fl{gap:1.7rem;justify-content:safe center}
-.s9 .frow{flex:none;min-width:0;padding-bottom:2.9rem}
-.s9 .fnodes,.s9 .node{min-width:0}
-.s9 .node{overflow-wrap:anywhere}
-.s9 .keybox{flex:none}
-.s9 .fl{overflow:auto}
-/* 10: 범례/지표/주석을 명확히 구분하고 제목 아래부터 흐르게 배치 */
-.s10 .bars{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto repeat(3,minmax(min-content,1fr)) auto;align-content:start;justify-items:stretch;width:100%;gap:.85rem;overflow:auto;padding:.2rem 0 .15rem}
-.s10 .legend{flex-wrap:wrap;line-height:1.4;flex:none}
-.s10 .legend span{flex:none}
-.s10 .met{min-width:0;width:100%;display:flex;flex-direction:column;justify-content:center}
-.s10 .mname{line-height:1.3;margin-bottom:.35rem}
-.s10 .bar{flex:none;width:100%;height:2.6rem;margin-bottom:.32rem}
-.s10 .bar:last-child{margin-bottom:0}
-.s10 .bar span{font-size:1.3rem}
-.s10 .note{line-height:1.4}
-/* 11·15: 높은 표는 제목 쪽으로 밀리지 않고 본문 내에서만 스크롤 */
-.s11 .tbl,.s15 .sum{justify-content:safe center;overflow:auto}
-.s11 .grid,.s11 .ref,.s15 .sr{flex:none}
-.s11 .td,.s15 .sc{min-width:0;overflow-wrap:anywhere}
-/* 13·14: 우측 버튼 자리 확보 */
-.s13 .hd{padding-right:21rem}
-.s13 .face{overflow:auto;min-width:0}
-.s13 .face h3,.s13 .face p{overflow-wrap:anywhere}
-.s13 .face .fbtn{flex:none}
-.s13 .flips{grid-template-columns:repeat(3,minmax(0,1fr))}
-.s14 .hd{padding-right:19rem}
-.s14 .psts{min-width:0;max-height:100%;overflow-y:auto}
-.s14 .psts .pst,.s14 .psts .qr14{flex:none}
-.s14 .pst>div,.s14 .qr14>div:last-child{min-width:0;overflow-wrap:anywhere}
-/* 16: 선택지·정답·다음 차시가 카드 밖으로 밀리지 않게 배치 */
-.s16 .hd{padding-right:8rem}
-.s16 .qcs{grid-template-columns:repeat(3,minmax(0,1fr))}
-.s16 .qc{min-width:0;overflow:auto}
-.s16 .qq{min-height:0;flex:1 0 auto;overflow-wrap:anywhere}
-.s16 .opts{flex:none;height:auto;min-height:5rem}
-.s16 .opt{min-width:0;white-space:normal;overflow-wrap:anywhere;padding:.35rem}
-.s16 .ans,.s16 .chk{flex:none;overflow-wrap:anywhere}
-.s16 .quiz .next{flex-wrap:wrap}
-.s16 .quiz .next .prep{white-space:normal}
-@media(max-aspect-ratio:4/3){
-  .s5 .k5 .stage{min-height:2.5rem}
-  .s5 .k5{padding:.55rem}
-  .s9 .flab{width:9rem}
-  .s9 .node{padding:1.5rem .4rem;font-size:1.5rem}
-  .s9 .arr{padding:0 .5rem}
-  .s10 .bar{height:2.1rem}
-  .s10 .bars{gap:.65rem}
-  .s13 .face,.s16 .qc{padding:1rem}
-}
-@media(max-width:700px){
-  .s5 .duel{grid-template-columns:1fr;grid-template-rows:auto auto auto;flex:none}
-  .s5 .mid5{min-height:3.6rem}
-  .s5 .mid5::before{display:none}
-  .s5 .pair5{min-height:22rem}
-  .s7 .an,.s8 .an,.s14 .post{flex-direction:column;align-items:stretch;overflow:auto}
-  .s7 .an-txt,.s8 .an-txt{flex:none;overflow:visible}
-  .s7 .board,.s8 .board{flex:none;min-height:30rem}
-  .s13 .hd,.s14 .hd,.s16 .hd{padding-right:0}
-  .s13 .timer,.s14 .demo-btn,.s16 .reset{position:static;align-self:flex-end;flex:none;margin-bottom:.6rem}
-  .s13 .flips,.s16 .qcs{grid-template-columns:1fr;overflow:auto}
-  .s13 .flip{min-height:20rem}
-  .s16 .qc{min-height:25rem}
-  .s14 .psts{max-height:none;overflow:visible;flex:none}
-  .s14 .pimg{height:auto;min-height:15rem}
-}
 </style></head>
 <body>
 <main id="deck">
@@ -444,14 +333,10 @@ button{font-family:inherit;cursor:pointer}
 <div class="cover">
   <div class="cv-sub a rise" style="--d:.15s">프로그래밍 언어 응용 · 1-1. 언어별 특성 파악</div>
   <div class="cv-title"><span class="cv-l a fromL" style="--d:.5s">컴파일러</span><span class="cv-vs a pop" style="--d:1.1s"><b>vs</b></span><span class="cv-r a fromR" style="--d:.5s">인터프리터</span></div>
-  <div class="cover-compare" aria-label="컴파일러와 인터프리터 비교">
-    <div class="cover-side compiler a rise" style="--d:.8s"><img src="images/cover-compiler.svg" alt="컴파일러 로봇"></div>
-    <span class="cover-vs a pop" style="--d:1.1s">VS</span>
-    <div class="cover-side interpreter a rise" style="--d:1.1s"><img src="images/cover-interpreter.svg" alt="인터프리터 로봇"></div>
-  </div>
-  <div class="cv-info a rise" style="--d:1.6s">정보기술개발<br>[주말12차] 4분반<br><br><span class="cv-name">신동익</span></div>
+  <div class="cv-info a rise" style="--d:1.6s">정보기술개발<br>[주말12차] 4분반<br><span class="cv-name">신동익</span></div>
 </div></section>
 <section class="slide t1 s2" data-n="2" data-title="강사 소개"><header class="hd"><h1 class="a rise" style="--d:.2s">강사 소개</h1></header>
+<a class="demo-btn a pop" style="--d:.6s" href="https://eastwinglab.github.io/web-pages/webtoons/job-teachers/" target="_blank" rel="noopener">📖 웹툰</a>
 <div class="body ins"><figure class="a rise" style="--d:0.5s"><img src="images/instructor-1.jpg" alt="강사 소개 1"></figure><figure class="a rise" style="--d:1.0s"><img src="images/instructor-2.jpg" alt="강사 소개 2"></figure><figure class="a rise" style="--d:1.5s"><img src="images/instructor-3.jpg" alt="강사 소개 3"></figure></div></section>
 <section class="slide t1 s3" data-n="3" data-title="3 + 4, 누가 먼저 답을 낼까?"><header class="hd"><span class="pill a rise" style="--d:.1s">도입 1/3 · 먼저 맞혀 보기</span><h1 class="a rise" style="--d:.2s">3 + 4, 누가 먼저 답을 낼까?</h1></header>
 <div class="body race">
@@ -480,25 +365,24 @@ print(a + b)</pre>
   <div class="g-sent a rise" style="--d:1.2s">컴파일러와 인터프리터의 차이점을 구분하여 설명하기</div>
   <div class="g-row"><div class="g-item a pop c0" style="--d:1.70s"><div class="g-circ">01</div><div class="g-lab">번역·실행 방식</div></div><div class="g-item a pop c1" style="--d:1.95s"><div class="g-circ">02</div><div class="g-lab">실행 속도</div></div><div class="g-item a pop c2" style="--d:2.20s"><div class="g-circ">03</div><div class="g-lab">수정 편의성</div></div><div class="g-item a pop c3" style="--d:2.45s"><div class="g-circ">04</div><div class="g-lab">오류 확인 시점</div></div></div>
 </div></section>
-<section class="slide t1 s5" data-n="5" data-title="자연 언어 vs 프로그래밍 언어"><header class="hd"><span class="pill a rise" style="--d:.1s">도입 3/3 · 먼저 알아둘 것</span><h1 class="a rise" style="--d:.2s">자연 언어 vs 프로그래밍 언어</h1></header>
+<section class="slide t1 s5" data-n="5" data-title="자연언어 vs 프로그래밍 언어"><header class="hd"><span class="pill a rise" style="--d:.1s">도입 3/3 · 먼저 알아둘 것</span><h1 class="a rise" style="--d:.2s">자연언어 vs 프로그래밍 언어</h1></header>
 <div class="body vs5">
   <div class="duel">
     <section class="side nat a fromL" style="--d:.4s">
-      <h2>자연 언어 (한국어, 영어)</h2><p>사람 간 소통 · 문맥에 따라 유연하게 해석</p>
-      <div class="pair5"><div class="k5 nat a rise" style="--d:0.9s"><div class="k5h">#1. 사람에게 주문</div><div class="stage a wipe" style="--d:1.1s"><img src="images/natural-1.svg" alt="손을 든 사람"></div><div class="bub">&quot;음… 아까 그거,<br>따뜻하게 하나요~&quot;</div><div class="k5c">자연어: 모호해도 OK!</div></div><div class="k5 nat a rise" style="--d:1.3s"><div class="k5h">#2. 찰떡같이 응대</div><div class="stage a wipe" style="--d:1.1s"><img src="images/natural-2.svg" alt="커피를 건네는 바리스타"></div><div class="bub">&quot;아메리카노 따뜻하게요?<br>네! 바로 드릴게요!&quot;</div><div class="k5c">사람: 문맥으로 해석!</div></div></div>
+      <h2>자연언어 (한국어, 영어)</h2><p>사람 간 소통 · 문맥에 따라 유연하게 해석</p>
+      <div class="pair5"><div class="k5 nat a rise" style="--d:0.9s"><div class="k5h">#1. 사람에게 주문</div><div class="stage a wipe" style="--d:1.1s"><img src="images/natural-1.png" alt="손을 든 사람"></div><div class="bub">&quot;음… 아까 그거,<br>따뜻하게 하나요~&quot;</div><div class="k5c">자연어: 모호해도 OK!</div></div><div class="k5 nat a rise" style="--d:1.3s"><div class="k5h">#2. 찰떡같이 응대</div><div class="stage a wipe" style="--d:1.1s"><img src="images/natural-2.png" alt="요리사"></div><div class="bub">&quot;아메리카노 따뜻하게요?<br>네! 바로 드릴게요!&quot;</div><div class="k5c">사람: 문맥으로 해석!</div></div></div>
     </section>
     <div class="mid5 a pop" style="--d:.9s"><b>VS</b></div>
     <section class="side code a fromR" style="--d:.4s">
       <h2>프로그래밍 언어 (C, Python)</h2><p>컴퓨터에게 명령 · 엄격한 문법과 동일한 실행</p>
-      <div class="pair5"><div class="k5 code a wipe" style="--d:1.7s"><div class="k5h">#3. 로봇에게 주문</div><div class="stage a wipe" style="--d:1.1s"><img src="images/natural-3.svg" alt="로봇"></div><pre class="cbox err" data-type="ERROR:
-명령을 이해 불가!"></pre><div class="k5c">컴퓨터: 정확해야만 해!</div></div><div class="k5 code a wipe" style="--d:2.1s"><div class="k5h">#4. 코드로 주문</div><div class="stage a wipe" style="--d:1.1s"><img src="images/natural-4.svg" alt="노트북"></div><pre class="cbox ok" data-type="order(&quot;아메리카노&quot;,
+      <div class="pair5"><div class="k5 code a wipe" style="--d:1.7s"><div class="k5h">#3. 로봇에게 주문</div><div class="stage a wipe" style="--d:1.1s"><img src="images/natural-3.png" alt="로봇"></div><pre class="cbox err" data-type="ERROR:
+명령을 이해 불가!"></pre><div class="k5c">컴퓨터: 정확해야만 해!</div></div><div class="k5 code a wipe" style="--d:2.1s"><div class="k5h">#4. 코드로 주문</div><div class="stage a wipe" style="--d:1.1s"><img src="images/natural-4.png" alt="노트북"></div><pre class="cbox ok" data-type="order(&quot;아메리카노&quot;,
       hot=True)
 → 주문 완료 [200 OK]"></pre><div class="k5c">코드: 완벽한 커뮤니케이션!</div></div></div>
     </section>
   </div>
-</div>
-<div class="keybox" id="scr5" data-text="핵심 연결: 사람이 쓴 코드를 기계어(0, 1)로 바꾸는 번역기 필요"></div>
-</section>
+  <div class="keybox" id="scr5" data-text="핵심 연결: 사람이 쓴 코드를 기계어(0, 1)로 바꾸는 번역기 필요"></div>
+</div></section>
 <section class="slide t2 s6" data-n="6" data-title="소스코드가 실행되기까지"><div class="sec">
   <div class="sec-l">
     <div class="sec-k a rise" style="--d:.1s">전개</div>
@@ -511,36 +395,36 @@ print(a + b)</pre>
 </div></section>
 <section class="slide t2 s7" data-n="7" data-title="컴파일러 = 책 전체를 번역해 출판하기"><header class="hd"><span class="pill a rise" style="--d:.1s">전개 1/7 · 비유로 이해하기 · 컴파일러</span><h1 class="a rise" style="--d:.2s">컴파일러 = 책 전체를 번역해 출판하기</h1></header><div class="body an"><div class="an-txt"><blockquote class="a rise" style="--d:.5s">&quot;한 권을 미리 완성해 두면 읽을 때 막힘없다&quot;</blockquote><ul><li class="a fromL" data-k="0" style="--d:1.2s"><span class="ic">📖</span><div><b>일괄 번역</b><span>원고 전체를 기계어로 변환</span></div></li><li class="a fromL" data-k="1" style="--d:2.6s"><span class="ic">📦</span><div><b>완성본 생성</b><span>독립 실행 파일(.exe) 출력</span></div></li><li class="a fromL" data-k="2" style="--d:4.0s"><span class="ic">⚡</span><div><b>초고속 실행</b><span>읽을 때 재번역 불필요</span></div></li><li class="a fromL warn" data-k="3" style="--d:5.4s"><span class="ic">🐞</span><div><b>수정 부담</b><span>오타 수정 시 책 재인쇄 필요</span></div></li></ul></div><div class="board a zoom" style="--d:.6s"><div class="scn a pop" data-k="0" style="--d:1.2s">
   <div class="scn-h"><span class="no">1</span>원고 접수</div>
-  <div class="scn-fig"><img src="images/compiler-1.svg" alt="#1. 원고 접수"></div>
+  <div class="scn-fig"><img src="images/compiler-1.png" alt="#1. 원고 접수"></div>
   <div class="scn-q">&quot;원고 전체<br>(소스코드)입니다&quot;</div>
   <div class="scn-c">소스코드 전체</div></div><div class="scn a pop" data-k="1" style="--d:2.6s">
   <div class="scn-h"><span class="no">2</span>전체 번역</div>
-  <div class="scn-fig"><img src="images/compiler-2.svg" alt="#2. 전체 번역"></div>
+  <div class="scn-fig"><img src="images/compiler-2.png" alt="#2. 전체 번역"></div>
   <div class="scn-q">&quot;다 번역하고 나서<br>출판할게요…&quot;</div>
   <div class="scn-c">컴파일 시간 소요</div></div><div class="scn a pop" data-k="2" style="--d:4.0s">
   <div class="scn-h"><span class="no">3</span>출판 완료</div>
-  <div class="scn-fig"><img src="images/compiler-3.svg" alt="#3. 출판 완료"></div>
+  <div class="scn-fig"><img src="images/compiler-3.png" alt="#3. 출판 완료"></div>
   <div class="scn-q">&quot;출판 완료!&quot;</div>
   <div class="scn-c">실행 파일 생성</div></div><div class="scn a pop warn" data-k="3" style="--d:5.4s">
   <div class="scn-h"><span class="no">4</span>오타 발견!</div>
-  <div class="scn-fig"><img src="images/compiler-4.svg" alt="#4. 오타 발견!"></div>
+  <div class="scn-fig"><img src="images/compiler-4.png" alt="#4. 오타 발견!"></div>
   <div class="scn-q">&quot;오타 하나 때문에<br>재인쇄라니…&quot;</div>
   <div class="scn-c">수정/배포의 어려움</div></div><span class="sa s0"><i class="a pop" style="--d:1.9s">→</i></span><span class="sa s1"><i class="a pop" style="--d:3.3s">→</i></span><span class="sa s2"><i class="a pop" style="--d:4.7s">→</i></span></div></div></section>
 <section class="slide t2 s8" data-n="8" data-title="인터프리터 = 한 문장씩 동시통역하기"><header class="hd"><span class="pill a rise" style="--d:.1s">전개 2/7 · 비유로 이해하기 · 인터프리터</span><h1 class="a rise" style="--d:.2s">인터프리터 = 한 문장씩 동시통역하기</h1></header><div class="body an rev"><div class="board a zoom" style="--d:.6s"><div class="scn a pop" data-k="0" style="--d:1.2s">
   <div class="scn-h"><span class="no">1</span>한 문장씩 전달</div>
-  <div class="scn-fig"><img src="images/interpreter-1.svg" alt="#1. 한 문장씩 전달"></div>
+  <div class="scn-fig"><img src="images/interpreter-1.png" alt="#1. 한 문장씩 전달"></div>
   <div class="scn-q">&quot;첫 문장입니다&quot;</div>
   <div class="scn-c">한 줄씩 번역/실행</div></div><div class="scn a pop" data-k="1" style="--d:2.6s">
   <div class="scn-h"><span class="no">2</span>바로 통역</div>
-  <div class="scn-fig"><img src="images/interpreter-2.svg" alt="#2. 바로 통역"></div>
+  <div class="scn-fig"><img src="images/interpreter-2.png" alt="#2. 바로 통역"></div>
   <div class="scn-q">&quot;바로 전해 드립니다&quot;</div>
   <div class="scn-c">즉시 실행 (대기X)</div></div><div class="scn a pop" data-k="2" style="--d:4.0s">
   <div class="scn-h"><span class="no">3</span>즉시 수정</div>
-  <div class="scn-fig"><img src="images/interpreter-3.svg" alt="#3. 즉시 수정"></div>
+  <div class="scn-fig"><img src="images/interpreter-3.png" alt="#3. 즉시 수정"></div>
   <div class="scn-q">&quot;수정해도 바로 반영!&quot;</div>
   <div class="scn-c">수정이 간편함</div></div><div class="scn a pop warn" data-k="3" style="--d:5.4s">
   <div class="scn-h"><span class="no">4</span>통역사의 고충</div>
-  <div class="scn-fig"><img src="images/interpreter-4.svg" alt="#4. 통역사의 고충"></div>
+  <div class="scn-fig"><img src="images/interpreter-4.png" alt="#4. 통역사의 고충"></div>
   <div class="scn-q">&quot;매번 통역하느라<br>힘들어요…&quot;</div>
   <div class="scn-c">반복으로 인한 속도 저하</div></div><span class="sa s0"><i class="a pop" style="--d:1.9s">→</i></span><span class="sa s1"><i class="a pop" style="--d:3.3s">→</i></span><span class="sa s2"><i class="a pop" style="--d:4.7s">→</i></span></div><div class="an-txt"><blockquote class="a rise" style="--d:.5s">&quot;출판 기다림 없이 바로 듣고 즉시 전달&quot;</blockquote><ul><li class="a fromR" data-k="0" style="--d:1.2s"><span class="ic">🗣</span><div><b>순차 해석</b><span>코드를 한 줄씩 실시간 번역</span></div></li><li class="a fromR" data-k="1" style="--d:2.6s"><span class="ic">▶</span><div><b>즉시 시작</b><span>별도 실행 파일 생성 없음</span></div></li><li class="a fromR" data-k="2" style="--d:4.0s"><span class="ic">🔄</span><div><b>수정 편리</b><span>문장 수정 후 즉시 다시 실행</span></div></li><li class="a fromR warn" data-k="3" style="--d:5.4s"><span class="ic">🐢</span><div><b>속도 한계</b><span>매번 통역 과정이 소요됨</span></div></li></ul></div></div></section>
 <section class="slide t2 s9" data-n="9" data-title="소스코드 번역·실행 흐름 비교"><header class="hd"><span class="pill a rise" style="--d:.1s">전개 3/7 · 동작 원리</span><h1 class="a rise" style="--d:.2s">소스코드 번역·실행 흐름 비교</h1></header>
@@ -584,8 +468,8 @@ print(a + b)</pre>
   <div class="face front"><h3>C. 우주선 궤도 제어</h3><p>도중에 런타임 오류나면 대형사고.<br>실행 전 100% 검증 필요!</p><button class="fbtn">[의논 후 확인]</button></div>
   <div class="face back"><h3>정답: 컴파일러</h3><p>실행 전 문법과 구조를 모두 검증하여 안정성 확보</p><button class="fbtn back-btn">다시 문제 보기</button></div></div></div></div><div class="act a rise" style="--d:1.3s">활동 방법: 상황 A, B, C에 &#x27;컴파일러/인터프리터&#x27; 중 무엇이 맞을지 짝과 의논하세요.</div></div></section>
 <section class="slide t3 s14" data-n="14" data-title="포스트잇 비교 챌린지"><header class="hd"><span class="pill a rise" style="--d:.1s">확인하기 · 직접 정리해 보기</span><h1 class="a rise" style="--d:.2s">포스트잇 비교 챌린지</h1></header>
-<a class="demo-btn a pop" style="--d:.6s" href="https://padlet.com/eastwing89/vs-s026hmv20nue8prpzxoe" target="_blank" rel="noopener noreferrer">📝 Padlet 보드 열기 ▶</a>
-<div class="body post"><div class="psts"><div class="pst a fromL c0" style="--d:0.6s"><span class="sq">1</span><div><b>1단계 · QR로 Padlet 입장</b><span>휴대폰 카메라로 QR을 찍고 보드에 들어가기</span></div></div><div class="pst a fromL c1" style="--d:1.5s"><span class="sq">2</span><div><b>2단계 · 비교 포스트잇 게시</b><span>비교 기준별로 컴파일러와 인터프리터의 차이를 적어 게시하기</span></div></div><div class="pst a fromL c2" style="--d:2.4s"><span class="sq">3</span><div><b>3단계 · 동료 게시물 비교·피드백</b><span>다른 게시물을 읽고 댓글로 생각을 나누기</span></div></div><div class="qr14 a fromL" style="--d:3.2s"><div class="qrbox" id="qr14"></div><div><b>📱 Padlet QR로 참여</b><span>QR을 찍어 Padlet 보드에서 포스트잇을 게시하세요 · QR을 누르면 크게 보기</span></div></div></div><figure class="pimg a pop" style="--d:1s"><img src="images/postit-challenge.svg" alt="포스트잇 비교 챌린지"></figure></div></section>
+<a class="demo-btn a pop" style="--d:.6s" href="postit/index.html">📝 포스트잇 보드 열기 ▶</a>
+<div class="body post"><div class="psts"><div class="pst a fromL c0" style="--d:0.6s"><span class="sq">1</span><div><b>1단계 · 기준 3가지 선택</b><span>비교 기준 중 3가지 이상 고르기</span></div></div><div class="pst a fromL c1" style="--d:1.5s"><span class="sq">2</span><div><b>2단계 · 포스트잇 작성·부착</b><span>핵심 차이를 적어 벽면에 붙이기</span></div></div><div class="pst a fromL c2" style="--d:2.4s"><span class="sq">3</span><div><b>3단계 · 동료 비교·피드백</b><span>실행 예제로 오개념 바로잡기</span></div></div><div class="qr14 a fromL" style="--d:3.2s"><div class="qrbox" id="qr14"></div><div><b>📱 QR로 참여</b><span>휴대폰으로 찍어 포스트잇을 보내면 보드에 바로 붙습니다 · QR을 누르면 크게 보기</span></div></div></div><figure class="pimg a pop" style="--d:1s"><img src="images/postit.png" alt="포스트잇 비교 챌린지"></figure></div></section>
 <section class="slide t3 s15" data-n="15" data-title="오늘 배운 내용 한눈에 정리하기"><header class="hd"><span class="pill a rise" style="--d:.1s">정리 1/2 · 오늘 배운 것</span><h1 class="a rise" style="--d:.2s">오늘 배운 내용 한눈에 정리하기</h1></header><div class="body sum"><div class="sr hdr a rise" style="--d:.4s"><div class="sc cp">컴파일러 (C, C++)</div><div></div><div class="sc ip">인터프리터 (Python)</div></div><div class="sr a rise" style="--d:0.9s"><div class="sc"><i>✔</i>전체 일괄 번역 후 실행 파일 생성</div><div class="crit">번역·실행 방식</div><div class="sc"><i>✔</i>한 줄씩 해석하며 즉시 실행</div></div><div class="sr a rise" style="--d:1.6s"><div class="sc"><i>✔</i>실행 속도가 매우 빠름</div><div class="crit">실행 속도</div><div class="sc"><i>✔</i>실행 속도가 상대적으로 느림</div></div><div class="sr a rise" style="--d:2.3s"><div class="sc"><i>✔</i>수정 시 재번역(빌드) 필요</div><div class="crit">수정 편의성</div><div class="sc"><i>✔</i>수정 후 별도 빌드 없이 재실행</div></div><div class="sr a rise" style="--d:3.0s"><div class="sc"><i>✔</i>오류는 번역 단계에서 사전 확인</div><div class="crit">오류 확인 시점</div><div class="sc"><i>✔</i>오류는 실행 중 해당 줄에서 확인</div></div></div></section>
 <section class="slide t3 s16" data-n="16" data-title="확인 퀴즈 및 다음 차시 예고"><header class="hd"><span class="pill a rise" style="--d:.1s">정리 2/2 · 확인 퀴즈와 다음 수업</span><h1 class="a rise" style="--d:.2s">확인 퀴즈 및 다음 차시 예고</h1></header>
 <button class="ghost reset a pop" style="--d:.5s" id="reset16">↻ 다시</button>
@@ -594,7 +478,6 @@ print(a + b)</pre>
 </main>
 <button class="nav prev" id="prev" aria-label="이전">‹</button><button class="nav next" id="next" aria-label="다음">›</button>
 <div id="progress"><span></span></div>
-<button id="menu">☰　목차</button><dialog id="chap"><div class="toc-head">강의 목차</div></dialog>
 <nav id="dots"></nav>
 <script>/* 작은 QR 코드 생성기 (바이트 모드, 오류정정 M, 버전 1~10). 외부 라이브러리 없이 동작. */
 const QR=(function(){
@@ -676,7 +559,6 @@ return {RELAY,get,make,topic,mountQR};
 const slides=[...document.querySelectorAll(".slide")], N=slides.length;
 const dots=document.getElementById("dots"), bar=document.querySelector("#progress span");
 const prev=document.getElementById("prev"), next=document.getElementById("next");
-const menu=document.getElementById("menu"), chap=document.getElementById("chap");
 let cur=0, timers=[];
 const later=(ms,f)=>{timers.push(setTimeout(f,ms))};
 const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
@@ -696,12 +578,8 @@ function go(i){
   history.replaceState(null,"","#"+(i+1));
   if(H[i+1]&&H[i+1].enter) H[i+1].enter(s);
 }
-menu.onclick=()=>chap.showModal();
-slides.forEach((s,i)=>{const b=document.createElement("button");b.textContent=String(i+1).padStart(2,"0")+"　"+s.dataset.title;b.onclick=()=>{chap.close();go(i)};chap.append(b)});
-chap.onclick=e=>{if(e.target===chap)chap.close()};
 prev.onclick=()=>go(cur-1); next.onclick=()=>go(cur+1);
 document.addEventListener("keydown",e=>{
-  if(chap.open)return;
   if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();go(cur+1)}
   else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();go(cur-1)}
   else if(e.key==="Home")go(0); else if(e.key==="End")go(N-1);
@@ -857,8 +735,7 @@ document.getElementById("reset16").onclick=()=>reset16(slides[15]);
 H[16]={enter:reset16};
 
 /* 14 QR 참여 */
-const PADLET_URL="https://padlet.com/eastwing89/vs-s026hmv20nue8prpzxoe";
-ROOM.mountQR(document.getElementById("qr14"),PADLET_URL);
+ROOM.mountQR(document.getElementById("qr14"),new URL("postit/join.html?r="+ROOM.get().id,location.href).href);
 document.addEventListener("keydown",e=>{const o=document.getElementById("qrOverlay");if(o&&o.classList.contains("on")&&e.key==="Escape")o.classList.remove("on")});
 const h=parseInt(location.hash.slice(1),10);
 go(h>=1&&h<=N?h-1:0);
