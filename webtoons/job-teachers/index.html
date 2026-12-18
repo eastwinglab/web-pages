@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>직업훈련교사를 위한 주말 없는 6주 — 전 6화 완결 웹툰</title>
+  <meta name="description" content="27년 차 IT 팀장 이준호의 현대건설기술교육원 6주 주말반 직업훈련교사 도전기 (총 6화 · 27컷 완결)" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-soft: #f1f4f8;
+      --text: #16181d;
+      --text-muted: #5a6270;
+      --border: rgba(22, 24, 29, 0.08);
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+      --header-bg: rgba(255, 255, 255, 0.86);
+      --narration-bg: #1f2430;
+      --narration-text: #f8fafc;
+      --bubble-bg: #ffffff;
+      --bubble-border: #dce3ee;
+      --junho: #1e40af;
+      --seoyeon: #b45309;
+      --hyunwoo: #0f766e;
+      --doyoon: #4d7c0f;
+      --teacher: #6d28d9;
+      --other: #475569;
+    }
+    [data-theme="dark"] {
+      --bg: #0c0e13;
+      --surface: #141821;
+      --surface-soft: #1b212d;
+      --text: #eef1f6;
+      --text-muted: #9aa3b2;
+      --border: rgba(255, 255, 255, 0.09);
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      --header-bg: rgba(12, 14, 19, 0.86);
+      --narration-bg: #090b0f;
+      --narration-text: #e2e8f0;
+      --bubble-bg: #1e2533;
+      --bubble-border: #2e384d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Reading progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: transparent;
+      z-index: 300;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .ctrl-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .ctrl-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Episode Nav Pills */
+    .ep-nav {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 6px 16px 10px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ep-nav::-webkit-scrollbar { display: none; }
+    .ep-pill {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+    .ep-pill:hover, .ep-pill.current {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(37, 99, 235, 0.25);
+    }
+
+    /* Hero Cover */
+    .hero {
+      max-width: 820px;
+      margin: 24px auto 18px;
+      padding: 0 16px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #172554 0%, #1e3a8a 52%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 36px 28px 30px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -60px; top: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.65rem, 4vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .hero-sub {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 580px;
+      margin-bottom: 20px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .hero-meta span {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* Character Sheet Collapsible */
+    .cast-section {
+      max-width: 820px;
+      margin: 0 auto 28px;
+      padding: 0 16px;
+    }
+    details.cast-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    details.cast-card summary {
+      padding: 14px 20px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+    }
+    details.cast-card summary::-webkit-details-marker { display: none; }
+    details.cast-card summary::after {
+      content: "열어보기 ▾";
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    details.cast-card[open] summary::after { content: "접기 ▴"; }
+    .cast-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .cast-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      margin-top: 14px;
+      background: var(--surface-soft);
+    }
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .cast-item {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+    .cast-item strong {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 2px;
+    }
+
+    /* Main Reader Container */
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 16px 72px;
+    }
+    .episode {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 38px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 104px;
+    }
+    .ep-header {
+      padding: 26px 24px 18px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, transparent 100%);
+    }
+    .ep-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .ep-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .ep-date {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .ep-header h2 {
+      font-size: clamp(1.22rem, 3vw, 1.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .ep-subject {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Cut Panels */
+    .cuts {
+      padding: 18px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    .cut {
+      display: flex;
+      flex-direction: column;
+    }
+    .cut-frame {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .cut-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .cut-num {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Dialogue / Bubbles */
+    .dialogue-wrap {
+      margin-top: -12px;
+      padding: 0 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+    body.hide-dialogue .dialogue-wrap {
+      display: none;
+    }
+    .narration {
+      background: var(--narration-bg);
+      color: var(--narration-text);
+      padding: 11px 15px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+    }
+    .bubble {
+      background: var(--bubble-bg);
+      border: 1.5px solid var(--bubble-border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      max-width: 92%;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      align-self: flex-start;
+    }
+    .bubble.right {
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+    .bubble.left {
+      border-bottom-left-radius: 4px;
+    }
+    .speaker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+      letter-spacing: -0.01em;
+    }
+    .sp-junho { color: var(--junho); }
+    .sp-seoyeon { color: var(--seoyeon); }
+    .sp-hyunwoo { color: var(--hyunwoo); }
+    .sp-doyoon { color: var(--doyoon); }
+    .sp-teacher { color: var(--teacher); }
+    .sp-other { color: var(--other); }
+    [data-theme="dark"] .sp-junho { color: #93c5fd; }
+    [data-theme="dark"] .sp-seoyeon { color: #fcd34d; }
+    [data-theme="dark"] .sp-hyunwoo { color: #5eead4; }
+    [data-theme="dark"] .sp-doyoon { color: #bef264; }
+    [data-theme="dark"] .sp-teacher { color: #c4b5fd; }
+    [data-theme="dark"] .sp-other { color: #cbd5e1; }
+
+    .line-text {
+      font-size: 0.93rem;
+      line-height: 1.58;
+      color: var(--text);
+    }
+
+    /* Episode Footer */
+    .ep-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .ep-footer a {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .ep-footer a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 20px 16px 48px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 600px) {
+      .hero-card { padding: 26px 20px 22px; border-radius: 18px; }
+      .ep-header { padding: 20px 16px 14px; }
+      .cuts { padding: 14px 10px 16px; gap: 22px; }
+      .bubble { max-width: 96%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top"><span class="brand-dot"></span>직업훈련교사를 위한 주말 없는 6주</a>
+      <div class="controls">
+        <button class="ctrl-btn" id="toggleDialogue" type="button">대사 숨김</button>
+        <button class="ctrl-btn" id="toggleTheme" type="button">다크 모드</button>
+      </div>
+    </div>
+    <nav class="ep-nav" id="epNav" aria-label="회차 이동"></nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-card">
+      <span class="hero-eyebrow">Vocational Training Instructor · 전 6화 완결</span>
+      <h1>직업훈련교사를 위한 주말 없는 6주</h1>
+      <p class="hero-sub">27년 차 IT 팀장 이준호가 서울 대림동 현대건설기술교육원 주말반(6주 과정)에 입성해 AI, 상담 실습, NCS, 지도안을 넘어 신입 직업훈련교사로 거듭나는 기록.</p>
+      <div class="hero-meta">
+        <span>총 6화 · 27컷</span>
+        <span>교육기간 11.15 ~ 12.20</span>
+        <span>시연 제한시간 17분</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cast-section">
+    <details class="cast-card">
+      <summary>등장인물 고정 시트 보기 (4인방)</summary>
+      <div class="cast-body">
+        <img class="cast-img" src="./images/characters.webp" srcset="./images/characters-640.webp 640w, ./images/characters.webp 1024w" sizes="(max-width: 680px) 100vw, 760px" alt="등장인물 4인방 캐릭터 시트" loading="lazy" />
+        <div class="cast-grid">
+          <div class="cast-item"><strong class="sp-junho">이준호 (54세)</strong>IT 시스템 운영·개발 27년 차 팀장. AI엔 서툴지만 진심으로 배우는 주인공.</div>
+          <div class="cast-item"><strong class="sp-seoyeon">박서연 (29세)</strong>홍보·마케팅 4년 차. AI 프롬프트와 PPT 디자인의 에이스.</div>
+          <div class="cast-item"><strong class="sp-hyunwoo">정현우 (44세)</strong>사회복지·상담 12년 차. 경청과 공감으로 조원을 지켜주는 버팀목.</div>
+          <div class="cast-item"><strong class="sp-doyoon">강도윤 (32세)</strong>동네 베이커리 7년 차 제빵사. 성실한 현장파이자 주말반 전우.</div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <main id="reader"></main>
+
+  <footer>
+    <p><strong>직업훈련교사를 위한 주말 없는 6주</strong> — 54세 IT 팀장의 현대건설기술교육원 도전기 · 전 6화(27컷) 완결</p>
+    <p>GitHub Pages 정적 웹툰 뷰어 · 모든 일러스트는 창작 재현 이미지입니다.</p>
+  </footer>
+
+  <script>
+    const STORY = [{"n": 1, "date": "11.15(일)", "title": "54세, 계급장을 떼고 전산실에 앉다", "subject": "오리엔테이션 / 직업능력개발 훈련 개관", "cuts": [{"scene": "금요일 밤 10시 30분. 텅 빈 IT 회사 사무실, 차가운 듀얼 모니터의 빛. 준호가 안경을 벗어 눈가를 문지른다. 창밖 서울 야경.", "lines": [["내레이션", "27년 동안 서버는 수없이 재부팅했다. 그런데 내 인생의 다음 화면은 아직 열리지 않았다."], ["준호", "퇴직하고 나면… 나는 뭘 할 수 있을까."]], "prompt": "Wide cinematic office at 10:30 PM Friday, empty Korean IT company, Lee Junho alone before dual desktop monitors rubbing tired eyes, thin glasses slightly lifted, dark Seoul skyline, blue monitor glow and warm desk lamp, restrained existential mood.", "asset": {"w": 1024, "h": 307, "src": "./images/ep01-01.webp", "mobile": "./images/ep01-01-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "일요일 아침 8시 40분. 대림동 교육원 건물 앞, 백팩을 메고 워크북을 가슴에 안은 준호의 낮은 앵글. 겨울 초입의 맑은 빛.", "lines": [["내레이션", "11월 15일, 오전 8시 40분. 서울 대림동 현대건설기술교육원. 오늘부터는 팀장이 아닌 수강생이다."], ["준호", "그래. 처음부터 다시 배워 보자."]], "prompt": "Early Sunday morning 8:40 AM in Daerim-dong Seoul, realistic modest Korean vocational training center entrance, sign area blank, Lee Junho with backpack holding thick paper workbook against chest, determined expression, low eye-level angle, crisp autumn-winter daylight.", "asset": {"w": 1024, "h": 333, "src": "./images/ep01-02.webp", "mobile": "./images/ep01-02-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "2층 전산실1 문턱. 줄지은 PC와 종이 교재 사이에서 서연, 현우, 도윤이 돌아본다. 준호가 어색하게 허리를 숙인다.", "lines": [["내레이션", "2층 전산실1. 여섯 주 동안 함께할 강의실에 들어섰다."], ["준호", "안녕하세요. 이준호입니다. 많이 배우겠습니다."], ["서연", "안녕하세요! 여기 빈자리 있어요."], ["도윤", "저는 빵 만드는 강도윤입니다."], ["현우", "정현우입니다. 같이 잘해 봐요."]], "prompt": "Doorway into realistic second-floor Korean computer classroom, rows of desktop PCs, paper workbooks, Lee Junho awkwardly bowing greeting, seated Park Seoyeon beige bob-haired woman smiling, Jeong Hyeonwoo olive sweater calm, Kang Doyun check shirt friendly, clear four distinct faces.", "asset": {"w": 1024, "h": 305, "src": "./images/ep01-03.webp", "mobile": "./images/ep01-03-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "강단 스크린에는 법령과 기관·NCS 관련 개념이 연달아 소개된다. 준호는 사각 안경을 올리며 빈칸 많은 노트에 급히 적는다.", "lines": [["강사", "국민평생직업능력개발법, 심사평가원, NCS 확인강사. 오늘은 전체 체계부터 살펴보겠습니다."], ["준호", "(속으로) 잠깐만… 시스템 용어보다 더 낯선데?"]], "prompt": "Classroom lecture, generic abstract charts without lettering on projection screen, instructor in foreground, Lee Junho pushing rectangular glasses up and hurriedly handwriting in thick workbook, faint sweat, rows of unused desktop monitors, warm daylight.", "asset": {"w": 1024, "h": 307, "src": "./images/ep01-04.webp", "mobile": "./images/ep01-04-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "형광펜으로 워크북의 신중년 교직훈련과정 부분을 짚는 손에서 준호의 잔잔한 미소로 시선을 옮긴다.", "lines": [["내레이션", "신중년 교직훈련과정. 만 40세 이상 고숙련자가 쌓아 온 숙련을 다음 사람에게 전할 기회."], ["준호", "평생직장은 끝나도 평생직업은 지금부터다."]], "prompt": "Intimate over-shoulder close-up of Lee Junho highlighting an abstract line of a thick paper workbook with yellow highlighter, his mature face and glasses softly visible, hopeful subtle smile, warm late-morning classroom light, no readable marks.", "asset": {"w": 1024, "h": 284, "src": "./images/ep01-05.webp", "mobile": "./images/ep01-05-640.webp", "mobileW": 640, "native": "original-crop"}}]}, {"n": 2, "date": "11.21(토)~22(일)", "title": "AI 프롬프트보다 어려운 ‘사람의 마음’", "subject": "훈련생상담 및 취업지도 / 직업훈련교사를 위한 생성형 AI 활용", "cuts": [{"scene": "프롬프트 화면 앞에서 커서를 바라보는 준호. 키보드 위에 두 손가락만 올려놓고 망설인다.", "lines": [["준호", "서버 설정은 눈 감고도 하는데… AI한테는 뭐라고 시켜야 하지?"], ["내레이션", "27년 경력도 처음 배우는 기술 앞에서는 초보였다."]], "prompt": "Lee Junho baffled by generic AI chat interface with blank abstract input box on desktop monitor, two index fingers hovering over keyboard, puzzled brow, Korean vocational computer lab, daylight, subtle humor.", "asset": {"w": 1024, "h": 311, "src": "./images/ep02-01.webp", "mobile": "./images/ep02-01-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "서연이 화면을 짚어 역할·목표·조건을 나눠 설명한다. 준호는 몸을 돌려 메모한다.", "lines": [["서연", "목표랑 대상부터 구체적으로 알려 주세요. 결과물 형식도 정하고요."], ["준호", "아, 업무 요청서처럼! 다시 한번만 알려 주실래요?"]], "prompt": "Park Seoyeon in beige knit, short bob, pointing politely toward Lee Junho's desktop monitor, Lee leaning forward taking handwritten notes in workbook, respectful peer mentoring, natural posture and eye contact, same computer lab.", "asset": {"w": 1024, "h": 314, "src": "./images/ep02-02.webp", "mobile": "./images/ep02-02-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "모니터 뒤로 의자 네 개를 둥글게 모은 조. 클립보드와 상담 매뉴얼을 무릎에 둔 네 사람.", "lines": [["현우", "상담자, 수강생, 관찰자 두 명. 역할을 돌아가면서 해 볼까요?"], ["준호", "고민을 들으면 해결책부터 말하면 되는 거 아닌가요?"], ["현우", "우선 끝까지 들어 보는 거죠."]], "prompt": "Four adult Korean trainees seated in a small circle of four chairs between desktop PC rows, Lee Junho navy cardigan, Park Seoyeon beige, Jeong Hyeonwoo olive knit holding clipboard, Kang Doyun check shirt, role-play counseling, full group wide composition.", "asset": {"w": 1024, "h": 305, "src": "./images/ep02-03.webp", "mobile": "./images/ep02-03-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "수강생 역할의 준호가 고개를 숙인다. 상담자 도윤이 차분히 기다렸다가 다정하게 말을 건넨다. 준호의 눈가가 촉촉해진다.", "lines": [["준호", "나이가 들어서 새로 시작하는 게… 솔직히 겁납니다."], ["도윤", "저도 빵 처음 태웠을 때 그랬어요. 지금 불안하신 거, 당연한 거 아닐까요?"], ["내레이션", "충고보다 먼저 마음을 알아주는 말."]], "prompt": "Emotional counseling close-up, Kang Doyun in check shirt gently listening with sincere empathetic expression, Lee Junho as trainee slightly teary behind thin rectangular glasses, eye contact, no exaggerated crying, blurred classroom chairs.", "asset": {"w": 1024, "h": 292, "src": "./images/ep02-04.webp", "mobile": "./images/ep02-04-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "준호가 상담 매뉴얼을 덮고 수강생 도윤과 눈을 맞춘다. 서연과 현우는 관찰 체크표에 긍정적인 표시를 한다.", "lines": [["준호", "그동안 많이 힘드셨겠네요. 어떤 점이 가장 걱정되세요?"], ["도윤", "제 이야기를 끝까지 들어주시니까 편하네요."], ["현우", "좋았어요. 해결하기 전에 이해하는 상담."]], "prompt": "Lee Junho closing paper counseling manual and listening attentively to Kang Doyun at eye level, Park Seoyeon and Jeong Hyeonwoo smiling and marking clipboard checklist with abstract marks only, warm realistic four-person scene.", "asset": {"w": 1024, "h": 314, "src": "./images/ep02-05.webp", "mobile": "./images/ep02-05-640.webp", "mobileW": 640, "native": "original-crop"}}]}, {"n": 3, "date": "11.28(토)~29(일)", "title": "허리 파스와 함께 버틴 ‘외계어 NCS’", "subject": "NCS기반 훈련과정 계획 수립", "cuts": [{"scene": "평일 늦은 밤 서버 장애 대응. 경고를 나타내는 추상 그래프가 떠 있는 화면 앞, 준호의 굳은 눈빛과 식은 커피.", "lines": [["준호", "장애 원인 잡았습니다. 복구까지 확인하고 퇴근하겠습니다."], ["내레이션", "주중에는 여전히 팀장. 주말에는 다시 학생."]], "prompt": "Late weekday Korean IT office, Lee Junho exhausted but focused handling a server outage, dual monitors with abstract alert graphs, cold coffee, blue night light, dark navy cardigan and pale blue shirt.", "asset": {"w": 1024, "h": 384, "src": "./images/ep03-01.webp", "mobile": "./images/ep03-01-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "주말 8시간째 전산실. 능력단위·수행준거·KSA 자료와 두꺼운 워크북이 펼쳐져 있고 준호가 허리를 짚는다.", "lines": [["강사", "훈련 목표와 수행준거, 지식·기술·태도를 연결해 보세요."], ["준호", "능력단위… 수행준거… 왜 읽어도 또 헷갈리지?"], ["내레이션", "하루 여덟 시간, 허리와 눈이 먼저 지쳤다."]], "prompt": "Late afternoon vocational lab, Lee Junho rubbing lower back and tired eyes, thick stack of paper competency workbooks and abstract document diagrams beside desktop PC, classmates studying blurred behind, realistic fatigue.", "asset": {"w": 1024, "h": 383, "src": "./images/ep03-02.webp", "mobile": "./images/ep03-02-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "일요일 저녁 지하철. 검은 창에 겹친 준호의 반사된 얼굴. 허리 쪽 셔츠 위를 가볍게 두드린다.", "lines": [["준호", "이 나이에 꼭 이렇게까지 해야 하나…"], ["내레이션", "열차가 역을 지날 때마다 포기하고 싶은 마음도 한 정거장씩 커졌다."]], "prompt": "Quiet Sunday evening Seoul subway carriage, wide melancholic composition, Lee Junho seated near dark reflective window, tired mature reflected face, hand pressed gently to lower back over clothing, backpack on lap, cool desaturated winter lighting.", "asset": {"w": 1024, "h": 384, "src": "./images/ep03-03.webp", "mobile": "./images/ep03-03-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "집에 돌아와 단톡방을 확인한다. 블러 처리된 채팅 화면과 자료 썸네일을 본 준호가 책상 스탠드를 다시 켠다.", "lines": [["도윤·메시지", "준호 형님, 예상문제 3번 같이 확인해요!"], ["서연·메시지", "오늘 NCS 요약 정리 올렸어요. 모두 조금만 더 힘내요!"], ["준호", "나 혼자가 아니었지. 한 문제만 더 하자."]], "prompt": "Home desk at night, Lee Junho holding smartphone with abstract group-chat shapes and document thumbnail, turning on warm desk lamp beside thick workbook, small renewed smile, contrast between dark room and amber light.", "asset": {"w": 1024, "h": 385, "src": "./images/ep03-04.webp", "mobile": "./images/ep03-04-640.webp", "mobileW": 640, "native": "original-crop"}}]}, {"n": 4, "date": "12.05(토)~06(일)", "title": "밤 11시 거실 식탁 위, 나만의 지도안을 굽다", "subject": "교수학습 지도안 개발", "cuts": [{"scene": "평일 밤 11시, 가족이 잠든 아파트 거실. 조용한 식탁 위 노트북과 노트, 따뜻한 스탠드 조명.", "lines": [["내레이션", "모두 잠든 밤, 식탁은 또 하나의 강의실이 되었다."], ["준호", "내가 아는 것 말고, 처음 배우는 사람이 이해할 수 있는 것부터."]], "prompt": "Quiet Korean apartment living room dining table at 11 PM, sleeping household implied by darkness, Lee Junho alone with laptop, paper notebook, warm desk lamp, intimate wide shot.", "asset": {"w": 1024, "h": 367, "src": "./images/ep04-01.webp", "mobile": "./images/ep04-01-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "AI가 제시한 초안 구조를 토대로 준호가 두 손가락으로 천천히 타이핑한다. 노트에는 서버와 빵집의 비유를 연결한 손그림.", "lines": [["준호", "서버 요청은 빵집 주문표처럼 설명하면 어떨까."], ["내레이션", "AI는 뼈대를 만들었다. 그 안을 채운 것은 27년의 현장이었다."]], "prompt": "Close-up Lee Junho typing slowly with two index fingers on laptop, handwritten abstract diagram of computer server and bakery order flow in paper notebook, mature hand, rectangular glasses and focused face in warm lamplight.", "asset": {"w": 1024, "h": 481, "src": "./images/ep04-02.webp", "mobile": "./images/ep04-02-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "일요일 조별 피드백, 준호의 손그림 지도안을 세 동기가 테이블 위에 펼쳐 읽는다.", "lines": [["서연", "도입에서 비유가 딱 나오네요. 이 도식은 화면에 크게 넣으면 좋겠어요."], ["현우", "질문을 먼저 던지면 수강생 참여도 자연스럽겠네요."]], "prompt": "Sunday classroom group feedback, Park Seoyeon, Jeong Hyeonwoo, Kang Doyun examining Lee Junho's printed lesson plan with hand-drawn diagrams, Lee watching nervously, desktop PCs behind them, realistic cooperative atmosphere.", "asset": {"w": 1024, "h": 348, "src": "./images/ep04-03.webp", "mobile": "./images/ep04-03-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "도윤이 빵집 비유를 가리키며 크게 웃는다. 준호는 안경 너머로 뿌듯하게 웃는다.", "lines": [["도윤", "컴퓨터 모르는 저도 단번에 이해돼요! 주문을 받고 빵을 내주는 거랑 비슷하네요."], ["준호", "정말? 그럼 이 방식으로 수업해 봐야겠다."], ["내레이션", "전문용어를 내려놓자 가르침의 언어가 보였다."]], "prompt": "Kang Doyun delighted pointing at simplified computer-and-bakery diagram, Lee Junho smiling with genuine pride, Park and Jeong approving in background, warm daylight, close group reaction.", "asset": {"w": 1024, "h": 340, "src": "./images/ep04-04.webp", "mobile": "./images/ep04-04-640.webp", "mobileW": 640, "native": "original-crop"}}]}, {"n": 5, "date": "12.12(토)~13(일)", "title": "채점표 너머로 사람을 보다", "subject": "훈련생 평가 실제", "cuts": [{"scene": "전산실 책상 위 평가 기준표. 준호가 펜으로 항목을 따라가며 생각한다.", "lines": [["강사", "관찰 가능한 기준으로 평가하고, 무엇을 보완할지 피드백해야 합니다."], ["준호", "평가는 탈락을 위한 잣대가 아니라 성장을 돕는 진단이구나."]], "prompt": "Lee Junho studying objective evaluation rubric on paper with blank grid and abstract check marks, pen poised, thoughtful face, computer lab desktop and daylight.", "asset": {"w": 1024, "h": 381, "src": "./images/ep05-01.webp", "mobile": "./images/ep05-01-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "일요일 저녁 교육원 근처 아늑한 카페. 네 사람이 교안·노트북·예상문제집·커피·도윤의 빵을 테이블에 펼쳤다.", "lines": [["도윤", "오늘 빵은 제가 책임질게요. 다음 주가 마지막이네요."], ["서연", "시연 연습부터 하고 종합평가도 같이 보죠."], ["준호", "다들 고마워요."]], "prompt": "Cozy small Seoul neighborhood cafe evening, all four adult Korean trainees at one table with notebooks, laptop, lesson plans, coffee cups and bakery bread, warm amber pendant lights, candid friendship, winter windows.", "asset": {"w": 1024, "h": 383, "src": "./images/ep05-02.webp", "mobile": "./images/ep05-02-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "서연이 PPT 도식의 배치를 조정한다. 현우와 도윤은 돌발 질문을 던지고 준호가 노트북 옆에서 실제 강의처럼 답한다.", "lines": [["서연", "글을 줄이고 도식은 크게. 이제 훨씬 잘 보여요."], ["현우", "수강생이 이해 못 했다고 하면 어떻게 설명할 건가요?"], ["준호", "다른 예시를 들어 보고, 어디가 막혔는지 먼저 물을게요."]], "prompt": "Cafe peer rehearsal, Park Seoyeon helping adjust a clean abstract slide diagram on laptop, Jeong Hyeonwoo and Kang Doyun asking practice questions, Lee Junho gesturing as instructor, coffee and paper notes, friendly concentration.", "asset": {"w": 1024, "h": 385, "src": "./images/ep05-03.webp", "mobile": "./images/ep05-03-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "준호가 첫 주 예상문제집의 핵심을 마지막으로 짚는다. 네 사람의 손이 테이블 가운데 가까워지며 서로 파이팅한다.", "lines": [["준호", "첫 주 개념도 잊지 맙시다. 체계부터 연결하면 문제도 풀려요."], ["네 사람", "마지막까지 파이팅!"], ["내레이션", "나이도 직업도 달랐지만, 우리는 어느새 같은 방향을 보고 있었다."]], "prompt": "Four Korean trainees smiling and raising fists together around cafe table, Lee Junho's thick workbook open with abstract marks, warm bread and coffee, authentic camaraderie, wide emotionally uplifting shot.", "asset": {"w": 1024, "h": 387, "src": "./images/ep05-04.webp", "mobile": "./images/ep05-04-640.webp", "mobileW": 640, "native": "original-crop"}}]}, {"n": 6, "date": "12.19(토)~20(일)", "title": "제한시간 17분, 54세 신입 교사의 첫 출석부", "subject": "수업 시연 및 피드백 / 종합평가(성취도 평가)", "cuts": [{"scene": "토요일 시연 직전 전산실1 교탁. 준호는 타이머 옆에 놓인 지도안을 확인하고 깊게 숨을 들이쉰다.", "lines": [["내레이션", "주어진 시간은 17분. 지난 다섯 주의 배움이 이 순간에 모였다."], ["준호", "천천히. 사람을 보고, 이해할 수 있게."]], "prompt": "Lee Junho standing at lectern before teaching demonstration in familiar Korean computer lab, taking deep breath, small digital timer with unreadable display, lesson plan, nervous yet resolute, morning daylight.", "asset": {"w": 1024, "h": 306, "src": "./images/ep06-01.webp", "mobile": "./images/ep06-01-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "화이트보드에 빵집 주문–서버 요청을 연결하는 도식을 직접 그리는 준호. 수강생을 바라보며 차분히 질문한다.", "lines": [["준호", "빵집에서 주문표를 받으면 어떤 일이 생길까요? 컴퓨터의 요청과 응답도 비슷합니다."], ["준호", "여기까지 이해되셨나요? 함께 하나씩 연결해 봅시다."]], "prompt": "Confident Lee Junho teaching at whiteboard, drawing simple visual pictograms of bakery order and server computer with connecting arrows, absolutely no words, turning toward learners with warm eye contact, Korean computer classroom, natural realistic posture. Render this as a single full-height portrait panel, not part of a comic sheet; leave some negative space for separately overlaid HTML dialogue.", "asset": {"w": 1024, "h": 1536, "src": "./images/ep06-02.webp", "mobile": "./images/ep06-02-640.webp", "mobileW": 640, "native": "regenerated"}}, {"scene": "강사와 서연·현우·도윤의 박수. 준호가 가볍게 고개를 숙이며 눈시울을 붉힌다.", "lines": [["강사", "현장 경험을 학습자의 언어로 잘 연결했습니다."], ["도윤", "준호 형님, 최고예요!"], ["서연", "선생님 같았어요, 정말."], ["준호", "감사합니다… 여러분 덕분입니다."]], "prompt": "Warm applause in classroom from Park Seoyeon, Jeong Hyeonwoo, Kang Doyun and background instructor, Lee Junho bowing slightly with moist eyes behind glasses, authentic restrained emotion, golden daylight.", "asset": {"w": 1024, "h": 308, "src": "./images/ep06-03.webp", "mobile": "./images/ep06-03-640.webp", "mobileW": 640, "native": "original-crop"}}, {"scene": "일요일 종합평가를 끝내고 결과를 기다린 준호. 이후 집에서 능력개발교육원 홈페이지 또는 합격 통보를 확인한 순간, 휴대전화 화면을 바라보며 환하게 웃고 주먹을 가볍게 쥔다. 단톡방에도 기쁜 소식을 전한다.", "lines": [["내레이션", "12월 20일, 마지막 종합평가를 마쳤다. 별도의 수료식 없이 각자 결과를 기다렸다."], ["내레이션", "그리고 결과가 발표된 날, 합격을 확인한 순간."], ["준호", "합격이다! 강의 시연도, 종합평가도 해냈어!"], ["준호·메시지", "여러분, 저 합격했습니다! 정말 감사합니다."], ["서연·메시지", "준호 선생님, 축하드려요!"], ["도윤·메시지", "형님, 우리 고생한 보람 있네요!"], ["현우·메시지", "진심으로 축하합니다. 이제 시작이네요."]], "prompt": "After final evaluation and a separate waiting period, Lee Junho at his home desk joyful and relieved on learning his pass result via an official notification or education center website on smartphone, small triumphant fist, same navy cardigan, warm winter daylight. Abstract generic confirmation indicator and chat bubbles on phone with no text, no graduation ceremony, no certificate or group photo. Render this as a single full-height portrait panel, not part of a comic sheet; leave some negative space for separately overlaid HTML dialogue.", "asset": {"w": 1024, "h": 1536, "src": "./images/ep06-04.webp", "mobile": "./images/ep06-04-640.webp", "mobileW": 640, "native": "regenerated"}}, {"scene": "시간이 흐른 뒤. 직업훈련 실습실 교탁 앞 단정한 하늘색 셔츠 차림의 준호. 출석부를 펼치고 첫 훈련생들을 향해 환하게 웃는다.", "lines": [["내레이션", "시간이 흘러, 필요한 자격 요건과 발급 절차를 마친 준호는 마침내 직업능력개발훈련교사 자격을 취득했다."], ["준호", "안녕하세요. 오늘부터 여러분과 함께 배울 이준호 교사입니다."], ["내레이션", "54세. 포기하지 않고 걸어온 여섯 주가 새로운 출석부의 첫 페이지로 이어졌다."]], "prompt": "Hopeful ending, later in a Korean vocational practice classroom, Lee Junho age 54 in neat pale blue shirt and thin rectangular glasses stands at lectern opening paper attendance register with abstract grid, welcoming first adult trainees visible from behind, radiant sincere mature smile, warm natural morning daylight.", "asset": {"w": 1024, "h": 291, "src": "./images/ep06-05.webp", "mobile": "./images/ep06-05-640.webp", "mobileW": 640, "native": "original-crop"}}]}];
+    const GEOM = {"ep01-01": {"w": 1024, "h": 307, "src": "./images/ep01-01.webp", "mobile": "./images/ep01-01-640.webp", "mobileW": 640, "native": "original-crop"}, "ep01-02": {"w": 1024, "h": 333, "src": "./images/ep01-02.webp", "mobile": "./images/ep01-02-640.webp", "mobileW": 640, "native": "original-crop"}, "ep01-03": {"w": 1024, "h": 305, "src": "./images/ep01-03.webp", "mobile": "./images/ep01-03-640.webp", "mobileW": 640, "native": "original-crop"}, "ep01-04": {"w": 1024, "h": 307, "src": "./images/ep01-04.webp", "mobile": "./images/ep01-04-640.webp", "mobileW": 640, "native": "original-crop"}, "ep01-05": {"w": 1024, "h": 284, "src": "./images/ep01-05.webp", "mobile": "./images/ep01-05-640.webp", "mobileW": 640, "native": "original-crop"}, "ep02-01": {"w": 1024, "h": 311, "src": "./images/ep02-01.webp", "mobile": "./images/ep02-01-640.webp", "mobileW": 640, "native": "original-crop"}, "ep02-02": {"w": 1024, "h": 314, "src": "./images/ep02-02.webp", "mobile": "./images/ep02-02-640.webp", "mobileW": 640, "native": "original-crop"}, "ep02-03": {"w": 1024, "h": 305, "src": "./images/ep02-03.webp", "mobile": "./images/ep02-03-640.webp", "mobileW": 640, "native": "original-crop"}, "ep02-04": {"w": 1024, "h": 292, "src": "./images/ep02-04.webp", "mobile": "./images/ep02-04-640.webp", "mobileW": 640, "native": "original-crop"}, "ep02-05": {"w": 1024, "h": 314, "src": "./images/ep02-05.webp", "mobile": "./images/ep02-05-640.webp", "mobileW": 640, "native": "original-crop"}, "ep03-01": {"w": 1024, "h": 384, "src": "./images/ep03-01.webp", "mobile": "./images/ep03-01-640.webp", "mobileW": 640, "native": "original-crop"}, "ep03-02": {"w": 1024, "h": 383, "src": "./images/ep03-02.webp", "mobile": "./images/ep03-02-640.webp", "mobileW": 640, "native": "original-crop"}, "ep03-03": {"w": 1024, "h": 384, "src": "./images/ep03-03.webp", "mobile": "./images/ep03-03-640.webp", "mobileW": 640, "native": "original-crop"}, "ep03-04": {"w": 1024, "h": 385, "src": "./images/ep03-04.webp", "mobile": "./images/ep03-04-640.webp", "mobileW": 640, "native": "original-crop"}, "ep04-01": {"w": 1024, "h": 367, "src": "./images/ep04-01.webp", "mobile": "./images/ep04-01-640.webp", "mobileW": 640, "native": "original-crop"}, "ep04-02": {"w": 1024, "h": 481, "src": "./images/ep04-02.webp", "mobile": "./images/ep04-02-640.webp", "mobileW": 640, "native": "original-crop"}, "ep04-03": {"w": 1024, "h": 348, "src": "./images/ep04-03.webp", "mobile": "./images/ep04-03-640.webp", "mobileW": 640, "native": "original-crop"}, "ep04-04": {"w": 1024, "h": 340, "src": "./images/ep04-04.webp", "mobile": "./images/ep04-04-640.webp", "mobileW": 640, "native": "original-crop"}, "ep05-01": {"w": 1024, "h": 381, "src": "./images/ep05-01.webp", "mobile": "./images/ep05-01-640.webp", "mobileW": 640, "native": "original-crop"}, "ep05-02": {"w": 1024, "h": 383, "src": "./images/ep05-02.webp", "mobile": "./images/ep05-02-640.webp", "mobileW": 640, "native": "original-crop"}, "ep05-03": {"w": 1024, "h": 385, "src": "./images/ep05-03.webp", "mobile": "./images/ep05-03-640.webp", "mobileW": 640, "native": "original-crop"}, "ep05-04": {"w": 1024, "h": 387, "src": "./images/ep05-04.webp", "mobile": "./images/ep05-04-640.webp", "mobileW": 640, "native": "original-crop"}, "ep06-01": {"w": 1024, "h": 306, "src": "./images/ep06-01.webp", "mobile": "./images/ep06-01-640.webp", "mobileW": 640, "native": "original-crop"}, "ep06-02": {"w": 1024, "h": 1536, "src": "./images/ep06-02.webp", "mobile": "./images/ep06-02-640.webp", "mobileW": 640, "native": "regenerated"}, "ep06-03": {"w": 1024, "h": 308, "src": "./images/ep06-03.webp", "mobile": "./images/ep06-03-640.webp", "mobileW": 640, "native": "original-crop"}, "ep06-04": {"w": 1024, "h": 1536, "src": "./images/ep06-04.webp", "mobile": "./images/ep06-04-640.webp", "mobileW": 640, "native": "regenerated"}, "ep06-05": {"w": 1024, "h": 291, "src": "./images/ep06-05.webp", "mobile": "./images/ep06-05-640.webp", "mobileW": 640, "native": "original-crop"}};
+
+    const speakerClass = (name) => {
+      if (name.includes("준호")) return "sp-junho";
+      if (name.includes("서연")) return "sp-seoyeon";
+      if (name.includes("현우")) return "sp-hyunwoo";
+      if (name.includes("도윤")) return "sp-doyoon";
+      if (name.includes("강사") || name.includes("교수")) return "sp-teacher";
+      return "sp-other";
+    };
+
+    const isRightSpeaker = (name) => name.includes("서연") || name.includes("도윤") || name.includes("현우");
+
+    const epNav = document.getElementById("epNav");
+    const reader = document.getElementById("reader");
+
+    STORY.forEach((ep, epIdx) => {
+      const pill = document.createElement("a");
+      pill.className = "ep-pill";
+      pill.href = `#ep${ep.n}`;
+      pill.dataset.ep = ep.n;
+      pill.textContent = `${ep.n}화`;
+      epNav.appendChild(pill);
+
+      const article = document.createElement("article");
+      article.className = "episode";
+      article.id = `ep${ep.n}`;
+
+      const header = document.createElement("div");
+      header.className = "ep-header";
+      header.innerHTML = `
+        <div class="ep-top-row">
+          <span class="ep-badge">${ep.n}주차</span>
+          <span class="ep-date">${ep.date}</span>
+        </div>
+        <h2>제${ep.n}화. ${ep.title}</h2>
+        <div class="ep-subject">교과목: ${ep.subject}</div>
+      `;
+      article.appendChild(header);
+
+      const cutsWrap = document.createElement("div");
+      cutsWrap.className = "cuts";
+
+      ep.cuts.forEach((cut, cutIdx) => {
+        const cutKey = `ep${String(ep.n).padStart(2, "0")}-${String(cutIdx + 1).padStart(2, "0")}`;
+        const asset = cut.asset || GEOM[cutKey] || {};
+        const src = asset.src || `./images/${cutKey}.webp`;
+        const mobile = asset.mobile || src;
+
+        const cutEl = document.createElement("div");
+        cutEl.className = "cut";
+
+        const frame = document.createElement("div");
+        frame.className = "cut-frame";
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.srcset = `${mobile} 640w, ${src} 1024w`;
+        img.sizes = "(max-width: 680px) 100vw, 780px";
+        img.alt = `${ep.n}화 ${cutIdx + 1}컷: ${cut.scene}`;
+        img.loading = (epIdx === 0 && cutIdx < 2) ? "eager" : "lazy";
+        img.decoding = "async";
+        if (asset.w && asset.h) {
+          img.width = asset.w;
+          img.height = asset.h;
+        }
+        frame.appendChild(img);
+
+        const badge = document.createElement("span");
+        badge.className = "cut-num";
+        badge.textContent = `${ep.n}-${cutIdx + 1}`;
+        frame.appendChild(badge);
+        cutEl.appendChild(frame);
+
+        if (cut.lines && cut.lines.length > 0) {
+          const dWrap = document.createElement("div");
+          dWrap.className = "dialogue-wrap";
+
+          cut.lines.forEach(([speaker, text]) => {
+            if (speaker === "내레이션") {
+              const box = document.createElement("div");
+              box.className = "narration";
+              box.textContent = text;
+              dWrap.appendChild(box);
+            } else {
+              const bubble = document.createElement("div");
+              bubble.className = `bubble ${isRightSpeaker(speaker) ? "right" : "left"}`;
+              bubble.innerHTML = `<span class="speaker ${speakerClass(speaker)}">${speaker}</span><div class="line-text"></div>`;
+              bubble.querySelector(".line-text").textContent = text;
+              dWrap.appendChild(bubble);
+            }
+          });
+          cutEl.appendChild(dWrap);
+        }
+
+        cutsWrap.appendChild(cutEl);
+      });
+
+      article.appendChild(cutsWrap);
+
+      const footer = document.createElement("div");
+      footer.className = "ep-footer";
+      const prevHtml = ep.n > 1 ? `<a href="#ep${ep.n - 1}">← 이전 화 (${ep.n - 1}화)</a>` : `<span>첫 화입니다</span>`;
+      const nextHtml = ep.n < STORY.length ? `<a href="#ep${ep.n + 1}">다음 화 (${ep.n + 1}화) →</a>` : `<a href="#top">맨 위로 ↑</a>`;
+      footer.innerHTML = `${prevHtml}${nextHtml}`;
+      article.appendChild(footer);
+
+      reader.appendChild(article);
+    });
+
+    // Theme toggle with localStorage
+    const themeBtn = document.getElementById("toggleTheme");
+    const applyTheme = (t) => {
+      document.documentElement.setAttribute("data-theme", t);
+      themeBtn.textContent = t === "dark" ? "라이트 모드" : "다크 모드";
+      try { localStorage.setItem("jt_theme", t); } catch (e) {}
+    };
+    try {
+      const savedTheme = localStorage.getItem("jt_theme");
+      if (savedTheme === "dark") applyTheme("dark");
+    } catch (e) {}
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    // Dialogue toggle with localStorage
+    const dlgBtn = document.getElementById("toggleDialogue");
+    const applyDlg = (hide) => {
+      document.body.classList.toggle("hide-dialogue", hide);
+      dlgBtn.classList.toggle("active", hide);
+      dlgBtn.textContent = hide ? "대사 보기" : "대사 숨김";
+      try { localStorage.setItem("jt_hide_dlg", hide ? "1" : "0"); } catch (e) {}
+    };
+    try {
+      if (localStorage.getItem("jt_hide_dlg") === "1") applyDlg(true);
+    } catch (e) {}
+    dlgBtn.addEventListener("click", () => {
+      applyDlg(!document.body.classList.contains("hide-dialogue"));
+    });
+
+    // Reading progress bar + active episode highlight
+    const progressBar = document.getElementById("progressBar");
+    const pills = Array.from(document.querySelectorAll(".ep-pill"));
+    const epEls = STORY.map((ep) => document.getElementById(`ep${ep.n}`));
+
+    const onScroll = () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      progressBar.style.width = `${pct}%`;
+
+      let activeEp = 1;
+      for (const el of epEls) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 160) activeEp = Number(el.id.replace("ep", ""));
+      }
+      pills.forEach((p) => p.classList.toggle("current", Number(p.dataset.ep) === activeEp));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>
