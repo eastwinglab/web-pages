@@ -414,8 +414,7 @@ button{font-family:inherit;cursor:pointer}
 .s16 .quiz .next{flex-wrap:wrap}
 .s16 .quiz .next .prep{white-space:normal}
 /* 2: 웹툰 버튼 (작게, 새 탭) */
-.s2 .hd{padding-right:10rem}
-.s2 .demo-btn{font-size:1.05rem;padding:.45rem .95rem;top:2.4rem;box-shadow:0 0 .7rem rgba(253,230,138,.4)}
+.s1 .demo-btn{font-size:1.05rem;padding:.45rem .95rem;top:2.4rem;box-shadow:0 0 .7rem rgba(253,230,138,.4)}
 /* 16: 칸 높이를 고정하고 카드 영역을 남은 공간으로 제한 → '정답 확인'이 '다음 차시 예고' 띠와 겹치지 않음 */
 @media(min-width:701px){
   .s16 .qcs{flex:1 1 0;grid-template-rows:minmax(0,1fr);min-height:0}
@@ -457,6 +456,7 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <main id="deck">
 <section class="slide t1 s1" data-n="1" data-title="컴파일러 vs 인터프리터"><canvas id="rain"></canvas>
+<a class="demo-btn a pop" style="--d:.6s" href="https://eastwinglab.github.io/web-pages/webtoons/job-teachers/" target="_blank" rel="noopener">📖 웹툰</a>
 <div class="cover">
   <div class="cv-sub a rise" style="--d:.15s">프로그래밍 언어 응용 · 1-1. 언어별 특성 파악</div>
   <div class="cv-title"><span class="cv-l a fromL" style="--d:.5s">컴파일러</span><span class="cv-vs a pop" style="--d:1.1s"><b>vs</b></span><span class="cv-r a fromR" style="--d:.5s">인터프리터</span></div>
@@ -467,9 +467,6 @@ button{font-family:inherit;cursor:pointer}
   </div>
   <div class="cv-info a rise" style="--d:1.6s">정보기술개발<br>[주말12차] 4분반<br><br><span class="cv-name">신동익</span></div>
 </div></section>
-<section class="slide t1 s2" data-n="2" data-title="강사 소개"><header class="hd"><h1 class="a rise" style="--d:.2s">강사 소개</h1></header>
-<a class="demo-btn a pop" style="--d:.6s" href="https://eastwinglab.github.io/web-pages/webtoons/job-teachers/" target="_blank" rel="noopener">📖 웹툰</a>
-<div class="body ins"><figure class="a rise" style="--d:0.5s"><img src="images/instructor-1.jpg" alt="강사 소개 1"></figure><figure class="a rise" style="--d:1.0s"><img src="images/instructor-2.jpg" alt="강사 소개 2"></figure><figure class="a rise" style="--d:1.5s"><img src="images/instructor-3.jpg" alt="강사 소개 3"></figure></div></section>
 <section class="slide t1 s3" data-n="3" data-title="3 + 4, 누가 먼저 답을 낼까?"><header class="hd"><span class="pill a rise" style="--d:.1s">도입 1/3 · 먼저 맞혀 보기</span><h1 class="a rise" style="--d:.2s">3 + 4, 누가 먼저 답을 낼까?</h1></header>
 <div class="body race">
   <div class="lane" id="laneC">
@@ -725,7 +722,7 @@ function fitSlide(s){
 let fitT=null;window.addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(()=>fitSlide(slides[cur]),150)});
 function go(i){
   i=Math.max(0,Math.min(N-1,i));
-  const old=slides[cur]; if(H[cur+1]&&H[cur+1].leave) H[cur+1].leave(old);
+  const old=slides[cur],ok=+old.dataset.n; if(H[ok]&&H[ok].leave) H[ok].leave(old);
   clearT();
   slides.forEach(s=>s.classList.remove("active"));
   void document.body.offsetWidth;            // 등장 효과를 처음부터 다시
@@ -734,7 +731,7 @@ function go(i){
   bar.style.width=((i+1)/N*100)+"%";
   prev.classList.toggle("hide",i===0); next.classList.toggle("hide",i===N-1);
   history.replaceState(null,"","#"+(i+1));
-  if(H[i+1]&&H[i+1].enter) H[i+1].enter(s);
+  const sn=+s.dataset.n; if(H[sn]&&H[sn].enter) H[sn].enter(s);
   fitSlide(s);
 }
 menu.onclick=()=>chap.showModal();
@@ -858,7 +855,7 @@ H[9]={enter(s){
   const n=s.querySelectorAll(".cp .node");n.forEach(x=>x.classList.remove("on"));
   later(2500,()=>n[1].classList.add("on"));later(5000,()=>n[2].classList.add("on"));
 }};
-window.addEventListener("resize",()=>{if(cur===8)measure9(slides[8])});
+window.addEventListener("resize",()=>{const s9=document.querySelector(".s9");if(s9.classList.contains("active"))measure9(s9)});
 
 /* 12 오류 */
 const D12={"ccmd": "$ gcc test.c", "cerr": "error: expected ';'", "pcmd": "$ python test.py", "pout": "start (앞 줄은 정상 출력)", "perr": "ZeroDivisionError: division by zero"};
@@ -873,7 +870,7 @@ function run12(s){
   later(5600,()=>P.querySelector(".badge").classList.add("on"));
 }
 H[12]={enter:run12};
-document.querySelectorAll("[data-replay]").forEach(b=>b.onclick=()=>{clearT();const n=+b.dataset.replay;(n===3?run3:run12)(slides[n-1])});
+document.querySelectorAll("[data-replay]").forEach(b=>b.onclick=()=>{clearT();const n=+b.dataset.replay;(n===3?run3:run12)(document.querySelector(".s"+n))});
 
 /* 13 카드 뒤집기 + 2분 타이머 */
 const tm=document.getElementById("timer13");let tid=null,left=120;
@@ -894,14 +891,14 @@ document.querySelectorAll(".qc").forEach(q=>{
     q.querySelectorAll(".opt").forEach((o,k)=>{if(k===+ok)o.classList.add("right");else if(o.classList.contains("sel")){o.classList.add("wrong","shake")}});
   };
 });
-document.getElementById("reset16").onclick=()=>reset16(slides[15]);
+document.getElementById("reset16").onclick=()=>reset16(document.querySelector(".s16"));
 /* 질문이 3줄 칸을 넘치면(넓은 글꼴 등) 그 질문 글자만 조금씩 줄여 맞춘다 */
 function fit16(s){
   if(innerWidth<=700)return;
   s.querySelectorAll(".qq").forEach(q=>{q.style.removeProperty("--qf");let f=1.75;while(q.scrollHeight>q.clientHeight+1&&f>1.1){f-=.05;q.style.setProperty("--qf",f.toFixed(2)+"rem")}});
 }
 H[16]={enter(s){reset16(s);fit16(s)}};
-window.addEventListener("resize",()=>{if(slides[15].classList.contains("active"))fit16(slides[15])});
+window.addEventListener("resize",()=>{const s16=document.querySelector(".s16");if(s16.classList.contains("active"))fit16(s16)});
 
 /* 14 QR 참여 */
 const PADLET_URL="https://padlet.com/eastwing89/vs-s026hmv20nue8prpzxoe";
