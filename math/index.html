@@ -1,0 +1,2808 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>중학 수학 문제집</title>
+  <script>
+    (function () {
+      var t = 'dark';
+      try {
+        var saved = localStorage.getItem('math_theme_v2');
+        if (saved === 'light' || saved === 'dark') t = saved;
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-elev: #1e293b;
+      --bg-soft: #263349;
+      --bg-hover: #2d3b55;
+      --border: #334155;
+      --border-strong: #475569;
+      --text: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.18);
+      --primary-text: #c7d2fe;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.16);
+      --success-text: #86efac;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --danger-text: #fca5a5;
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.18);
+      --warn-text: #fcd34d;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-elev: #ffffff;
+      --bg-soft: #f8fafc;
+      --bg-hover: #eef2ff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-text: #3730a3;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --success-text: #166534;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --danger-text: #991b1b;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --warn-text: #92400e;
+      --shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100%;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    }
+
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .hidden { display: none !important; }
+
+    /* Math typography */
+    .mvar {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      padding: 0 1px;
+    }
+    .mop {
+      font-weight: 700;
+      padding: 0 2px;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.1;
+      font-size: 0.92em;
+    }
+    .frac .num {
+      padding: 0 4px 2px;
+      border-bottom: 1.5px solid currentColor;
+    }
+    .frac .den {
+      padding: 2px 4px 0;
+    }
+
+    /* Layout Container */
+    .app-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: calc(14px + var(--safe-top)) 16px calc(36px + var(--safe-bottom));
+    }
+
+    /* Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + var(--safe-top)) 16px 10px;
+    }
+    .top-header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: var(--danger-text);
+    }
+    .btn-warn {
+      background: var(--warn-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: var(--warn-text);
+    }
+    .btn-success {
+      background: var(--success-soft);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: var(--success-text);
+    }
+    .btn-sm {
+      min-height: 34px;
+      padding: 0 10px;
+      font-size: 12.5px;
+    }
+
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .summary-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .summary-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .summary-value {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .summary-value.c-success { color: var(--success); }
+    .summary-value.c-danger { color: var(--danger); }
+    .summary-value.c-warn { color: var(--warn); }
+
+    /* Horizontal Scroll Tabs */
+    .scroll-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .scroll-row::-webkit-scrollbar { display: none; }
+
+    .tab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-sub);
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tab-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .tab-pill .pill-cnt {
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .tab-pill:not(.active) .pill-cnt {
+      background: var(--bg-soft);
+      color: var(--text-muted);
+    }
+
+    /* Grade Filter */
+    .sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Unit Card */
+    .unit-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .unit-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
+    }
+    .unit-card:hover { border-color: var(--primary); }
+    .unit-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      margin-bottom: 6px;
+    }
+    .unit-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .unit-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .unit-progress-wrap {
+      margin-top: 14px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .unit-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .mini-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-sub);
+    }
+    .mini-chip.danger {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.3);
+      color: var(--danger-text);
+    }
+    .mini-chip.warn {
+      background: var(--warn-soft);
+      border-color: rgba(245, 158, 11, 0.3);
+      color: var(--warn-text);
+    }
+    .unit-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .unit-actions .btn { flex: 1; min-width: 130px; min-height: 42px; }
+
+    /* Segmented View Mode */
+    .seg-control {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-btn {
+      min-height: 32px;
+      padding: 0 11px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Guide Box */
+    .guide-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .guide-toggle {
+      width: 100%;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: left;
+    }
+    .guide-body {
+      padding: 0 16px 14px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+    .guide-body ul {
+      margin: 4px 0 0;
+      padding-left: 20px;
+    }
+    .guide-body li { margin-bottom: 4px; }
+
+    /* Jump Bar (Focus Mode) */
+    .jump-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 6px 2px 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .jump-bar::-webkit-scrollbar { display: none; }
+    .jump-pill {
+      position: relative;
+      min-width: 40px;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-sub);
+      font-size: 13.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .jump-pill.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success-text);
+    }
+    .jump-pill.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger-text);
+    }
+    .jump-pill.current {
+      box-shadow: 0 0 0 2.5px var(--primary);
+      border-color: var(--primary);
+    }
+    .jump-pill .unclear-dot {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+
+    /* Problem Card */
+    .problem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .problem-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .problem-card.st-correct { border-left: 4px solid var(--success); }
+    .problem-card.st-wrong { border-left: 4px solid var(--danger); }
+
+    .p-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .p-num-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .p-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+    .p-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .status-badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .status-badge.correct { background: var(--success-soft); color: var(--success-text); }
+    .status-badge.wrong { background: var(--danger-soft); color: var(--danger-text); }
+    .status-badge.unclear { background: var(--warn-soft); color: var(--warn-text); }
+    .status-badge.neutral { background: var(--bg-soft); color: var(--text-muted); }
+
+    .p-prompt {
+      font-size: 16.5px;
+      line-height: 1.7;
+      margin: 0 0 16px;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    /* Short Answer Input Row */
+    .answer-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sign-btn {
+      min-width: 46px;
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .sign-btn:hover { background: var(--bg-hover); }
+    .answer-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .answer-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .grade-btn {
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .grade-btn:hover { background: var(--primary-hover); }
+
+    /* Multiple Choice */
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 15.5px;
+      text-align: left;
+    }
+    .choice-btn:hover { border-color: var(--primary); }
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .choice-btn.correct-pick {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+    .choice-btn.wrong-pick {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .choice-num {
+      font-weight: 800;
+      color: var(--primary-text);
+      flex-shrink: 0;
+    }
+
+    /* Feedback Line */
+    .feedback-msg {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .feedback-msg.ok { background: var(--success-soft); color: var(--success-text); }
+    .feedback-msg.no { background: var(--danger-soft); color: var(--danger-text); }
+
+    /* Tracking Controls Bar */
+    .track-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .track-left, .track-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+    .stepper-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .stepper-btn:hover { background: var(--bg-hover); }
+    .stepper-val {
+      padding: 0 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    /* Solution Box */
+    .solution-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+    .sol-step {
+      margin-bottom: 8px;
+      color: var(--text-sub);
+    }
+    .sol-step strong { color: var(--text); }
+    .sol-note {
+      margin: 8px 0;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .sol-check {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--success-soft);
+      color: var(--success-text);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .sol-ans {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--success);
+    }
+
+    /* Focus Mode Navigation */
+    .focus-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .focus-nav .btn { min-height: 46px; min-width: 112px; }
+    .focus-counter {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Toolbar */
+    .action-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0 14px;
+    }
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--bg-elev);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+    .empty-state h3 { margin: 0 0 6px; color: var(--text); font-size: 16.5px; }
+    .empty-state p { margin: 0; font-size: 13.5px; }
+
+    /* Password Gate */
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .gate-top-right {
+      position: fixed;
+      top: calc(14px + var(--safe-top));
+      right: 16px;
+      display: flex;
+      gap: 8px;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .gate-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .gate-card h2 { margin: 0 0 6px; font-size: 20px; }
+    .gate-card p { margin: 0 0 18px; font-size: 13.5px; color: var(--text-muted); }
+    .gate-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    .gate-input:focus { outline: none; border-color: var(--primary); }
+    .gate-err {
+      min-height: 20px;
+      font-size: 13px;
+      color: var(--danger);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .gate-submit {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(2, 6, 23, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-head h3 { margin: 0; font-size: 17.5px; }
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+    .form-select {
+      width: 100%;
+      min-height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14.5px;
+    }
+    .radio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    .radio-grid.two-col { grid-template-columns: 1fr 1fr; }
+    .radio-opt, .check-opt {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .radio-opt input, .check-opt input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      margin: 0;
+    }
+    .pdf-count-banner {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .pdf-count-banner.warn {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* A4 Preview Overlay */
+    .preview-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 180;
+      background: #1e293b;
+      display: flex;
+      flex-direction: column;
+    }
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: calc(10px + var(--safe-top)) 16px 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-bottom: 1px solid #334155;
+      flex-wrap: wrap;
+    }
+    .preview-scroll {
+      flex: 1;
+      overflow: auto;
+      padding: 20px 12px 40px;
+    }
+    .a4-paper {
+      width: 100%;
+      max-width: 794px;
+      min-height: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #111827;
+      padding: 36px 34px;
+      border-radius: 6px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Printable Sheet Styles (shared by A4 preview and #pdfPrintSheet) */
+    #pdfPrintSheet { display: none; }
+    .sheet-root {
+      color: #111827;
+      background: #ffffff;
+      font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      line-height: 1.6;
+    }
+    .sheet-header {
+      border-bottom: 2px solid #111827;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sheet-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0;
+    }
+    .sheet-sub {
+      font-size: 12px;
+      color: #4b5563;
+      margin-top: 3px;
+    }
+    .sheet-student-fields {
+      font-size: 12.5px;
+      color: #111827;
+      white-space: nowrap;
+    }
+    .sheet-guide {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+    }
+    .sheet-guide strong { display: block; margin-bottom: 4px; font-size: 13px; }
+    .sheet-guide ul { margin: 0; padding-left: 18px; }
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .sheet-grid.cols-2 {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 24px;
+      row-gap: 20px;
+    }
+    .sheet-item {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+    .sheet-q-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+    .sheet-q-num {
+      font-weight: 800;
+      font-size: 14px;
+      color: #111827;
+    }
+    .sheet-tag {
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 11px;
+      color: #374151;
+    }
+    .sheet-q-text {
+      font-size: 13.5px;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+    .sheet-choices {
+      font-size: 13px;
+      padding-left: 6px;
+      line-height: 1.7;
+    }
+    .sheet-work-space {
+      height: 54px;
+    }
+    .sheet-break {
+      page-break-before: always;
+      break-before: page;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 2px solid #111827;
+    }
+    .sheet-sec-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 12px;
+    }
+    .sheet-ans-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .sheet-ans-table th, .sheet-ans-table td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      text-align: center;
+    }
+    .sheet-ans-table th { background: #f1f5f9; }
+    .sheet-sol-item {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 12.5px;
+    }
+    .sheet-sol-head {
+      font-weight: 800;
+      font-size: 13.5px;
+      margin-bottom: 5px;
+    }
+    .sheet-sol-note {
+      background: #f1f5f9;
+      padding: 5px 8px;
+      border-radius: 4px;
+      margin: 4px 0;
+    }
+    .sheet-sol-ans {
+      font-weight: 800;
+      margin-top: 5px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + var(--safe-bottom));
+      transform: translateX(-50%);
+      z-index: 250;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 640px) {
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .brand-title { font-size: 16px; }
+      .header-actions .btn { padding: 0 9px; font-size: 12.5px; min-height: 36px; }
+      .hide-xs { display: none; }
+      .problem-card { padding: 15px; }
+      .p-prompt { font-size: 15.5px; }
+      .a4-paper { padding: 20px 16px; }
+      .sheet-grid.cols-2 { grid-template-columns: 1fr; }
+      body.has-sticky-focus .app-wrap {
+        padding-bottom: calc(88px + var(--safe-bottom));
+      }
+      .focus-nav.sticky-mobile {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: 0;
+        padding: 10px 14px calc(10px + var(--safe-bottom));
+        background: var(--bg-elev);
+        border-top: 1px solid var(--border);
+        z-index: 50;
+        box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.25);
+      }
+      .focus-nav.sticky-mobile .btn { min-width: 96px; }
+    }
+
+    /* Print Mode */
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #app, #password-gate, #pdf-modal, #preview-overlay, #backup-modal, #confirm-modal, #toast {
+        display: none !important;
+      }
+      #pdfPrintSheet {
+        display: block !important;
+      }
+      .sheet-break {
+        border-top: none;
+        margin-top: 0;
+        padding-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main App -->
+  <div id="app">
+    <header class="top-header">
+      <div class="top-header-inner" id="header-content"></div>
+    </header>
+    <main class="app-wrap" id="main-content"></main>
+  </div>
+
+  <!-- Password Gate -->
+  <div id="password-gate" class="gate-overlay hidden" role="dialog" aria-modal="true" aria-label="비밀번호 입력">
+    <div class="gate-top-right">
+      <button type="button" class="btn btn-sm" id="gate-theme-btn"></button>
+      <button type="button" class="btn btn-sm hidden" id="gate-close-preview-btn">✕ 미리보기 닫기</button>
+    </div>
+    <div class="gate-card">
+      <div class="gate-icon">🔒</div>
+      <h2>중학 수학 문제집</h2>
+      <p id="gate-desc">비밀번호를 입력하면 문제 목록이 열립니다.</p>
+      <form id="gate-form" autocomplete="off">
+        <input type="password" id="gate-input" class="gate-input" placeholder="비밀번호 입력" autocomplete="current-password" />
+        <div id="gate-err" class="gate-err"></div>
+        <button type="submit" class="gate-submit">입장하기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PDF Export Settings Modal -->
+  <div id="pdf-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="PDF 추출 설정">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3>📄 PDF 추출 설정</h3>
+        <button type="button" class="btn btn-sm" id="pdf-close-btn">✕</button>
+      </div>
+
+      <div id="pdf-count-banner" class="pdf-count-banner"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="pdf-scope">추출 범위</label>
+        <select id="pdf-scope" class="form-select"></select>
+      </div>
+
+      <div class="form-group">
+        <span class="form-label">출력 형식</span>
+        <div class="radio-grid">
+          <label class="radio-opt"><input type="radio" name="pdfFormat" value="problems" checked /> 문제지만 (풀이용)</label>
+          <label class="radio-opt"><input type="radio" name="pdfFormat" value="answers" /> 문제 + 빠른 정답표 (새 페이지 분리)</label>
+          <label class="radio-opt"><input type="radio" name="pdfFormat" value="solutions" /> 문제 + 차근차근 풀이 (새 페이지 분리)</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <span class="form-label">문제 배치</span>
+        <div class="radio-grid two-col">
+          <label class="radio-opt"><input type="radio" name="pdfLayout" value="2col" checked /> 2단 시험지</label>
+          <label class="radio-opt"><input type="radio" name="pdfLayout" value="1col" /> 1단 넉넉하게</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <span class="form-label">세부 옵션</span>
+        <div class="radio-grid">
+          <label class="check-opt"><input type="checkbox" id="pdf-opt-header" checked /> 학년/반 · 이름 · 날짜 헤더 포함</label>
+          <label class="check-opt"><input type="checkbox" id="pdf-opt-guide" checked /> 「먼저 읽어 보세요」 안내 포함</label>
+          <label class="check-opt"><input type="checkbox" id="pdf-opt-badges" /> 오답 횟수 · 이해 부족 배지 표시</label>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn" id="pdf-preview-btn">👁️ A4 미리보기</button>
+        <button type="button" class="btn" id="pdf-html-btn">💾 시험지 HTML 저장</button>
+        <button type="button" class="btn btn-primary" id="pdf-print-btn">📄 PDF로 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- A4 Preview Overlay -->
+  <div id="preview-overlay" class="preview-overlay hidden" role="dialog" aria-modal="true" aria-label="A4 미리보기">
+    <div class="preview-bar">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="btn btn-sm" id="preview-back-btn">← 설정으로</button>
+        <strong style="font-size:14.5px;">A4 시험지 미리보기</strong>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="btn btn-sm btn-primary" id="preview-print-btn">📄 PDF로 저장</button>
+        <button type="button" class="btn btn-sm" id="preview-close-btn">✕ 닫기</button>
+      </div>
+    </div>
+    <div class="preview-scroll">
+      <div class="a4-paper" id="preview-stage"></div>
+    </div>
+  </div>
+
+  <!-- Backup / Restore Modal -->
+  <div id="backup-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="학습 기록 백업">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3>💾 학습 기록 백업 / 복원</h3>
+        <button type="button" class="btn btn-sm" id="backup-close-btn">✕</button>
+      </div>
+      <p style="margin:0 0 14px;font-size:13.5px;color:var(--text-muted);">
+        풀이 답안, 정답/오답 여부, 누적 오답 횟수, 이해 부족 체크 상태는 현재 브라우저에 자동 저장됩니다.
+        다른 기기로 옮기거나 보관하려면 JSON 파일로 내보내세요.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button type="button" class="btn btn-primary" id="export-json-btn">⬇️ 기록 파일(JSON) 내보내기</button>
+        <button type="button" class="btn" id="import-json-btn">⬆️ 기록 파일(JSON) 불러오기</button>
+        <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" />
+        <button type="button" class="btn btn-danger" id="reset-all-btn">🗑️ 전체 학습 기록 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="확인">
+    <div class="modal-panel" style="max-width:400px;">
+      <div class="modal-head">
+        <h3 id="confirm-title">확인</h3>
+        <button type="button" class="btn btn-sm" id="confirm-cancel-x">✕</button>
+      </div>
+      <p id="confirm-msg" style="margin:0 0 16px;font-size:14px;color:var(--text-sub);"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="confirm-cancel-btn">취소</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok-btn">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Print Root -->
+  <div id="pdfPrintSheet"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==================== Safe Storage ==================== */
+      var memStore = {};
+      var memSession = {};
+      var storage = {
+        get: function (k) {
+          try { return localStorage.getItem(k); } catch (e) { return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null; }
+        },
+        set: function (k, v) {
+          memStore[k] = String(v);
+          try { localStorage.setItem(k, String(v)); } catch (e) {}
+        },
+        getSession: function (k) {
+          try { return sessionStorage.getItem(k); } catch (e) { return Object.prototype.hasOwnProperty.call(memSession, k) ? memSession[k] : null; }
+        },
+        setSession: function (k, v) {
+          memSession[k] = String(v);
+          try { sessionStorage.setItem(k, String(v)); } catch (e) {}
+        }
+      };
+
+      /* ==================== Helpers ==================== */
+      function v(ch) { return '<span class="mvar">' + ch + '</span>'; }
+      function op(ch) { return '<span class="mop">' + ch + '</span>'; }
+      function frac(n, d) { return '<span class="frac"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; }
+
+      /* ==================== Problem Data ==================== */
+      var PROBLEM_SETS = [
+        {
+          id: 'new-op-symbol-1',
+          grade: '중1',
+          title: '새로운 연산 기호 문제',
+          subtitle: '대입 · 괄호 계산 · x값 구하기 (10문항 · 차근차근 풀이 포함)',
+          guide: [
+            op('*') + ', ' + op('○') + ', ' + op('△') + ', ' + op('⊕') + ', ' + op('⊗') + ', ' + op('●') + ', ' + op('∇') + ' 같은 낯선 기호는 "이렇게 계산하자"는 약속이에요.',
+            '기호 앞의 수는 ' + v('a') + ' 자리에, 뒤의 수는 ' + v('b') + ' 자리에 넣으면 돼요.',
+            '괄호가 있으면 괄호 안부터 계산해요.'
+          ],
+          problems: [
+            {
+              no: 1,
+              type: 'short',
+              prompt: v('a') + op('*') + v('b') + ' = 2' + v('a') + ' − ' + v('b') + ' 일 때, 3' + op('*') + '(−4) 의 값을 구하시오.',
+              answer: '10',
+              answerDisplay: '10',
+              steps: [
+                { kind: 'step', label: '1단계', text: '앞의 수 3이 ' + v('a') + ', 뒤의 수 −4가 ' + v('b') + '예요.' },
+                { kind: 'step', label: '2단계', text: '2' + v('a') + '는 "2 곱하기 ' + v('a') + '"예요. 넣으면 2 × 3 − (−4)' },
+                { kind: 'note', text: '※ 알아두기: 음수를 빼는 것은 더하는 것과 같아요. −(−4) = +4' },
+                { kind: 'step', label: '3단계', text: '6 + 4 = 10' }
+              ]
+            },
+            {
+              no: 2,
+              type: 'short',
+              prompt: v('a') + op('○') + v('b') + ' = ' + frac(v('a') + ' + ' + v('b'), '2') + ' 일 때, (−5)' + op('○') + '11 의 값을 구하시오.',
+              answer: '3',
+              answerDisplay: '3',
+              steps: [
+                { kind: 'step', label: '1단계', text: v('a') + ' = −5, ' + v('b') + ' = 11이에요. 약속은 "두 수를 더해서 2로 나누기"예요.' },
+                { kind: 'step', label: '2단계', text: '먼저 더해요. −5 + 11 = 6 (11에서 5를 뺀 것과 같아요.)' },
+                { kind: 'step', label: '3단계', text: '2로 나눠요. 6 ÷ 2 = 3' }
+              ]
+            },
+            {
+              no: 3,
+              type: 'short',
+              prompt: v('a') + op('△') + v('b') + ' = ' + v('a') + '<sup>2</sup> − 3' + v('b') + ' 일 때, (−2)' + op('△') + '1 의 값을 구하시오.',
+              answer: '1',
+              answerDisplay: '1',
+              steps: [
+                { kind: 'step', label: '1단계', text: v('a') + ' = −2, ' + v('b') + ' = 1이에요.' },
+                { kind: 'step', label: '2단계', text: v('a') + '<sup>2</sup>은 ' + v('a') + '를 두 번 곱한 것이에요. (−2) × (−2) = 4' },
+                { kind: 'note', text: '※ 알아두기: 음수 × 음수 = 양수' },
+                { kind: 'step', label: '3단계', text: '3' + v('b') + ' = 3 × 1 = 3' },
+                { kind: 'step', label: '4단계', text: '4 − 3 = 1' }
+              ]
+            },
+            {
+              no: 4,
+              type: 'short',
+              prompt: v('a') + op('*') + v('b') + ' = 3' + v('a') + ' + 2' + v('b') + ' − 1 일 때, (2' + op('*') + '(−1))' + op('*') + '4 의 값을 구하시오.',
+              answer: '16',
+              answerDisplay: '16',
+              steps: [
+                { kind: 'step', label: '1단계', text: '괄호 안 2' + op('*') + '(−1)부터 해요. ' + v('a') + ' = 2, ' + v('b') + ' = −1' },
+                { kind: 'step', label: '2단계', text: '3 × 2 + 2 × (−1) − 1 = 6 − 2 − 1 = 3' },
+                { kind: 'step', label: '3단계', text: '괄호가 3이 되었으니 이제 3' + op('*') + '4를 해요. ' + v('a') + ' = 3, ' + v('b') + ' = 4' },
+                { kind: 'step', label: '4단계', text: '3 × 3 + 2 × 4 − 1 = 9 + 8 − 1 = 16' }
+              ]
+            },
+            {
+              no: 5,
+              type: 'short',
+              prompt: v('a') + op('⊕') + v('b') + ' = −' + v('a') + v('b') + ' + 5 일 때, (−3)' + op('⊕') + '(2' + op('⊕') + '(−1)) 의 값을 구하시오.',
+              answer: '26',
+              answerDisplay: '26',
+              steps: [
+                { kind: 'note', text: '※ 알아두기: −' + v('a') + v('b') + ' + 5는 "두 수를 곱하고, 부호를 바꾼 뒤, 5를 더하기"예요.' },
+                { kind: 'step', label: '1단계', text: '괄호 안 2' + op('⊕') + '(−1)부터 해요. 곱하면 2 × (−1) = −2' },
+                { kind: 'step', label: '2단계', text: '부호를 바꾸면 2, 5를 더하면 2 + 5 = 7' },
+                { kind: 'step', label: '3단계', text: '이제 (−3)' + op('⊕') + '7을 해요. 곱하면 (−3) × 7 = −21' },
+                { kind: 'step', label: '4단계', text: '부호를 바꾸면 21, 5를 더하면 21 + 5 = 26' }
+              ]
+            },
+            {
+              no: 6,
+              type: 'short',
+              prompt: v('a') + op('○') + v('b') + ' = ' + v('a') + ' − 2' + v('b') + ' 일 때, ' + v('x') + op('○') + '3 = 5 를 만족시키는 ' + v('x') + '의 값을 구하시오.',
+              answer: '11',
+              answerDisplay: '11',
+              steps: [
+                { kind: 'step', label: '1단계', text: v('x') + '는 아직 모르는 수예요. ' + v('a') + ' 자리에 ' + v('x') + ', ' + v('b') + ' 자리에 3을 넣어요.' },
+                { kind: 'step', label: '2단계', text: v('x') + ' − 2 × 3 = 5, 즉 ' + v('x') + ' − 6 = 5' },
+                { kind: 'step', label: '3단계', text: '"어떤 수에서 6을 빼니 5가 되었다." 거꾸로 5에 6을 더하면 돼요.' },
+                { kind: 'step', label: '4단계', text: v('x') + ' = 5 + 6 = 11' },
+                { kind: 'check', text: '확인: 11 − 6 = 5 (맞아요!)' }
+              ]
+            },
+            {
+              no: 7,
+              type: 'short',
+              prompt: v('a') + op('*') + v('b') + ' = 4' + v('a') + ' − ' + v('b') + ' + 2 일 때, 2' + op('*') + v('x') + ' = 3 을 만족시키는 ' + v('x') + '의 값을 구하시오.',
+              answer: '7',
+              answerDisplay: '7',
+              steps: [
+                { kind: 'note', text: '※ 알아두기: 1번과 같은 모양이지만, 문제마다 약속이 새로 정해져요.' },
+                { kind: 'step', label: '1단계', text: v('a') + ' 자리에 2, ' + v('b') + ' 자리에 ' + v('x') + '를 넣어요. 4 × 2 − ' + v('x') + ' + 2 = 3' },
+                { kind: 'step', label: '2단계', text: '숫자끼리 계산해요. 8 + 2 = 10이므로 10 − ' + v('x') + ' = 3' },
+                { kind: 'step', label: '3단계', text: '"10에서 얼마를 빼면 3이 될까?" ' + v('x') + ' = 10 − 3 = 7' },
+                { kind: 'check', text: '확인: 8 − 7 + 2 = 3 (맞아요!)' }
+              ]
+            },
+            {
+              no: 8,
+              type: 'short',
+              prompt: '두 수 ' + v('a') + ', ' + v('b') + '에 대하여 ' + v('a') + op('⊗') + v('b') + '를 "' + v('a') + '와 ' + v('b') + ' 중 큰 수에서 작은 수를 뺀 값"으로 정의할 때, ((−7)' + op('⊗') + '(−2))' + op('⊗') + '9 의 값을 구하시오.',
+              answer: '4',
+              answerDisplay: '4',
+              steps: [
+                { kind: 'note', text: '※ 알아두기: 수직선에서는 오른쪽에 있을수록 큰 수예요. 그래서 −2가 −7보다 커요.' },
+                { kind: 'step', label: '1단계', text: '괄호 안부터 해요. 큰 수는 −2, 작은 수는 −7' },
+                { kind: 'step', label: '2단계', text: '(−2) − (−7) = −2 + 7 = 5' },
+                { kind: 'step', label: '3단계', text: '이제 5' + op('⊗') + '9를 해요. 큰 수는 9, 작은 수는 5' },
+                { kind: 'step', label: '4단계', text: '9 − 5 = 4' }
+              ]
+            },
+            {
+              no: 9,
+              type: 'choice',
+              prompt: v('a') + op('●') + v('b') + ' = 2' + v('a') + ' + ' + v('b') + ' 일 때, 다음 중 옳지 않은 것은?',
+              choices: [
+                { value: '1', label: '①', html: '2' + op('●') + '3 = 7' },
+                { value: '2', label: '②', html: '1' + op('●') + '4 = 6' },
+                { value: '3', label: '③', html: '2' + op('●') + '3 = 3' + op('●') + '2' },
+                { value: '4', label: '④', html: '(−1)' + op('●') + '5 = 3' },
+                { value: '5', label: '⑤', html: '0' + op('●') + '(−4) = −4' }
+              ],
+              answer: '3',
+              answerDisplay: '③',
+              steps: [
+                { kind: 'step', label: '약속', text: '"앞의 수를 2배 하고, 뒤의 수를 더하기"예요. 하나씩 확인해요.' },
+                { kind: 'step', label: '①', text: '2' + op('●') + '3 = 4 + 3 = 7 (맞음)' },
+                { kind: 'step', label: '②', text: '1' + op('●') + '4 = 2 + 4 = 6 (맞음)' },
+                { kind: 'step', label: '③', text: '왼쪽 2' + op('●') + '3 = 4 + 3 = 7, 오른쪽 3' + op('●') + '2 = 6 + 2 = 8 (틀림)' },
+                { kind: 'step', label: '④', text: '(−1)' + op('●') + '5 = −2 + 5 = 3 (맞음)' },
+                { kind: 'step', label: '⑤', text: '0' + op('●') + '(−4) = 0 + (−4) = −4 (맞음)' },
+                { kind: 'note', text: '※ 알아두기: 이 기호는 앞뒤 수의 순서를 바꾸면 답이 달라질 수 있어요.' }
+              ]
+            },
+            {
+              no: 10,
+              type: 'short',
+              prompt: v('a') + op('∇') + v('b') + ' = ' + frac(v('a'), v('b')) + ' + 1 (' + v('b') + ' ≠ 0) 일 때, (6' + op('∇') + '2)' + op('∇') + '(−2) 의 값을 구하시오.',
+              answer: '-1',
+              answerDisplay: '−1',
+              steps: [
+                { kind: 'note', text: '※ 알아두기: ' + frac(v('a'), v('b')) + '는 ' + v('a') + ' ÷ ' + v('b') + '예요. 0으로는 나눌 수 없어서 ' + v('b') + ' ≠ 0이라고 해요.' },
+                { kind: 'step', label: '1단계', text: '괄호 안 6' + op('∇') + '2부터 해요. 6 ÷ 2 + 1 = 3 + 1 = 4' },
+                { kind: 'step', label: '2단계', text: '이제 4' + op('∇') + '(−2)를 해요. 4 ÷ (−2) = −2' },
+                { kind: 'note', text: '※ 알아두기: 양수 ÷ 음수 = 음수' },
+                { kind: 'step', label: '3단계', text: '−2 + 1 = −1' }
+              ]
+            }
+          ]
+        }
+      ];
+
+      /* ==================== State ==================== */
+      var STORAGE_KEY_RECORDS = 'math_records_v3';
+      var STORAGE_KEY_MODE = 'math_view_mode_v2';
+      var STORAGE_KEY_THEME = 'math_theme_v2';
+      var SESSION_KEY_UNLOCK = 'math_unlocked_v1';
+      var PASSWORD_SECRET = 'exam11!';
+
+      var state = {
+        screen: 'home',            // 'home' | 'unit'
+        homeTab: 'units',          // 'units' | 'wrong' | 'unclear' | 'review'
+        gradeFilter: '전체',        // '전체' | '중1' | '중2'
+        activeUnitId: null,
+        unitFilter: 'all',         // 'all' | 'wrong' | 'unclear' | 'review'
+        viewMode: storage.get(STORAGE_KEY_MODE) === 'focus' ? 'focus' : 'list',
+        focusIndex: 0,
+        guideOpen: true,
+        openSolutions: {},         // key -> boolean
+        records: loadRecords(),    // key ("unitId:no") -> { userAnswer, status, wrongCount, unclear }
+        theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
+        gatePreviewMode: false,
+        confirmCb: null
+      };
+
+      function pKey(unitId, no) { return unitId + ':' + no; }
+
+      function loadRecords() {
+        try {
+          var raw = storage.get(STORAGE_KEY_RECORDS);
+          if (!raw) return {};
+          var parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveRecords() {
+        try {
+          storage.set(STORAGE_KEY_RECORDS, JSON.stringify(state.records));
+        } catch (e) {}
+      }
+
+      function getRec(unitId, no) {
+        var k = pKey(unitId, no);
+        var r = state.records[k];
+        if (!r) {
+          return { userAnswer: '', status: 'unanswered', wrongCount: 0, unclear: false };
+        }
+        return {
+          userAnswer: typeof r.userAnswer === 'string' ? r.userAnswer : '',
+          status: r.status || 'unanswered',
+          wrongCount: Number(r.wrongCount) > 0 ? Math.floor(Number(r.wrongCount)) : 0,
+          unclear: Boolean(r.unclear)
+        };
+      }
+
+      function setRec(unitId, no, patch) {
+        var k = pKey(unitId, no);
+        var cur = getRec(unitId, no);
+        var next = {
+          userAnswer: patch.userAnswer !== undefined ? patch.userAnswer : cur.userAnswer,
+          status: patch.status !== undefined ? patch.status : cur.status,
+          wrongCount: patch.wrongCount !== undefined ? Math.max(0, Math.floor(patch.wrongCount)) : cur.wrongCount,
+          unclear: patch.unclear !== undefined ? Boolean(patch.unclear) : cur.unclear
+        };
+        state.records[k] = next;
+        saveRecords();
+        return next;
+      }
+
+      function normalizeAns(raw) {
+        return String(raw == null ? '' : raw)
+          .replace(/\s+/g, '')
+          .replace(/[−–—]/g, '-')
+          .replace(/^\+/, '');
+      }
+
+      function getAllEntries() {
+        var list = [];
+        for (var i = 0; i < PROBLEM_SETS.length; i++) {
+          var u = PROBLEM_SETS[i];
+          for (var j = 0; j < u.problems.length; j++) {
+            list.push({ unit: u, problem: u.problems[j] });
+          }
+        }
+        return list;
+      }
+
+      function filterEntries(entries, mode) {
+        if (mode === 'all') return entries;
+        return entries.filter(function (item) {
+          var r = getRec(item.unit.id, item.problem.no);
+          if (mode === 'wrong') return r.status === 'wrong';
+          if (mode === 'unclear') return r.unclear;
+          if (mode === 'review') return r.status === 'wrong' || r.unclear;
+          return true;
+        });
+      }
+
+      function computeStats(entries) {
+        var total = entries.length, correct = 0, wrong = 0, unclear = 0, review = 0;
+        for (var i = 0; i < entries.length; i++) {
+          var r = getRec(entries[i].unit.id, entries[i].problem.no);
+          if (r.status === 'correct') correct++;
+          if (r.status === 'wrong') wrong++;
+          if (r.unclear) unclear++;
+          if (r.status === 'wrong' || r.unclear) review++;
+        }
+        return { total: total, correct: correct, wrong: wrong, unclear: unclear, review: review };
+      }
+
+      function getUnitById(id) {
+        for (var i = 0; i < PROBLEM_SETS.length; i++) {
+          if (PROBLEM_SETS[i].id === id) return PROBLEM_SETS[i];
+        }
+        return PROBLEM_SETS[0];
+      }
+
+      /* ==================== Theme ==================== */
+      function applyTheme(t) {
+        state.theme = t === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        storage.set(STORAGE_KEY_THEME, state.theme);
+        updateGateThemeBtn();
+        render();
+      }
+
+      function toggleTheme() {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      }
+
+      function themeBtnLabel() {
+        return state.theme === 'dark' ? '☀️ <span class="hide-xs">라이트</span>' : '🌙 <span class="hide-xs">다크</span>';
+      }
+
+      function updateGateThemeBtn() {
+        var btn = document.getElementById('gate-theme-btn');
+        if (btn) btn.innerHTML = state.theme === 'dark' ? '☀️ 라이트' : '🌙 다크';
+      }
+
+      /* ==================== Toast ==================== */
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 2300);
+      }
+
+      /* ==================== Password Gate ==================== */
+      function shouldRequireLock() {
+        var host = (window.location && window.location.hostname) || '';
+        var isGh = /\.github\.io$/i.test(host);
+        var params = new URLSearchParams((window.location && window.location.search) || '');
+        var forceLock = params.get('lock') === '1';
+        if (!isGh && !forceLock) return false;
+        return storage.getSession(SESSION_KEY_UNLOCK) !== '1';
+      }
+
+      function openPasswordGate(preview) {
+        state.gatePreviewMode = Boolean(preview);
+        var gate = document.getElementById('password-gate');
+        var closeBtn = document.getElementById('gate-close-preview-btn');
+        var desc = document.getElementById('gate-desc');
+        var err = document.getElementById('gate-err');
+        var input = document.getElementById('gate-input');
+        if (!gate) return;
+        updateGateThemeBtn();
+        err.textContent = '';
+        input.value = '';
+        if (preview) {
+          closeBtn.classList.remove('hidden');
+          desc.textContent = 'GitHub Pages 접속 시 표시되는 비밀번호 화면 미리보기입니다.';
+        } else {
+          closeBtn.classList.add('hidden');
+          desc.textContent = '비밀번호를 입력하면 문제 목록이 열립니다.';
+        }
+        gate.classList.remove('hidden');
+        setTimeout(function () { input.focus(); }, 60);
+      }
+
+      function closePasswordGate() {
+        var gate = document.getElementById('password-gate');
+        if (gate) gate.classList.add('hidden');
+        state.gatePreviewMode = false;
+      }
+
+      /* ==================== Grading & Tracking Actions ==================== */
+      function gradeEntry(unitId, no, quiet) {
+        var u = getUnitById(unitId);
+        var prob = null;
+        for (var i = 0; i < u.problems.length; i++) {
+          if (u.problems[i].no === no) { prob = u.problems[i]; break; }
+        }
+        if (!prob) return false;
+        var r = getRec(unitId, no);
+        var normUser = normalizeAns(r.userAnswer);
+        if (!normUser) {
+          if (!quiet) showToast(no + '번 답안을 먼저 입력해 주세요.');
+          return false;
+        }
+        var ok = normUser === normalizeAns(prob.answer);
+        if (ok) {
+          setRec(unitId, no, { status: 'correct' });
+          if (!quiet) showToast(no + '번 정답입니다!');
+        } else {
+          setRec(unitId, no, { status: 'wrong', wrongCount: r.wrongCount + 1 });
+          if (!quiet) showToast(no + '번 오답입니다. (누적 오답 ' + (r.wrongCount + 1) + '회)');
+        }
+        return ok;
+      }
+
+      function toggleManualWrong(unitId, no) {
+        var r = getRec(unitId, no);
+        if (r.status === 'wrong') {
+          setRec(unitId, no, { status: 'unanswered' });
+          showToast(no + '번 오답 표시를 해제했습니다.');
+        } else {
+          setRec(unitId, no, { status: 'wrong', wrongCount: Math.max(1, r.wrongCount + 1) });
+          showToast(no + '번을 오답으로 체크했습니다.');
+        }
+        render();
+      }
+
+      function adjustWrongCount(unitId, no, delta) {
+        var r = getRec(unitId, no);
+        var nextCnt = Math.max(0, r.wrongCount + delta);
+        var nextStatus = r.status;
+        if (nextCnt > 0 && r.status === 'unanswered') nextStatus = 'wrong';
+        if (nextCnt === 0 && r.status === 'wrong') nextStatus = 'unanswered';
+        setRec(unitId, no, { wrongCount: nextCnt, status: nextStatus });
+        render();
+      }
+
+      function toggleUnclear(unitId, no) {
+        var r = getRec(unitId, no);
+        setRec(unitId, no, { unclear: !r.unclear });
+        showToast(!r.unclear ? no + '번을 이해 부족으로 표시했습니다.' : no + '번 이해 부족 표시를 해제했습니다.');
+        render();
+      }
+
+      function toggleSolution(unitId, no) {
+        var k = pKey(unitId, no);
+        state.openSolutions[k] = !state.openSolutions[k];
+        render();
+      }
+
+      function setViewMode(mode) {
+        state.viewMode = mode === 'focus' ? 'focus' : 'list';
+        storage.set(STORAGE_KEY_MODE, state.viewMode);
+        state.focusIndex = 0;
+        render();
+      }
+
+      function openUnit(unitId, filter, mode) {
+        state.screen = 'unit';
+        state.activeUnitId = unitId;
+        state.unitFilter = filter || 'all';
+        if (mode) {
+          state.viewMode = mode;
+          storage.set(STORAGE_KEY_MODE, mode);
+        }
+        state.focusIndex = 0;
+        render();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function goHome() {
+        state.screen = 'home';
+        render();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      /* ==================== Rendering ==================== */
+      function renderHeader() {
+        var hdr = document.getElementById('header-content');
+        if (state.screen === 'home') {
+          hdr.innerHTML =
+            '<div class="brand">' +
+              '<div class="brand-icon">∑</div>' +
+              '<div class="brand-title">중학 수학 문제집</div>' +
+            '</div>' +
+            '<div class="header-actions">' +
+              '<button type="button" class="btn btn-sm" data-act="open-pdf">📄 <span class="hide-xs">PDF 추출</span><span class="show-xs-only"></span></button>' +
+              '<button type="button" class="btn btn-sm" data-act="open-backup">💾 <span class="hide-xs">기록 백업</span></button>' +
+              '<button type="button" class="btn btn-sm" data-act="lock-test">🔒 <span class="hide-xs">잠금 테스트</span></button>' +
+              '<button type="button" class="btn btn-sm" data-act="toggle-theme">' + themeBtnLabel() + '</button>' +
+            '</div>';
+        } else {
+          var u = getUnitById(state.activeUnitId);
+          hdr.innerHTML =
+            '<div class="brand" style="flex:1;min-width:0;">' +
+              '<button type="button" class="btn btn-sm" data-act="go-home">← 목록</button>' +
+              '<div class="brand-title">[' + u.grade + '] ' + u.title + '</div>' +
+            '</div>' +
+            '<div class="header-actions">' +
+              '<div class="seg-control">' +
+                '<button type="button" class="seg-btn' + (state.viewMode === 'focus' ? ' active' : '') + '" data-act="set-mode" data-mode="focus">한 문제씩</button>' +
+                '<button type="button" class="seg-btn' + (state.viewMode === 'list' ? ' active' : '') + '" data-act="set-mode" data-mode="list">전체 보기</button>' +
+              '</div>' +
+              '<button type="button" class="btn btn-sm" data-act="open-pdf">📄 <span class="hide-xs">PDF</span></button>' +
+              '<button type="button" class="btn btn-sm" data-act="toggle-theme">' + themeBtnLabel() + '</button>' +
+            '</div>';
+        }
+      }
+
+      function renderProblemCard(entry, showSourceBadge) {
+        var u = entry.unit;
+        var p = entry.problem;
+        var r = getRec(u.id, p.no);
+        var k = pKey(u.id, p.no);
+        var solOpen = Boolean(state.openSolutions[k]);
+
+        var cardCls = 'problem-card';
+        if (r.status === 'correct') cardCls += ' st-correct';
+        else if (r.status === 'wrong') cardCls += ' st-wrong';
+
+        var statusHtml = '';
+        if (r.status === 'correct') {
+          statusHtml = '<span class="status-badge correct">✓ 정답</span>';
+        } else if (r.status === 'wrong') {
+          statusHtml = '<span class="status-badge wrong">✕ 오답 · ' + Math.max(1, r.wrongCount) + '회</span>';
+        } else {
+          statusHtml = '<span class="status-badge neutral">미풀이</span>';
+        }
+
+        if (r.unclear) {
+          statusHtml += '<span class="status-badge unclear">🤔 이해 부족</span>';
+        }
+
+        var sourceHtml = '';
+        if (showSourceBadge) {
+          sourceHtml =
+            '<span class="source-tag">[' + u.grade + '] ' + u.title + ' · ' + p.no + '번</span>' +
+            '<button type="button" class="btn btn-sm" data-act="open-unit" data-unit="' + u.id + '">단원 열기 →</button>';
+        }
+
+        var inputArea = '';
+        if (p.type === 'choice') {
+          inputArea += '<div class="choice-list">';
+          for (var i = 0; i < p.choices.length; i++) {
+            var ch = p.choices[i];
+            var sel = r.userAnswer === ch.value;
+            var cls = 'choice-btn';
+            if (sel) {
+              cls += ' selected';
+              if (r.status === 'correct') cls += ' correct-pick';
+              else if (r.status === 'wrong') cls += ' wrong-pick';
+            }
+            inputArea +=
+              '<button type="button" class="' + cls + '" data-act="pick-choice" data-unit="' + u.id + '" data-no="' + p.no + '" data-val="' + ch.value + '">' +
+                '<span class="choice-num">' + ch.label + '</span>' +
+                '<span>' + ch.html + '</span>' +
+              '</button>';
+          }
+          inputArea += '</div>';
+          inputArea +=
+            '<div style="display:flex;justify-content:flex-end;margin-bottom:12px;">' +
+              '<button type="button" class="grade-btn" data-act="grade-one" data-unit="' + u.id + '" data-no="' + p.no + '">선택 답안 채점</button>' +
+            '</div>';
+        } else {
+          var safeVal = escapeAttr(r.userAnswer);
+          inputArea =
+            '<div class="answer-row">' +
+              '<button type="button" class="sign-btn" title="음수/양수 부호 전환" data-act="toggle-sign" data-unit="' + u.id + '" data-no="' + p.no + '">±</button>' +
+              '<input type="text" inputmode="decimal" autocomplete="off" class="answer-input" placeholder="답 입력 (예: -1, 10)" value="' + safeVal + '" data-role="ans-input" data-unit="' + u.id + '" data-no="' + p.no + '" />' +
+              '<button type="button" class="grade-btn" data-act="grade-one" data-unit="' + u.id + '" data-no="' + p.no + '">채점</button>' +
+            '</div>';
+        }
+
+        var feedbackHtml = '';
+        if (r.status === 'correct') {
+          feedbackHtml = '<div class="feedback-msg ok">정답입니다! (정답: ' + p.answerDisplay + ')</div>';
+        } else if (r.status === 'wrong') {
+          feedbackHtml = '<div class="feedback-msg no">아쉬워요, 다시 계산해 보거나 차근차근 풀이를 확인해 보세요. (누적 오답 ' + Math.max(1, r.wrongCount) + '회)</div>';
+        }
+
+        var solHtml = '';
+        if (solOpen) {
+          var stepsHtml = '';
+          for (var s = 0; s < p.steps.length; s++) {
+            var st = p.steps[s];
+            if (st.kind === 'note') {
+              stepsHtml += '<div class="sol-note">' + st.text + '</div>';
+            } else if (st.kind === 'check') {
+              stepsHtml += '<div class="sol-check">' + st.text + '</div>';
+            } else {
+              stepsHtml += '<div class="sol-step"><strong>' + st.label + '</strong> ' + st.text + '</div>';
+            }
+          }
+          solHtml =
+            '<div class="solution-box">' +
+              stepsHtml +
+              '<div class="sol-ans">정답: ' + p.answerDisplay + '</div>' +
+            '</div>';
+        }
+
+        return (
+          '<article class="' + cardCls + '" data-card-key="' + k + '">' +
+            '<div class="p-head">' +
+              '<div class="p-num-wrap">' +
+                '<span class="p-num">' + p.no + '번</span>' +
+                sourceHtml +
+              '</div>' +
+              '<div class="p-badges">' + statusHtml + '</div>' +
+            '</div>' +
+            '<p class="p-prompt">' + p.prompt + '</p>' +
+            inputArea +
+            feedbackHtml +
+            '<div class="track-bar">' +
+              '<div class="track-left">' +
+                '<button type="button" class="btn btn-sm' + (r.status === 'wrong' ? ' btn-danger' : '') + '" data-act="toggle-wrong" data-unit="' + u.id + '" data-no="' + p.no + '">' + (r.status === 'wrong' ? '✕ 오답 체크됨' : '오답 체크') + '</button>' +
+                '<div class="stepper" aria-label="오답 횟수 조절">' +
+                  '<button type="button" class="stepper-btn" data-act="wrong-dec" data-unit="' + u.id + '" data-no="' + p.no + '" aria-label="오답 횟수 감소">−</button>' +
+                  '<span class="stepper-val">오답 ' + r.wrongCount + '회</span>' +
+                  '<button type="button" class="stepper-btn" data-act="wrong-inc" data-unit="' + u.id + '" data-no="' + p.no + '" aria-label="오답 횟수 증가">+</button>' +
+                '</div>' +
+                '<button type="button" class="btn btn-sm' + (r.unclear ? ' btn-warn' : '') + '" data-act="toggle-unclear" data-unit="' + u.id + '" data-no="' + p.no + '">' + (r.unclear ? '🤔 이해 부족 ✓' : '🤔 이해 부족') + '</button>' +
+              '</div>' +
+              '<div class="track-right">' +
+                '<button type="button" class="btn btn-sm' + (solOpen ? ' btn-primary' : '') + '" data-act="toggle-sol" data-unit="' + u.id + '" data-no="' + p.no + '">' + (solOpen ? '📖 풀이 접기' : '📖 차근차근 풀이') + '</button>' +
+              '</div>' +
+            '</div>' +
+            solHtml +
+          '</article>'
+        );
+      }
+
+      function renderEntriesViewer(entries, showSourceBadge, contextType) {
+        if (!entries.length) {
+          document.body.classList.remove('has-sticky-focus');
+          return (
+            '<div class="empty-state">' +
+              '<h3>해당하는 문제가 없습니다</h3>' +
+              '<p>오답이나 이해 부족으로 표시된 문제가 여기 자동으로 모입니다.</p>' +
+            '</div>'
+          );
+        }
+
+        if (state.viewMode === 'focus') {
+          if (state.focusIndex < 0) state.focusIndex = 0;
+          if (state.focusIndex >= entries.length) state.focusIndex = entries.length - 1;
+          document.body.classList.add('has-sticky-focus');
+
+          var jumpHtml = '<div class="jump-bar" id="jump-bar">';
+          for (var i = 0; i < entries.length; i++) {
+            var e = entries[i];
+            var r = getRec(e.unit.id, e.problem.no);
+            var cls = 'jump-pill';
+            if (r.status === 'correct') cls += ' correct';
+            else if (r.status === 'wrong') cls += ' wrong';
+            if (i === state.focusIndex) cls += ' current';
+            jumpHtml +=
+              '<button type="button" class="' + cls + '" data-act="jump-to" data-idx="' + i + '">' +
+                e.problem.no +
+                (r.unclear ? '<span class="unclear-dot" title="이해 부족"></span>' : '') +
+              '</button>';
+          }
+          jumpHtml += '</div>';
+
+          var curEntry = entries[state.focusIndex];
+          var navHtml =
+            '<div class="focus-nav sticky-mobile">' +
+              '<button type="button" class="btn" data-act="focus-prev"' + (state.focusIndex === 0 ? ' disabled' : '') + '>← 이전 문제</button>' +
+              '<span class="focus-counter">' + (state.focusIndex + 1) + ' / ' + entries.length + '</span>' +
+              '<button type="button" class="btn btn-primary" data-act="focus-next"' + (state.focusIndex === entries.length - 1 ? ' disabled' : '') + '>다음 문제 →</button>' +
+            '</div>';
+
+          return (
+            jumpHtml +
+            '<div id="focus-swipe-zone">' +
+              renderProblemCard(curEntry, showSourceBadge) +
+            '</div>' +
+            navHtml
+          );
+        } else {
+          document.body.classList.remove('has-sticky-focus');
+          var allSolOpen = entries.every(function (e) { return Boolean(state.openSolutions[pKey(e.unit.id, e.problem.no)]); });
+          var toolbarHtml =
+            '<div class="action-toolbar">' +
+              '<div class="toolbar-group">' +
+                '<button type="button" class="btn btn-sm btn-primary" data-act="grade-visible">✓ 현재 목록 채점</button>' +
+                '<button type="button" class="btn btn-sm" data-act="toggle-all-sol">' + (allSolOpen ? '📖 풀이 모두 접기' : '📖 풀이 모두 펼치기') + '</button>' +
+              '</div>' +
+              '<div class="toolbar-group">' +
+                '<button type="button" class="btn btn-sm" data-act="open-pdf">📄 PDF 추출</button>' +
+                (contextType === 'unit' ? '<button type="button" class="btn btn-sm btn-danger" data-act="reset-unit">↺ 이 단원 초기화</button>' : '') +
+              '</div>' +
+            '</div>';
+
+          var cardsHtml = '<div class="problem-list">';
+          for (var j = 0; j < entries.length; j++) {
+            cardsHtml += renderProblemCard(entries[j], showSourceBadge);
+          }
+          cardsHtml += '</div>';
+          return toolbarHtml + cardsHtml;
+        }
+      }
+
+      function renderHome() {
+        var allEntries = getAllEntries();
+        var stats = computeStats(allEntries);
+
+        var summaryHtml =
+          '<section class="summary-grid" aria-label="전체 학습 요약">' +
+            '<div class="summary-card"><span class="summary-label">전체 문항</span><span class="summary-value">' + stats.total + '</span></div>' +
+            '<div class="summary-card"><span class="summary-label">정답</span><span class="summary-value c-success">' + stats.correct + '</span></div>' +
+            '<div class="summary-card"><span class="summary-label">오답 문제</span><span class="summary-value c-danger">' + stats.wrong + '</span></div>' +
+            '<div class="summary-card"><span class="summary-label">이해 부족</span><span class="summary-value c-warn">' + stats.unclear + '</span></div>' +
+          '</section>';
+
+        var tabsHtml =
+          '<div class="scroll-row" role="tablist">' +
+            '<button type="button" class="tab-pill' + (state.homeTab === 'units' ? ' active' : '') + '" data-act="home-tab" data-tab="units">📚 단원 목록 <span class="pill-cnt">' + PROBLEM_SETS.length + '</span></button>' +
+            '<button type="button" class="tab-pill' + (state.homeTab === 'wrong' ? ' active' : '') + '" data-act="home-tab" data-tab="wrong">✕ 오답 문제만 <span class="pill-cnt">' + stats.wrong + '</span></button>' +
+            '<button type="button" class="tab-pill' + (state.homeTab === 'unclear' ? ' active' : '') + '" data-act="home-tab" data-tab="unclear">🤔 이해 부족 문제만 <span class="pill-cnt">' + stats.unclear + '</span></button>' +
+            '<button type="button" class="tab-pill' + (state.homeTab === 'review' ? ' active' : '') + '" data-act="home-tab" data-tab="review">🔥 복습 필요 <span class="pill-cnt">' + stats.review + '</span></button>' +
+          '</div>';
+
+        var bodyHtml = '';
+        if (state.homeTab === 'units') {
+          document.body.classList.remove('has-sticky-focus');
+          var grades = ['전체', '중1', '중2'];
+          var gradeBar = '<div class="sub-bar"><div class="scroll-row">';
+          for (var g = 0; g < grades.length; g++) {
+            gradeBar += '<button type="button" class="tab-pill' + (state.gradeFilter === grades[g] ? ' active' : '') + '" data-act="grade-filter" data-grade="' + grades[g] + '">' + grades[g] + '</button>';
+          }
+          gradeBar += '</div></div>';
+
+          var units = PROBLEM_SETS.filter(function (u) {
+            return state.gradeFilter === '전체' || u.grade === state.gradeFilter;
+          });
+
+          if (!units.length) {
+            bodyHtml = gradeBar +
+              '<div class="empty-state">' +
+                '<h3>' + state.gradeFilter + ' 단원이 아직 없습니다</h3>' +
+                '<p>새 단원 문제지를 추가하면 이곳에 표시됩니다.</p>' +
+              '</div>';
+          } else {
+            var cards = '<div class="unit-list">';
+            for (var i = 0; i < units.length; i++) {
+              var u = units[i];
+              var uEntries = u.problems.map(function (p) { return { unit: u, problem: p }; });
+              var us = computeStats(uEntries);
+              var pct = us.total ? Math.round((us.correct / us.total) * 100) : 0;
+
+              cards +=
+                '<section class="unit-card">' +
+                  '<div class="unit-top" data-act="open-unit" data-unit="' + u.id + '">' +
+                    '<div>' +
+                      '<span class="grade-badge">' + u.grade + '</span>' +
+                      '<h2 class="unit-title">' + u.title + '</h2>' +
+                      '<p class="unit-sub">' + u.subtitle + '</p>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="unit-progress-wrap">' +
+                    '<div class="progress-meta">' +
+                      '<span>정답 진행률</span>' +
+                      '<strong>' + us.correct + ' / ' + us.total + ' (' + pct + '%)</strong>' +
+                    '</div>' +
+                    '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
+                  '</div>' +
+                  '<div class="unit-badges">' +
+                    '<button type="button" class="mini-chip' + (us.wrong > 0 ? ' danger' : '') + '" data-act="open-unit-filter" data-unit="' + u.id + '" data-filter="wrong">✕ 오답 ' + us.wrong + '문항</button>' +
+                    '<button type="button" class="mini-chip' + (us.unclear > 0 ? ' warn' : '') + '" data-act="open-unit-filter" data-unit="' + u.id + '" data-filter="unclear">🤔 이해 부족 ' + us.unclear + '문항</button>' +
+                  '</div>' +
+                  '<div class="unit-actions">' +
+                    '<button type="button" class="btn btn-primary" data-act="open-unit-mode" data-unit="' + u.id + '" data-mode="focus">🎯 한 문제씩 풀기</button>' +
+                    '<button type="button" class="btn" data-act="open-unit-mode" data-unit="' + u.id + '" data-mode="list">📋 전체 문제 보기</button>' +
+                  '</div>' +
+                '</section>';
+            }
+            cards += '</div>';
+            bodyHtml = gradeBar + cards;
+          }
+        } else {
+          var filtered = filterEntries(allEntries, state.homeTab);
+          var subTop =
+            '<div class="sub-bar">' +
+              '<div style="font-size:13.5px;font-weight:700;color:var(--text-sub);">모아보기 · 총 ' + filtered.length + '문항</div>' +
+              '<div style="display:flex;align-items:center;gap:8px;">' +
+                '<div class="seg-control">' +
+                  '<button type="button" class="seg-btn' + (state.viewMode === 'focus' ? ' active' : '') + '" data-act="set-mode" data-mode="focus">한 문제씩</button>' +
+                  '<button type="button" class="seg-btn' + (state.viewMode === 'list' ? ' active' : '') + '" data-act="set-mode" data-mode="list">전체 보기</button>' +
+                '</div>' +
+                '<button type="button" class="btn btn-sm" data-act="open-pdf">📄 PDF 추출</button>' +
+              '</div>' +
+            '</div>';
+          bodyHtml = subTop + renderEntriesViewer(filtered, true, 'review');
+        }
+
+        return summaryHtml + tabsHtml + bodyHtml;
+      }
+
+      function renderUnit() {
+        var u = getUnitById(state.activeUnitId);
+        var uEntries = u.problems.map(function (p) { return { unit: u, problem: p }; });
+        var us = computeStats(uEntries);
+        var filtered = filterEntries(uEntries, state.unitFilter);
+
+        var guideItems = '';
+        for (var i = 0; i < u.guide.length; i++) {
+          guideItems += '<li>' + u.guide[i] + '</li>';
+        }
+        var guideHtml =
+          '<section class="guide-box">' +
+            '<button type="button" class="guide-toggle" data-act="toggle-guide">' +
+              '<span>💡 먼저 읽어 보세요</span>' +
+              '<span>' + (state.guideOpen ? '접기 ▲' : '펼치기 ▼') + '</span>' +
+            '</button>' +
+            (state.guideOpen ? '<div class="guide-body"><ul>' + guideItems + '</ul></div>' : '') +
+          '</section>';
+
+        var filterBar =
+          '<div class="scroll-row" style="margin-bottom:12px;">' +
+            '<button type="button" class="tab-pill' + (state.unitFilter === 'all' ? ' active' : '') + '" data-act="unit-filter" data-filter="all">전체 <span class="pill-cnt">' + us.total + '</span></button>' +
+            '<button type="button" class="tab-pill' + (state.unitFilter === 'wrong' ? ' active' : '') + '" data-act="unit-filter" data-filter="wrong">✕ 오답만 <span class="pill-cnt">' + us.wrong + '</span></button>' +
+            '<button type="button" class="tab-pill' + (state.unitFilter === 'unclear' ? ' active' : '') + '" data-act="unit-filter" data-filter="unclear">🤔 이해 부족만 <span class="pill-cnt">' + us.unclear + '</span></button>' +
+            '<button type="button" class="tab-pill' + (state.unitFilter === 'review' ? ' active' : '') + '" data-act="unit-filter" data-filter="review">🔥 복습 필요 <span class="pill-cnt">' + us.review + '</span></button>' +
+          '</div>';
+
+        return guideHtml + filterBar + renderEntriesViewer(filtered, false, 'unit');
+      }
+
+      function render() {
+        renderHeader();
+        var main = document.getElementById('main-content');
+        main.innerHTML = state.screen === 'home' ? renderHome() : renderUnit();
+        scrollActiveJumpIntoView();
+        bindSwipeZone();
+      }
+
+      function scrollActiveJumpIntoView() {
+        var bar = document.getElementById('jump-bar');
+        if (!bar) return;
+        var cur = bar.querySelector('.jump-pill.current');
+        if (cur && cur.scrollIntoView) {
+          try { cur.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (e) {}
+        }
+      }
+
+      function getCurrentVisibleEntries() {
+        if (state.screen === 'unit') {
+          var u = getUnitById(state.activeUnitId);
+          var uEntries = u.problems.map(function (p) { return { unit: u, problem: p }; });
+          return filterEntries(uEntries, state.unitFilter);
+        } else if (state.homeTab !== 'units') {
+          return filterEntries(getAllEntries(), state.homeTab);
+        }
+        return getAllEntries();
+      }
+
+      /* ==================== Touch Swipe (Focus Mode) ==================== */
+      var swipeStartX = 0;
+      var swipeStartY = 0;
+      function bindSwipeZone() {
+        var zone = document.getElementById('focus-swipe-zone');
+        if (!zone) return;
+        zone.addEventListener('touchstart', function (ev) {
+          if (!ev.touches || ev.touches.length !== 1) return;
+          swipeStartX = ev.touches[0].clientX;
+          swipeStartY = ev.touches[0].clientY;
+        }, { passive: true });
+        zone.addEventListener('touchend', function (ev) {
+          if (!ev.changedTouches || ev.changedTouches.length !== 1) return;
+          var dx = ev.changedTouches[0].clientX - swipeStartX;
+          var dy = ev.changedTouches[0].clientY - swipeStartY;
+          if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+          var list = getCurrentVisibleEntries();
+          if (dx < 0 && state.focusIndex < list.length - 1) {
+            state.focusIndex++;
+            render();
+          } else if (dx > 0 && state.focusIndex > 0) {
+            state.focusIndex--;
+            render();
+          }
+        }, { passive: true });
+      }
+
+      /* ==================== PDF Export & A4 Preview ==================== */
+      function getTodayStr() {
+        var d = new Date();
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function populatePdfScopes() {
+        var sel = document.getElementById('pdf-scope');
+        var opts = [];
+        if (state.screen === 'unit') {
+          var u = getUnitById(state.activeUnitId);
+          opts.push({ value: 'unit:' + u.id, label: '현재 단원 전체 (' + u.title + ')' });
+          if (state.unitFilter !== 'all') {
+            opts.push({ value: 'current', label: '현재 화면 필터링된 문제만' });
+          }
+        } else if (state.homeTab !== 'units') {
+          opts.push({ value: 'current', label: '현재 모아보기 화면의 문제만' });
+        }
+        opts.push({ value: 'all', label: '전체 단원 모든 문제' });
+        opts.push({ value: 'wrong', label: '오답 문제만 (전체 단원)' });
+        opts.push({ value: 'unclear', label: '이해 부족 문제만 (전체 단원)' });
+        opts.push({ value: 'review', label: '복습 필요 (오답 + 이해 부족)' });
+
+        sel.innerHTML = opts.map(function (o) {
+          return '<option value="' + escapeAttr(o.value) + '">' + escapeHtml(o.label) + '</option>';
+        }).join('');
+
+        if (state.screen === 'unit' && state.unitFilter !== 'all') {
+          sel.value = 'current';
+        } else if (state.screen === 'home' && state.homeTab !== 'units') {
+          sel.value = 'current';
+        }
+        updatePdfBanner();
+      }
+
+      function getPdfConfig() {
+        var scope = document.getElementById('pdf-scope').value;
+        var fmtEl = document.querySelector('input[name="pdfFormat"]:checked');
+        var layEl = document.querySelector('input[name="pdfLayout"]:checked');
+        return {
+          scope: scope,
+          format: fmtEl ? fmtEl.value : 'problems',
+          layout: layEl ? layEl.value : '2col',
+          showHeader: document.getElementById('pdf-opt-header').checked,
+          showGuide: document.getElementById('pdf-opt-guide').checked,
+          showBadges: document.getElementById('pdf-opt-badges').checked
+        };
+      }
+
+      function resolvePdfEntries(scope) {
+        var all = getAllEntries();
+        if (scope === 'current') return { title: '선택 문제 모음', entries: getCurrentVisibleEntries(), singleUnit: state.screen === 'unit' ? getUnitById(state.activeUnitId) : null };
+        if (scope === 'all') return { title: PROBLEM_SETS.length === 1 ? PROBLEM_SETS[0].title : '중학 수학 전체 문제', entries: all, singleUnit: PROBLEM_SETS.length === 1 ? PROBLEM_SETS[0] : null };
+        if (scope === 'wrong') return { title: '오답 노트', entries: filterEntries(all, 'wrong'), singleUnit: null };
+        if (scope === 'unclear') return { title: '이해 부족 복습지', entries: filterEntries(all, 'unclear'), singleUnit: null };
+        if (scope === 'review') return { title: '복습 필요 문제 모음', entries: filterEntries(all, 'review'), singleUnit: null };
+        if (scope.indexOf('unit:') === 0) {
+          var uid = scope.slice(5);
+          var u = getUnitById(uid);
+          return { title: u.title, entries: u.problems.map(function (p) { return { unit: u, problem: p }; }), singleUnit: u };
+        }
+        return { title: '중학 수학 문제지', entries: all, singleUnit: null };
+      }
+
+      function updatePdfBanner() {
+        var cfg = getPdfConfig();
+        var res = resolvePdfEntries(cfg.scope);
+        var banner = document.getElementById('pdf-count-banner');
+        var cnt = res.entries.length;
+        var btns = [
+          document.getElementById('pdf-preview-btn'),
+          document.getElementById('pdf-html-btn'),
+          document.getElementById('pdf-print-btn')
+        ];
+        if (cnt === 0) {
+          banner.className = 'pdf-count-banner warn';
+          banner.textContent = '선택한 범위에 해당하는 문제가 0문항입니다. 다른 범위를 선택해 주세요.';
+          btns.forEach(function (b) { b.disabled = true; });
+        } else {
+          banner.className = 'pdf-count-banner';
+          banner.textContent = '총 ' + cnt + '문항이 PDF로 추출됩니다. (' + res.title + ')';
+          btns.forEach(function (b) { b.disabled = false; });
+        }
+      }
+
+      function buildPrintableHtml(cfg) {
+        var res = resolvePdfEntries(cfg.scope);
+        var entries = res.entries;
+        var today = getTodayStr();
+        var html = '<div class="sheet-root">';
+
+        html += '<div class="sheet-header">';
+        html += '<div><h1 class="sheet-title">' + escapeHtml(res.title) + '</h1><div class="sheet-sub">총 ' + entries.length + '문항 · 중학 수학 학습지</div></div>';
+        if (cfg.showHeader) {
+          html += '<div class="sheet-student-fields">학년/반: ____________ &nbsp; 이름: ____________ &nbsp; 날짜: ' + today + '</div>';
+        }
+        html += '</div>';
+
+        if (cfg.showGuide) {
+          var guideSource = res.singleUnit || (entries.length ? entries[0].unit : null);
+          if (guideSource && guideSource.guide && guideSource.guide.length) {
+            html += '<div class="sheet-guide"><strong>먼저 읽어 보세요</strong><ul>';
+            for (var g = 0; g < guideSource.guide.length; g++) {
+              html += '<li>' + guideSource.guide[g] + '</li>';
+            }
+            html += '</ul></div>';
+          }
+        }
+
+        html += '<div class="sheet-grid' + (cfg.layout === '2col' ? ' cols-2' : '') + '">';
+        for (var i = 0; i < entries.length; i++) {
+          var e = entries[i];
+          var p = e.problem;
+          var r = getRec(e.unit.id, p.no);
+          html += '<div class="sheet-item">';
+          html += '<div class="sheet-q-top"><span class="sheet-q-num">' + p.no + '.</span>';
+          if (!res.singleUnit) {
+            html += '<span class="sheet-tag">[' + e.unit.grade + '] ' + escapeHtml(e.unit.title) + '</span>';
+          }
+          if (cfg.showBadges) {
+            if (r.wrongCount > 0) html += '<span class="sheet-tag">오답 ' + r.wrongCount + '회</span>';
+            if (r.unclear) html += '<span class="sheet-tag">이해 부족</span>';
+          }
+          html += '</div>';
+          html += '<div class="sheet-q-text">' + p.prompt + '</div>';
+          if (p.type === 'choice') {
+            html += '<div class="sheet-choices">';
+            for (var c = 0; c < p.choices.length; c++) {
+              html += '<div>' + p.choices[c].label + ' ' + p.choices[c].html + '</div>';
+            }
+            html += '</div>';
+          } else {
+            html += '<div class="sheet-work-space"></div>';
+          }
+          html += '</div>';
+        }
+        html += '</div>';
+
+        if (cfg.format === 'answers') {
+          html += '<div class="sheet-break">';
+          html += '<h2 class="sheet-sec-title">빠른 정답표 — ' + escapeHtml(res.title) + '</h2>';
+          html += '<table class="sheet-ans-table"><thead><tr><th>번호</th><th>단원</th><th>정답</th></tr></thead><tbody>';
+          for (var a = 0; a < entries.length; a++) {
+            html += '<tr><td>' + entries[a].problem.no + '번</td><td>' + escapeHtml(entries[a].unit.title) + '</td><td><strong>' + entries[a].problem.answerDisplay + '</strong></td></tr>';
+          }
+          html += '</tbody></table></div>';
+        } else if (cfg.format === 'solutions') {
+          html += '<div class="sheet-break">';
+          html += '<h2 class="sheet-sec-title">차근차근 풀이 — ' + escapeHtml(res.title) + '</h2>';
+          for (var k = 0; k < entries.length; k++) {
+            var sp = entries[k].problem;
+            html += '<div class="sheet-sol-item">';
+            html += '<div class="sheet-sol-head">' + sp.no + '번 풀이</div>';
+            for (var s = 0; s < sp.steps.length; s++) {
+              var st = sp.steps[s];
+              if (st.kind === 'note' || st.kind === 'check') {
+                html += '<div class="sheet-sol-note">' + st.text + '</div>';
+              } else {
+                html += '<div><strong>' + st.label + '</strong> ' + st.text + '</div>';
+              }
+            }
+            html += '<div class="sheet-sol-ans">정답: ' + sp.answerDisplay + '</div>';
+            html += '</div>';
+          }
+          html += '</div>';
+        }
+
+        html += '</div>';
+        return { html: html, title: res.title };
+      }
+
+      function executePrintPdf() {
+        var cfg = getPdfConfig();
+        var built = buildPrintableHtml(cfg);
+        var sheet = document.getElementById('pdfPrintSheet');
+        sheet.innerHTML = built.html;
+
+        var fmtLabel = cfg.format === 'problems' ? '문제지' : (cfg.format === 'answers' ? '문제+정답' : '문제+풀이');
+        var prevTitle = document.title;
+        document.title = '중학수학_' + built.title.replace(/\s+/g, '') + '_' + fmtLabel + '_' + getTodayStr();
+
+        setTimeout(function () {
+          window.print();
+          setTimeout(function () {
+            document.title = prevTitle;
+          }, 500);
+        }, 80);
+      }
+
+      function downloadStandaloneWorksheetHtml() {
+        var cfg = getPdfConfig();
+        var built = buildPrintableHtml(cfg);
+        var fmtLabel = cfg.format === 'problems' ? '문제지' : (cfg.format === 'answers' ? '문제+정답' : '문제+풀이');
+        var fileName = '중학수학_' + built.title.replace(/\s+/g, '') + '_' + fmtLabel + '_' + getTodayStr() + '.html';
+
+        var docCss =
+          '@page{size:A4;margin:14mm;}' +
+          'body{margin:0;padding:24px;background:#fff;color:#111827;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.6;}' +
+          '.mvar{font-family:"Times New Roman",Georgia,serif;font-style:italic;font-weight:600;padding:0 1px;}' +
+          '.mop{font-weight:700;padding:0 2px;}' +
+          '.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.1;font-size:.92em;}' +
+          '.frac .num{padding:0 4px 2px;border-bottom:1.5px solid #111827;}' +
+          '.frac .den{padding:2px 4px 0;}' +
+          '.sheet-header{border-bottom:2px solid #111827;padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;}' +
+          '.sheet-title{font-size:20px;font-weight:800;margin:0;}' +
+          '.sheet-sub{font-size:12px;color:#4b5563;margin-top:3px;}' +
+          '.sheet-student-fields{font-size:12.5px;}' +
+          '.sheet-guide{border:1px solid #cbd5e1;background:#f8fafc;border-radius:6px;padding:10px 14px;margin-bottom:16px;font-size:12.5px;}' +
+          '.sheet-guide strong{display:block;margin-bottom:4px;}' +
+          '.sheet-guide ul{margin:0;padding-left:18px;}' +
+          '.sheet-grid{display:grid;grid-template-columns:1fr;gap:18px;}' +
+          '.sheet-grid.cols-2{grid-template-columns:1fr 1fr;column-gap:24px;row-gap:20px;}' +
+          '.sheet-item{break-inside:avoid;page-break-inside:avoid;padding-bottom:14px;border-bottom:1px dashed #e5e7eb;}' +
+          '.sheet-q-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;}' +
+          '.sheet-q-num{font-weight:800;font-size:14px;}' +
+          '.sheet-tag{border:1px solid #9ca3af;border-radius:4px;padding:1px 5px;font-size:11px;}' +
+          '.sheet-q-text{font-size:13.5px;margin-bottom:8px;}' +
+          '.sheet-choices{font-size:13px;padding-left:6px;line-height:1.7;}' +
+          '.sheet-work-space{height:54px;}' +
+          '.sheet-break{page-break-before:always;break-before:page;margin-top:24px;}' +
+          '.sheet-sec-title{font-size:16px;font-weight:800;margin:0 0 12px;}' +
+          '.sheet-ans-table{width:100%;border-collapse:collapse;font-size:13px;}' +
+          '.sheet-ans-table th,.sheet-ans-table td{border:1px solid #cbd5e1;padding:7px 10px;text-align:center;}' +
+          '.sheet-ans-table th{background:#f1f5f9;}' +
+          '.sheet-sol-item{break-inside:avoid;page-break-inside:avoid;margin-bottom:14px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:6px;font-size:12.5px;}' +
+          '.sheet-sol-head{font-weight:800;font-size:13.5px;margin-bottom:5px;}' +
+          '.sheet-sol-note{background:#f1f5f9;padding:5px 8px;border-radius:4px;margin:4px 0;}' +
+          '.sheet-sol-ans{font-weight:800;margin-top:5px;}';
+
+        var fullDoc =
+          '<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8" />' +
+          '<meta name="viewport" content="width=device-width,initial-scale=1.0" />' +
+          '<title>' + escapeHtml(built.title) + '</title>' +
+          '<style>' + docCss + '</style></head><body>' +
+          built.html +
+          '</body></html>';
+
+        triggerDownload(fileName, fullDoc, 'text/html;charset=utf-8');
+        showToast('시험지 HTML 파일이 저장되었습니다.');
+      }
+
+      function triggerDownload(filename, content, mime) {
+        var blob = new Blob([content], { type: mime });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 200);
+      }
+
+      /* ==================== Confirm Modal ==================== */
+      function openConfirm(title, msg, onOk) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-msg').textContent = msg;
+        state.confirmCb = onOk;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      }
+      function closeConfirm() {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        state.confirmCb = null;
+      }
+
+      /* ==================== Utilities ==================== */
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+      function escapeAttr(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      /* ==================== Event Delegation ==================== */
+      document.getElementById('app').addEventListener('click', function (ev) {
+        var target = ev.target.closest('[data-act]');
+        if (!target) return;
+        var act = target.getAttribute('data-act');
+        var unitId = target.getAttribute('data-unit');
+        var no = Number(target.getAttribute('data-no'));
+
+        if (act === 'toggle-theme') {
+          toggleTheme();
+        } else if (act === 'lock-test') {
+          openPasswordGate(true);
+        } else if (act === 'open-backup') {
+          document.getElementById('backup-modal').classList.remove('hidden');
+        } else if (act === 'open-pdf') {
+          populatePdfScopes();
+          document.getElementById('pdf-modal').classList.remove('hidden');
+        } else if (act === 'go-home') {
+          goHome();
+        } else if (act === 'home-tab') {
+          state.homeTab = target.getAttribute('data-tab');
+          state.focusIndex = 0;
+          render();
+        } else if (act === 'grade-filter') {
+          state.gradeFilter = target.getAttribute('data-grade');
+          render();
+        } else if (act === 'open-unit') {
+          openUnit(unitId, 'all');
+        } else if (act === 'open-unit-filter') {
+          openUnit(unitId, target.getAttribute('data-filter'));
+        } else if (act === 'open-unit-mode') {
+          openUnit(unitId, 'all', target.getAttribute('data-mode'));
+        } else if (act === 'set-mode') {
+          setViewMode(target.getAttribute('data-mode'));
+        } else if (act === 'unit-filter') {
+          state.unitFilter = target.getAttribute('data-filter');
+          state.focusIndex = 0;
+          render();
+        } else if (act === 'toggle-guide') {
+          state.guideOpen = !state.guideOpen;
+          render();
+        } else if (act === 'jump-to') {
+          state.focusIndex = Number(target.getAttribute('data-idx')) || 0;
+          render();
+        } else if (act === 'focus-prev') {
+          if (state.focusIndex > 0) { state.focusIndex--; render(); }
+        } else if (act === 'focus-next') {
+          var vis = getCurrentVisibleEntries();
+          if (state.focusIndex < vis.length - 1) { state.focusIndex++; render(); }
+        } else if (act === 'toggle-sign') {
+          var r = getRec(unitId, no);
+          var cur = (r.userAnswer || '').trim();
+          var nextVal = cur.indexOf('-') === 0 ? cur.slice(1) : ('-' + cur);
+          setRec(unitId, no, { userAnswer: nextVal });
+          var inp = document.querySelector('input[data-role="ans-input"][data-unit="' + unitId + '"][data-no="' + no + '"]');
+          if (inp) {
+            inp.value = nextVal;
+            inp.focus();
+          }
+        } else if (act === 'pick-choice') {
+          var val = target.getAttribute('data-val');
+          setRec(unitId, no, { userAnswer: val });
+          render();
+        } else if (act === 'grade-one') {
+          gradeEntry(unitId, no, false);
+          render();
+        } else if (act === 'grade-visible') {
+          var list = getCurrentVisibleEntries();
+          var graded = 0, okCnt = 0;
+          for (var i = 0; i < list.length; i++) {
+            var lr = getRec(list[i].unit.id, list[i].problem.no);
+            if (normalizeAns(lr.userAnswer)) {
+              graded++;
+              if (gradeEntry(list[i].unit.id, list[i].problem.no, true)) okCnt++;
+            }
+          }
+          render();
+          if (graded === 0) showToast('입력된 답안이 없습니다.');
+          else showToast(graded + '문항 채점 완료 — 정답 ' + okCnt + '개, 오답 ' + (graded - okCnt) + '개');
+        } else if (act === 'toggle-wrong') {
+          toggleManualWrong(unitId, no);
+        } else if (act === 'wrong-dec') {
+          adjustWrongCount(unitId, no, -1);
+        } else if (act === 'wrong-inc') {
+          adjustWrongCount(unitId, no, 1);
+        } else if (act === 'toggle-unclear') {
+          toggleUnclear(unitId, no);
+        } else if (act === 'toggle-sol') {
+          toggleSolution(unitId, no);
+        } else if (act === 'toggle-all-sol') {
+          var vis2 = getCurrentVisibleEntries();
+          var allOpen = vis2.every(function (e) { return Boolean(state.openSolutions[pKey(e.unit.id, e.problem.no)]); });
+          for (var j = 0; j < vis2.length; j++) {
+            state.openSolutions[pKey(vis2[j].unit.id, vis2[j].problem.no)] = !allOpen;
+          }
+          render();
+        } else if (act === 'reset-unit') {
+          var u = getUnitById(state.activeUnitId);
+          openConfirm('단원 기록 초기화', '「' + u.title + '」의 답안, 오답 횟수, 이해 부족 기록을 모두 초기화할까요?', function () {
+            for (var m = 0; m < u.problems.length; m++) {
+              delete state.records[pKey(u.id, u.problems[m].no)];
+              delete state.openSolutions[pKey(u.id, u.problems[m].no)];
+            }
+            saveRecords();
+            render();
+            showToast('단원 기록을 초기화했습니다.');
+          });
+        }
+      });
+
+      document.getElementById('app').addEventListener('input', function (ev) {
+        var inp = ev.target;
+        if (!inp || inp.getAttribute('data-role') !== 'ans-input') return;
+        setRec(inp.getAttribute('data-unit'), Number(inp.getAttribute('data-no')), { userAnswer: inp.value });
+      });
+
+      document.getElementById('app').addEventListener('keydown', function (ev) {
+        var inp = ev.target;
+        if (ev.key === 'Enter' && inp && inp.getAttribute('data-role') === 'ans-input') {
+          ev.preventDefault();
+          var u = inp.getAttribute('data-unit');
+          var n = Number(inp.getAttribute('data-no'));
+          setRec(u, n, { userAnswer: inp.value });
+          gradeEntry(u, n, false);
+          render();
+        }
+      });
+
+      /* Keyboard Arrow Navigation in Focus Mode */
+      document.addEventListener('keydown', function (ev) {
+        if (state.viewMode !== 'focus') return;
+        var activeTag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select') return;
+        if (!document.getElementById('pdf-modal').classList.contains('hidden')) return;
+        if (!document.getElementById('preview-overlay').classList.contains('hidden')) return;
+        if (!document.getElementById('password-gate').classList.contains('hidden')) return;
+
+        var inProblemView = state.screen === 'unit' || (state.screen === 'home' && state.homeTab !== 'units');
+        if (!inProblemView) return;
+        var list = getCurrentVisibleEntries();
+        if (ev.key === 'ArrowLeft' && state.focusIndex > 0) {
+          state.focusIndex--;
+          render();
+        } else if (ev.key === 'ArrowRight' && state.focusIndex < list.length - 1) {
+          state.focusIndex++;
+          render();
+        }
+      });
+
+      /* Password Gate Events */
+      document.getElementById('gate-form').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var val = document.getElementById('gate-input').value;
+        if (val === PASSWORD_SECRET) {
+          if (!state.gatePreviewMode) storage.setSession(SESSION_KEY_UNLOCK, '1');
+          closePasswordGate();
+          showToast('잠금이 해제되었습니다.');
+        } else {
+          document.getElementById('gate-err').textContent = '비밀번호가 올바르지 않습니다.';
+          document.getElementById('gate-input').select();
+        }
+      });
+      document.getElementById('gate-theme-btn').addEventListener('click', toggleTheme);
+      document.getElementById('gate-close-preview-btn').addEventListener('click', closePasswordGate);
+
+      /* PDF Modal Events */
+      document.getElementById('pdf-close-btn').addEventListener('click', function () {
+        document.getElementById('pdf-modal').classList.add('hidden');
+      });
+      document.getElementById('pdf-modal').addEventListener('click', function (ev) {
+        if (ev.target === this) this.classList.add('hidden');
+      });
+      document.getElementById('pdf-scope').addEventListener('change', updatePdfBanner);
+      document.getElementById('pdf-preview-btn').addEventListener('click', function () {
+        var built = buildPrintableHtml(getPdfConfig());
+        document.getElementById('preview-stage').innerHTML = built.html;
+        document.getElementById('preview-overlay').classList.remove('hidden');
+      });
+      document.getElementById('pdf-print-btn').addEventListener('click', executePrintPdf);
+      document.getElementById('pdf-html-btn').addEventListener('click', downloadStandaloneWorksheetHtml);
+
+      /* Preview Overlay Events */
+      document.getElementById('preview-back-btn').addEventListener('click', function () {
+        document.getElementById('preview-overlay').classList.add('hidden');
+      });
+      document.getElementById('preview-close-btn').addEventListener('click', function () {
+        document.getElementById('preview-overlay').classList.add('hidden');
+        document.getElementById('pdf-modal').classList.add('hidden');
+      });
+      document.getElementById('preview-print-btn').addEventListener('click', executePrintPdf);
+
+      /* Backup Modal Events */
+      document.getElementById('backup-close-btn').addEventListener('click', function () {
+        document.getElementById('backup-modal').classList.add('hidden');
+      });
+      document.getElementById('backup-modal').addEventListener('click', function (ev) {
+        if (ev.target === this) this.classList.add('hidden');
+      });
+      document.getElementById('export-json-btn').addEventListener('click', function () {
+        var payload = {
+          version: 3,
+          exportedAt: new Date().toISOString(),
+          records: state.records
+        };
+        triggerDownload('math-study-backup-' + getTodayStr() + '.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+        showToast('학습 기록 JSON 파일을 내보냈습니다.');
+      });
+      document.getElementById('import-json-btn').addEventListener('click', function () {
+        document.getElementById('import-json-file').click();
+      });
+      document.getElementById('import-json-file').addEventListener('change', function (ev) {
+        var file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(String(reader.result || '{}'));
+            var recs = parsed && parsed.records && typeof parsed.records === 'object' ? parsed.records : parsed;
+            if (!recs || typeof recs !== 'object') throw new Error('invalid');
+            state.records = recs;
+            saveRecords();
+            document.getElementById('backup-modal').classList.add('hidden');
+            render();
+            showToast('학습 기록을 복원했습니다.');
+          } catch (e) {
+            showToast('올바른 백업 JSON 파일이 아닙니다.');
+          }
+          ev.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+      document.getElementById('reset-all-btn').addEventListener('click', function () {
+        document.getElementById('backup-modal').classList.add('hidden');
+        openConfirm('전체 기록 초기화', '모든 단원의 답안, 오답 횟수, 이해 부족 기록을 삭제할까요? 이 작업은 되돌릴 수 없습니다.', function () {
+          state.records = {};
+          state.openSolutions = {};
+          saveRecords();
+          render();
+          showToast('전체 학습 기록을 초기화했습니다.');
+        });
+      });
+
+      /* Confirm Modal Events */
+      document.getElementById('confirm-cancel-x').addEventListener('click', closeConfirm);
+      document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirm);
+      document.getElementById('confirm-modal').addEventListener('click', function (ev) {
+        if (ev.target === this) closeConfirm();
+      });
+      document.getElementById('confirm-ok-btn').addEventListener('click', function () {
+        var cb = state.confirmCb;
+        closeConfirm();
+        if (typeof cb === 'function') cb();
+      });
+
+      /* ==================== Init ==================== */
+      render();
+      if (shouldRequireLock()) {
+        openPasswordGate(false);
+      }
+    })();
+  </script>
+</body>
+</html>
